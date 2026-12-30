@@ -1,1387 +1,226 @@
-ProspectID,LeadOrigin,LeadSource,TotalVisits,TotalTime,PageViews,Specialization,Occupation,Converted
-0fd7c260-9574-3bf5-176a-f797ab1e240b,Landing Page Submission,Direct Traffic,3,954,3.0,Business Administration,Unemployed,1
-984fb71a-6f28-56f6-44b6-0a4d406145d3,Landing Page Submission,Direct Traffic,2,949,2.0,Human Resource Management,Unemployed,0
-6d056ea7-8e5b-26aa-2384-3a71833644c1,API,Google,2,804,2.0,,Other,1
-1e0c42ef-9ed9-1af8-2829-5df17ee75c3c,Landing Page Submission,Direct Traffic,4,1655,1.33,Business Administration,Working Professional,1
-39830561-481a-5d8b-4eb5-9111abb61c9d,Landing Page Submission,Direct Traffic,4,74,2.0,Legal Services,Unemployed,0
-79d621af-6a7b-3c78-7e3c-807691cf611d,API,Google,2,1607,2.0,,Other,0
-560b57ba-6dcf-58fa-9263-04dc92759c43,Landing Page Submission,Direct Traffic,1,53,1.0,,Other,0
-67e2a243-118b-9ef2-182c-f64b060b63b9,Landing Page Submission,Direct Traffic,3,210,3.0,E-commerce,Unemployed,0
-e6e47466-9958-295b-4700-6ba1b5e53220,Landing Page Submission,Google,4,866,4.0,Finance Management,Unemployed,1
-6926af2c-a259-4458-30c0-ff303b260eb5,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-250fb4d9-7962-5fc7-4069-9c1a277798a6,Landing Page Submission,Organic Search,4,209,4.0,IT Projects Management,Unemployed,0
-f26ec5a7-2e66-8038-9538-585e36d7492b,Landing Page Submission,Direct Traffic,1,141,1.0,Travel and Tourism,Other,0
-a351443c-5914-971a-9f80-ca6235e05d28,API,Other,0,0,0.0,Select,Unemployed,1
-885e8ee5-6948-12ec-865f-ad51b4374d87,Landing Page Submission,Direct Traffic,5,185,2.5,Finance Management,Working Professional,1
-9c10a68b-2883-17f5-920f-1f07bc78689c,API,Direct Traffic,2,1678,2.0,Human Resource Management,Working Professional,1
-bf9a1116-9f7d-184e-0f33-afebc82458ed,Landing Page Submission,Direct Traffic,1,12,1.0,Finance Management,Other,0
-8a41f10b-92f1-3b3b-57a3-a1ffb0f02a6a,Landing Page Submission,Direct Traffic,2,254,2.0,Human Resource Management,Working Professional,1
-c7931d3c-5267-87de-02df-9a7a874e578c,Landing Page Submission,Google,10,59,3.33,Finance Management,Student,0
-8ebfea98-1ebd-a4a5-5525-780234776d75,Landing Page Submission,Google,3,184,3.0,Human Resource Management,Unemployed,0
-861cc704-116a-0bcd-6e1a-478047d7a54b,API,Organic Search,2,8,2.0,Select,Unemployed,0
-e00db643-77d1-759c-1908-655bcfef8799,API,Other,0,0,0.0,,Other,0
-a0696154-6ed1-7ff8-1923-b59270b21b36,Landing Page Submission,Google,13,112,4.33,Finance Management,Other,0
-b88de394-99d8-a6a4-5a3f-17f749a46513,Lead Add Form,Reference,0,0,0.0,"Banking, Investment And Insurance",Working Professional,1
-e1a66e79-2e59-4476-6600-560e6a3f39de,API,Other,0,0,0.0,,Other,0
-d88a7560-01b0-05ee-0163-7af9d4526df0,API,Other,0,0,0.0,Select,Unemployed,1
-691a5d63-0b18-87e5-0747-c6ba4af78595,API,Other,0,0,0.0,Select,Unemployed,0
-6033a74e-2c0e-4880-0661-8f1c2f4448ec,API,Google,3,1213,1.5,Select,Unemployed,1
-af10b413-1438-99f4-5b13-1d67a10b8307,Landing Page Submission,Google,4,1370,4.0,Operations Management,Unemployed,0
-b778d64e-43d0-2bed-9f6f-34fb7544530c,API,Google,2,803,2.0,Select,Unemployed,1
-9e98da29-4dcc-9664-3cd3-9ce97a484f25,Landing Page Submission,Google,6,1079,6.0,Human Resource Management,Unemployed,1
-bf4902f0-51d5-8ede-9c5e-2cbc991b2651,Landing Page Submission,Google,6,555,6.0,E-commerce,Unemployed,0
-d0abe6ed-3419-4a3d-2805-861548ad003e,API,Other,0,0,0.0,Finance Management,Unemployed,1
-4df995fc-9907-374c-1e6f-b8eb198c022e,Landing Page Submission,Direct Traffic,4,241,2.0,Business Administration,Unemployed,0
-74c5af07-129a-7133-4717-049f9d222301,Landing Page Submission,Direct Traffic,5,608,5.0,Supply Chain Management,Other,0
-1f3bc829-a4c7-2b6a-8c7e-b561880c4c96,Landing Page Submission,Organic Search,4,852,4.0,Human Resource Management,Unemployed,1
-73f5f7f1-a0f8-a79f-7c7f-721395da9074,API,Other,5,274,2.5,Select,Unemployed,0
-c5239f0e-3754-82d9-715d-47f8db933404,Lead Add Form,Unknown,0,0,0.0,Human Resource Management,Unemployed,1
-c0502929-1c74-37a3-9e78-c0cae8e169cd,API,Other,0,0,0.0,Select,Unemployed,0
-8de63060-a1fa-175d-2caf-d79847fa6fc7,Landing Page Submission,Google,4,1261,4.0,Travel and Tourism,Unemployed,1
-bc264bc3-8b12-8c47-0e92-9a2e1d76a4ca,Landing Page Submission,Google,4,768,4.0,Human Resource Management,Other,0
-9fb69bcd-4da7-26b6-2b0d-63f6183829d6,Landing Page Submission,Direct Traffic,2,1319,2.0,Finance Management,Unemployed,0
-dfd73f7f-6e2b-6326-39ce-5aec426616f7,Landing Page Submission,Google,3,192,3.0,Legal Services,Other,0
-d7245895-984f-8656-1e9d-f0205bb14e92,Landing Page Submission,Direct Traffic,2,11,2.0,Operations Management,Unemployed,0
-f500bfa9-66db-1aaa-0ab0-ae45db498612,Landing Page Submission,Google,6,1803,3.0,Finance Management,Unemployed,1
-c4ba8f06-093f-a7a8-186f-e466ccc64b02,API,Other,0,0,0.0,,Other,0
-76f7a31a-57ce-6ebd-67a3-9bd77b1b95a8,API,Other,0,0,0.0,,Other,1
-9aa1edca-a795-6b4f-87fd-47c41af629b9,Landing Page Submission,Google,7,383,2.33,Supply Chain Management,Unemployed,0
-ee0d4ffe-333c-180a-0cdd-b6704d66058e,API,Organic Search,4,816,4.0,Marketing Management,Unemployed,1
-59d9b2db-0d67-8a46-782d-6df3edea8b26,API,Other,0,0,0.0,,Other,0
-61286262-5802-18f7-5b6d-88955375318b,Landing Page Submission,Organic Search,8,1268,4.0,Operations Management,Unemployed,1
-e6140e76-3cb4-7d26-0123-c1bcaefb145a,Landing Page Submission,Organic Search,4,271,4.0,Travel and Tourism,Unemployed,0
-f6665091-562d-37f0-5ed4-a7f8decf10f4,API,Google,2,297,2.0,Human Resource Management,Unemployed,0
-f9fcf86b-696e-a6a6-041c-6e741e66a242,Landing Page Submission,Direct Traffic,2,77,2.0,Human Resource Management,Unemployed,0
-a80a8268-9fd7-3205-035c-f9bd5d717cb4,Landing Page Submission,Google,5,24,5.0,Marketing Management,Unemployed,0
-7c3be7e6-5dd1-5a86-878f-7e4f50719b4b,Lead Add Form,Reference,0,0,0.0,Marketing Management,Working Professional,1
-1aca5b0a-a775-19a5-0aba-2f32688283a0,API,Google,14,148,14.0,Select,Unemployed,0
-ee27dd14-32f7-5cd4-3105-e20296a8865e,Landing Page Submission,Google,1,246,1.0,Human Resource Management,Unemployed,0
-cc55ce28-0f0a-6a78-9694-87710934998a,API,Direct Traffic,5,48,1.67,,Other,0
-16004e1e-63d6-0bb2-a0ca-5cbd62b2362b,Landing Page Submission,Direct Traffic,9,69,4.5,Human Resource Management,Unemployed,0
-e7c616f9-856f-6859-7239-1b91fcc612ec,Landing Page Submission,Organic Search,13,1311,1.86,Human Resource Management,Unemployed,1
-747034f5-2735-6345-0a38-765f8b140fd8,Landing Page Submission,Google,3,1411,3.0,Finance Management,Unemployed,0
-8e3711fa-194e-074e-73d9-27b572da1ab0,Landing Page Submission,Direct Traffic,2,3,2.0,Retail Management,Unemployed,0
-dc5ef27f-3b9e-3370-8024-d29154a79c94,Landing Page Submission,Direct Traffic,3,1061,3.0,IT Projects Management,Unemployed,1
-290fe978-66c7-3705-7ec2-afefa9eb6356,Landing Page Submission,Google,4,686,4.0,Finance Management,Unemployed,1
-e674bd32-05c9-32d2-6eb8-0078c46317aa,Landing Page Submission,Direct Traffic,8,1343,2.67,Human Resource Management,Unemployed,1
-0f8cbea1-0c17-2dc9-6fe4-8ab520f0370f,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-18739eaf-9b4f-9c7a-3db4-8f7ec5865f2f,Landing Page Submission,Google,6,726,2.0,Business Administration,Unemployed,0
-b6a2009e-7c7a-393f-9256-34675f1c4476,API,Other,0,0,0.0,,Other,0
-942d3ddc-5918-0113-0098-61c83abf758a,Landing Page Submission,Direct Traffic,4,1596,4.0,Retail Management,Unemployed,0
-a2361005-602a-516c-5a36-04fb134080d8,Landing Page Submission,Direct Traffic,8,220,4.0,Select,Working Professional,0
-9e78c424-1c36-99ab-4e42-f1d391087cb2,API,Other,0,0,0.0,,Other,0
-9ee643c9-26c3-63ea-67c5-7aaf119d672c,API,Google,26,1157,2.17,Marketing Management,Unemployed,1
-179d17d5-8d17-4978-530b-2a45f830613b,Landing Page Submission,Direct Traffic,2,813,2.0,Finance Management,Unemployed,1
-cfb76c19-08eb-122f-4e33-989573380217,API,Organic Search,3,677,1.5,Select,Student,0
-801404aa-1c6c-1a5a-2851-ed5af02c9027,Landing Page Submission,Google,2,849,2.0,Finance Management,Unemployed,1
-1f411905-4d75-807b-0c67-a50701ae42e2,Landing Page Submission,Organic Search,6,788,6.0,"Banking, Investment And Insurance",Unemployed,1
-d87f568b-9ce0-4e15-5332-d7fbaad7243f,API,Google,2,226,2.0,,Other,0
-35404e80-30b0-1ddd-2613-94f99d079e1f,Landing Page Submission,Google,2,833,2.0,Retail Management,Unemployed,1
-0a99d728-2cd7-9633-7464-f902156b9d05,Landing Page Submission,Direct Traffic,2,1271,2.0,Operations Management,Unemployed,1
-7eefadf8-9c56-3d8f-1819-8975330e30a0,API,Google,2,242,2.0,Select,Unemployed,0
-d2e6ec17-6651-0474-99ba-b93483a99bf5,Landing Page Submission,Direct Traffic,2,402,2.0,Media and Advertising,Unemployed,0
-4b07c1f8-1312-9161-198b-f47260783f89,API,Google,2,67,2.0,Select,Unemployed,1
-82fcd6d6-7e0e-8db8-6480-dc10a9387e29,Landing Page Submission,Organic Search,14,1290,3.5,Travel and Tourism,Working Professional,1
-de0ab74e-6ea3-0950-814f-bf768b59303f,Landing Page Submission,Google,4,1285,4.0,Finance Management,Unemployed,1
-1f8cce52-9faa-0931-9c35-702e9e243add,API,Other,0,0,0.0,,Other,0
-a541141f-565f-a40e-4a6e-a3a3f2953fbb,Landing Page Submission,Direct Traffic,1,340,1.0,Finance Management,Unemployed,0
-3dcb0163-9c81-7ca3-6612-0e4e08d656cb,Landing Page Submission,Organic Search,3,1367,3.0,Travel and Tourism,Unemployed,0
-ec08e2d4-9123-44b7-2861-f4dfba371f1d,Landing Page Submission,Direct Traffic,2,158,2.0,Rural and Agribusiness,Other,0
-0ad7b966-a5f3-4216-86aa-5da42e7695d7,Landing Page Submission,Google,4,765,4.0,Finance Management,Working Professional,1
-673db038-886e-2277-344d-1637101a466d,API,Other,0,0,0.0,Select,Unemployed,0
-70874f2e-7a83-1064-4784-870ce4ce0335,Landing Page Submission,Direct Traffic,3,326,3.0,Hospitality Management,Other,0
-2d668af5-1548-596e-500b-cbe610654ac4,Landing Page Submission,Organic Search,11,1054,2.75,Rural and Agribusiness,Unemployed,1
-4475c030-30a4-4af1-57fa-7134200858c7,Landing Page Submission,Google,10,1026,10.0,Supply Chain Management,Unemployed,1
-f5f8e382-5926-a345-5fc8-9fa154714ee1,Landing Page Submission,Direct Traffic,3,842,1.5,Finance Management,Other,1
-5213d568-02ee-8ed9-00c3-729c0ec547b6,API,Organic Search,7,1468,3.5,Marketing Management,Unemployed,1
-fc5abe2b-7013-166f-868e-086fd32e4c9b,API,Organic Search,4,190,4.0,Select,Unemployed,0
-e4a78b1f-446d-6d47-901f-ad8fba68357f,Landing Page Submission,Direct Traffic,2,76,2.0,Marketing Management,Other,0
-a4c3942c-7593-9c80-1b5e-5f5cc01a88d3,Landing Page Submission,Direct Traffic,1,241,1.0,Select,Student,0
-aca74f5a-24b0-60a3-0c67-f239b9bd1a1d,Landing Page Submission,Direct Traffic,4,140,2.0,Finance Management,Unemployed,0
-ed4c63e1-520d-86ba-1854-3379246b9e5b,API,Google,9,1046,1.8,Finance Management,Unemployed,1
-4c845e56-02dd-262f-1f49-aba617c1490c,Landing Page Submission,Direct Traffic,3,131,1.5,IT Projects Management,Other,0
-16e1e4b9-0f8b-4cd6-1119-a6564a9b0dc3,API,Organic Search,4,153,4.0,Select,Unemployed,0
-2c16eb67-5adc-83f7-66d1-902afbbe003c,API,Google,3,793,3.0,Select,Unemployed,0
-814b33df-06bd-2db5-6211-30f4651a9425,API,Google,2,1429,2.0,Hospitality Management,Working Professional,1
-8850459a-255e-5ab2-1cf3-dab9b0f7583b,API,Direct Traffic,13,1409,2.6,Select,Unemployed,1
-b26136e7-8744-53bc-01e2-4ed248b09215,Landing Page Submission,Google,4,1638,4.0,Finance Management,Unemployed,0
-dfb89648-74d5-1361-9b1c-e252ceb86335,Landing Page Submission,Direct Traffic,13,936,3.25,Finance Management,Other,0
-d1289899-3b5f-5ded-5ffc-4a5f1c8183ff,API,Other,0,0,0.0,Select,Unemployed,0
-4083455c-4f99-257a-681c-deb111dc8c1b,API,Other,0,0,0.0,Select,Unemployed,1
-4e428c04-24c1-59fc-3c45-7d05133b0e81,Landing Page Submission,Organic Search,5,811,5.0,Operations Management,Other,0
-26eabde8-9620-27e0-476c-30467d5587c5,API,Google,2,541,2.0,Select,Unemployed,0
-128ca76f-7dc2-984d-339e-76cb17cf62c0,Lead Add Form,Reference,0,301,0.0,Marketing Management,Unemployed,0
-6248ca7b-1fa0-2bf7-83af-f98be1163d45,Landing Page Submission,Google,6,461,2.0,Business Administration,Other,0
-051dd2bf-6ccf-8876-5059-de364e214699,Landing Page Submission,Organic Search,9,338,2.25,Finance Management,Other,0
-020800fc-620c-4a2c-719d-23406abc22bd,Landing Page Submission,Direct Traffic,9,354,3.0,Retail Management,Other,0
-e7b19125-4947-7418-a646-a5aac41a83e7,API,Direct Traffic,2,79,2.0,Select,Unemployed,0
-6d051dcc-73b1-052f-0f5d-c563d5671f35,Landing Page Submission,Google,3,686,3.0,Human Resource Management,Unemployed,0
-f5c4eab2-562a-3e38-8854-2698a6837027,API,Google,2,896,1.0,,Other,1
-e09ffd22-1911-91db-30cc-f31cd4e69b62,Landing Page Submission,Google,6,1070,3.0,Human Resource Management,Other,1
-06e3bb08-68eb-71a2-33f0-6333736188ad,API,Referral Sites,5,865,1.67,"Banking, Investment And Insurance",Unemployed,1
-b57e2067-16ad-925b-8138-3ec5a7d61610,API,Direct Traffic,5,949,1.0,,Other,0
-b766db37-1c92-935d-1cae-501f0db495ac,API,Google,2,1450,2.0,,Other,0
-b67638b7-496b-76a1-2f62-819f9141023b,API,Google,2,39,2.0,Select,Unemployed,1
-78116aa3-7576-962c-5e37-9e5c3afd5566,Landing Page Submission,Direct Traffic,2,979,2.0,Supply Chain Management,Other,1
-b245ca11-5ce6-90e7-a46d-95331e914eb6,Landing Page Submission,Organic Search,5,1722,5.0,Business Administration,Working Professional,1
-17820668-1207-0d1c-1baa-87cd0e2083c3,API,Google,3,736,3.0,Marketing Management,Unemployed,1
-ba29f85a-31af-7c05-41f9-11fb6a6550c3,API,Google,2,837,1.0,,Other,1
-1a09f08d-731f-1ce8-9e30-c74d6a9248be,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-05b6d45f-9ff4-3353-1de5-b64c18b65ac7,API,Organic Search,4,287,4.0,Select,Unemployed,0
-497270ff-4d25-a0d8-0147-98d03e289397,Landing Page Submission,Organic Search,5,1025,5.0,Human Resource Management,Student,1
-e8d9d892-902d-16d2-6bd8-bea1b1324041,Lead Add Form,Reference,0,0,0.0,Finance Management,Student,1
-8cced9cc-79c9-61c2-5d7b-679133092787,API,Google,1,803,1.0,,Other,0
-897df0f9-4113-8f59-6199-53226aba4c55,API,Google,2,43,1.0,Select,Unemployed,1
-4f09c0e1-9371-a552-8ec4-c34d3edc1d66,Landing Page Submission,Organic Search,3,225,3.0,Finance Management,Other,0
-5facfd81-523e-08c4-6c9f-f6f527e18d72,API,Other,0,0,0.0,Business Administration,Unemployed,1
-4623ea2c-1f4d-825c-4b2f-d5511fd87c17,Landing Page Submission,Direct Traffic,7,1100,2.33,IT Projects Management,Unemployed,1
-1ee14ab7-97b7-334b-0f06-1937cdf532fa,API,Organic Search,2,61,2.0,Select,Unemployed,0
-1e1a166a-3f6c-5405-9cb3-038c0f473460,API,Other,0,0,0.0,,Other,0
-c403a8d8-5c8a-0e82-0383-c53d0d2d5bf4,API,Google,3,45,3.0,IT Projects Management,Unemployed,0
-45d884d8-84b9-3194-9e33-0a83990212fd,API,Other,0,0,0.0,Select,Unemployed,1
-3a1c87e0-7c11-6665-98c1-7a29ff390e05,Lead Add Form,Youtube Channel,0,0,0.0,Business Administration,Unemployed,1
-6fa464d7-08b4-95b4-92ab-c21b6d7688d9,Landing Page Submission,Direct Traffic,15,415,7.5,Travel and Tourism,Other,0
-235efe99-8069-a767-10d0-26c9764b203a,API,Organic Search,9,1573,4.5,Operations Management,Unemployed,1
-2b8ae462-3ab8-35e1-9e19-fbff54433566,API,Google,2,188,2.0,Marketing Management,Unemployed,1
-7e77996e-933e-4459-4a79-0c03aab115f8,Landing Page Submission,Organic Search,10,1337,5.0,Business Administration,Unemployed,0
-71ee8644-5472-7bdc-707d-310dcf9c28ab,Landing Page Submission,Direct Traffic,3,193,3.0,Finance Management,Unemployed,0
-4e052d19-1c62-98e3-8431-b560899101ca,API,Other,0,0,0.0,,Other,0
-e02f36ff-32b6-3084-892f-de900fd101ba,API,Referral Sites,6,462,6.0,Select,Unemployed,0
-74298851-788a-a291-9d1f-80bed8045359,API,Google,10,16,5.0,,Other,0
-da608678-1467-6a88-36f0-7227de37a358,Landing Page Submission,Direct Traffic,4,1402,2.0,Business Administration,Unemployed,1
-ae7fafd7-31a1-4c7c-2341-ada4bb8c7b42,API,Organic Search,1,348,1.0,Select,Unemployed,0
-d99f8f2c-0233-7a2c-224c-c73d0a232883,API,Google,4,678,2.0,Select,Unemployed,1
-d21c7dc8-9098-4d4b-3c90-e947c2c741d4,API,Other,0,0,0.0,Select,Unemployed,1
-103c5eff-5d7b-2d65-a792-ab35baf54f13,Landing Page Submission,Direct Traffic,2,321,2.0,Finance Management,Unemployed,1
-38d43483-135f-0744-9381-768efa12859f,Landing Page Submission,Organic Search,9,1047,9.0,Hospitality Management,Working Professional,1
-df74842d-1b55-0685-98a0-31f212779ed8,API,Other,0,0,0.0,,Other,0
-3e98e02a-096b-1fca-9d24-3abd315861b1,Landing Page Submission,Google,5,66,2.5,Media and Advertising,Unemployed,0
-03d80d44-0a34-2e09-3a44-7fb9766a97a9,Landing Page Submission,Organic Search,4,12,4.0,"Banking, Investment And Insurance",Unemployed,0
-4789684d-4e78-6666-a18d-87971a095393,Lead Add Form,Reference,0,0,0.0,Marketing Management,Working Professional,1
-b58a85d3-2455-6160-12fc-2231d75e2875,API,Other,0,0,0.0,Select,Unemployed,0
-6337ad7e-2557-7841-a616-62568c9a93a5,API,Other,0,0,0.0,,Other,0
-ad9f34bb-6018-7c08-a103-2184149c0d03,Landing Page Submission,Direct Traffic,2,333,2.0,Finance Management,Unemployed,0
-232f39d9-3496-2985-1873-abe88fc43d81,Landing Page Submission,Direct Traffic,4,1149,2.0,Select,Unemployed,0
-2d4043fd-3dd6-7d6a-19cd-2b65569e6483,Landing Page Submission,Organic Search,6,406,3.0,IT Projects Management,Unemployed,0
-9c47759b-a29d-580c-120d-319116cb807c,Landing Page Submission,Direct Traffic,2,187,2.0,IT Projects Management,Unemployed,0
-60cd47fa-75bb-6789-936f-65c1ba756619,API,Google,2,91,1.0,,Other,0
-0caf208a-41a4-4690-5b5f-86ab7b1c1c36,Landing Page Submission,Direct Traffic,2,289,2.0,Select,Unemployed,0
-53b833d5-2e67-327d-6130-54d1a794713b,API,Organic Search,2,1198,1.0,Select,Unemployed,1
-528a347b-23ac-96ad-32b9-3127741592d7,Landing Page Submission,Direct Traffic,2,72,2.0,Healthcare Management,Other,0
-428749c2-1fd0-5d60-2209-b7d1670b1ea1,API,Google,2,315,1.0,Select,Unemployed,0
-b309c56f-4d83-31ee-446d-7f856e17199d,Landing Page Submission,Google,9,246,3.0,Finance Management,Unemployed,0
-438b3aa3-88ec-2ba8-4cca-0f1dc61f9955,Lead Add Form,Unknown,0,0,0.0,Finance Management,Working Professional,1
-c2c1a976-834a-2cc5-7be6-1b05777f2f52,API,Google,4,734,4.0,Operations Management,Unemployed,1
-55f100b5-3025-6beb-70fe-0f4a9aa32867,Landing Page Submission,Google,5,240,5.0,"Banking, Investment And Insurance",Unemployed,0
-c66ed015-a5b4-6c00-824e-1d4dc2d313cd,Landing Page Submission,Google,5,542,5.0,Legal Services,Unemployed,1
-bd331758-a28e-0217-02e0-f742d220987b,Landing Page Submission,Organic Search,6,295,6.0,Travel and Tourism,Unemployed,1
-8595a2a4-1413-89f3-5995-646a08c0196d,Landing Page Submission,Direct Traffic,4,80,4.0,Operations Management,Unemployed,0
-a903aef6-3fe2-88be-a332-369ccf043d70,Landing Page Submission,Direct Traffic,2,450,2.0,Finance Management,Unemployed,0
-456812d2-6604-803b-6ba5-f261cfee9749,Landing Page Submission,Google,3,952,3.0,IT Projects Management,Unemployed,0
-0497c6f4-9b8a-11ba-109e-9507f783092d,API,Organic Search,7,1237,7.0,Select,Unemployed,1
-cf94e000-3163-3314-8e84-ff4f503b31f9,Landing Page Submission,Google,12,1117,2.4,Supply Chain Management,Unemployed,1
-52404ac1-a653-a001-03fa-9dfbf30952e9,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-4857a4b8-0f3c-589d-8c8e-e5f80a4d2e1f,Lead Add Form,Reference,0,0,0.0,"Banking, Investment And Insurance",Working Professional,1
-cb53d803-364d-2737-2c2a-e5173e306251,API,Other,0,0,0.0,Select,Unemployed,1
-cc1da4de-28a2-73d2-9560-4d39d2dc01ea,Landing Page Submission,Direct Traffic,2,1802,2.0,Finance Management,Unemployed,1
-aff81271-0fc5-2ee5-0e42-f5992c3e3887,Landing Page Submission,Google,4,60,4.0,Operations Management,Other,0
-197018a0-4df7-0c14-5913-d0fc8e856cec,Landing Page Submission,Google,5,294,2.5,Healthcare Management,Unemployed,0
-1166e1a8-09af-2af6-819a-7141f9c35625,Landing Page Submission,Google,13,571,6.5,Supply Chain Management,Other,0
-97608729-2490-118a-9fbf-9f34228105f7,API,Other,0,0,0.0,Select,Student,0
-565160c5-1c32-0475-7bbd-ffa472357c13,API,Other,0,0,0.0,Marketing Management,Working Professional,0
-e5bf9f9e-18d9-7fd8-8768-beff0cb862d4,API,Other,0,0,0.0,Select,Unemployed,0
-7316d450-1ccc-798c-0540-4844f80b87e6,Landing Page Submission,Google,5,7,2.5,Human Resource Management,Unemployed,0
-9b4621d4-69e7-184b-4306-940ee24c77f8,Landing Page Submission,Organic Search,8,1032,8.0,Human Resource Management,Other,0
-6cc58a55-3d4c-4330-0490-79a658b5468a,Landing Page Submission,Direct Traffic,8,50,2.67,Retail Management,Unemployed,0
-8a46bd96-878d-6389-5181-453994e190ea,Landing Page Submission,Direct Traffic,6,15,6.0,Human Resource Management,Unemployed,0
-4c9a09eb-5640-51c8-2f0c-61010ca4a686,Landing Page Submission,Direct Traffic,3,110,3.0,E-commerce,Working Professional,1
-faf3871c-1be8-53fa-5a74-0061ee7799c9,Landing Page Submission,Organic Search,6,115,6.0,Business Administration,Unemployed,0
-2865ee51-960b-33ee-2901-c4b37e2d6b98,API,bing,3,358,3.0,,Other,0
-fd925c34-02d7-3f34-826e-9bec11b93ae5,API,Other,0,0,0.0,,Other,0
-c1fd2b7f-822e-5d7d-1aff-44625091a784,API,Organic Search,2,278,2.0,Select,Unemployed,0
-70b7ca5f-9581-15b6-61a7-02a1a73f3399,API,Other,0,0,0.0,Select,Unemployed,0
-42a9e072-6730-4922-2e57-62163fc432b4,Landing Page Submission,Direct Traffic,4,150,4.0,Hospitality Management,Unemployed,0
-48f410b4-7b20-88f7-6e4c-75484bf461f2,API,Other,0,0,0.0,,Other,1
-9f7398c4-3fdc-1fd8-51f1-5e8bd4b193ee,API,Google,3,1478,3.0,Business Administration,Unemployed,0
-4c13d95c-1f97-73f7-3278-57ddf5b26843,API,Google,2,915,2.0,Select,Unemployed,1
-c637f7a4-5a02-26db-2232-d833dec08d2b,Landing Page Submission,Direct Traffic,2,1551,2.0,Business Administration,Working Professional,1
-57ab3bd2-8d07-252a-696e-c6fff3c53cc1,API,Organic Search,2,1468,2.0,,Other,1
-2832291c-7f1d-53bb-4d9e-182d26007cce,Lead Add Form,Reference,0,1070,0.0,Marketing Management,Unemployed,1
-83ad3616-492e-7fb4-59c1-d28f2c4802dc,API,Other,0,0,0.0,,Other,0
-276f4e58-7255-8c00-8a36-16b4a8050988,Landing Page Submission,Google,3,352,3.0,Legal Services,Unemployed,0
-dbfcfbc0-4bc6-1f81-24b2-b7117a731c2e,Landing Page Submission,Direct Traffic,4,874,2.0,Human Resource Management,Unemployed,0
-3122f1a3-0a87-64cb-4f31-aeb7a9ae6b1b,Landing Page Submission,Google,6,148,3.0,Human Resource Management,Unemployed,0
-98dab817-1451-9936-12c1-a45f476e4462,Landing Page Submission,Direct Traffic,5,1450,5.0,Marketing Management,Unemployed,0
-a7d48ee8-9279-41e7-7138-156b549c1bd8,Landing Page Submission,Google,5,232,2.5,Human Resource Management,Unemployed,0
-01188be3-7860-52ac-79d2-3b90ecde1fc1,API,Other,0,0,0.0,Select,Unemployed,0
-88e9d729-9dcd-721a-47fb-07725d7f8fa1,Landing Page Submission,Direct Traffic,5,1763,1.67,Finance Management,Unemployed,1
-311e89c6-0067-414e-29a6-1c8ba3b30f8d,API,Organic Search,2,413,2.0,Select,Unemployed,0
-76d3f9d1-5da6-658b-00c2-60618ab6a7ad,Landing Page Submission,Direct Traffic,4,1224,1.33,Finance Management,Other,0
-9df54e5c-320b-63c0-7ac5-32e20ae58f4d,API,Organic Search,26,120,13.0,Human Resource Management,Working Professional,1
-77a52417-744d-2ba4-56ce-cdd091ed60d5,Landing Page Submission,Google,6,274,2.0,Marketing Management,Unemployed,1
-9cb82ef7-7cb7-087d-5b81-70a0ee1f1f97,Landing Page Submission,Direct Traffic,2,329,2.0,Human Resource Management,Unemployed,0
-4af085ec-2328-53be-20fe-82fb37b397ed,Landing Page Submission,Direct Traffic,5,1459,5.0,Finance Management,Unemployed,1
-1fe1e2b0-44fe-2e54-7eb1-d2e8de6476ec,API,Other,6,1094,2.0,Operations Management,Unemployed,1
-17ebc3a4-6166-004d-1590-854df8170bb0,Landing Page Submission,Google,2,729,2.0,"Banking, Investment And Insurance",Unemployed,0
-20b188c7-1a2b-7fc1-a24b-40e316877a3e,Landing Page Submission,Direct Traffic,2,424,2.0,Business Administration,Unemployed,1
-88428fba-9b06-7a62-a048-e64206af29f7,API,Direct Traffic,6,120,6.0,"Banking, Investment And Insurance",Other,0
-6a786077-074c-65c2-2fa5-c50f85ad1c43,API,Organic Search,3,718,3.0,Select,Unemployed,0
-cd3ea52a-165c-2c40-3c6e-1af4c1957611,API,Google,2,4,2.0,Select,Unemployed,0
-9b16b38f-0836-702e-67d0-1ac1997c675e,Landing Page Submission,Google,4,1670,4.0,Media and Advertising,Unemployed,1
-e005643b-02db-638e-3116-374db60801cb,API,Referral Sites,2,1944,2.0,,Other,0
-37d4b976-8038-8ec6-8d19-90b86c713041,Landing Page Submission,Google,5,938,5.0,Finance Management,Working Professional,1
-8a9f7d54-54ce-1776-1e12-1bc1fa15741e,API,Organic Search,4,1734,4.0,,Other,1
-0a551ed9-7fd6-65a1-2eb6-a59f24c32cab,Landing Page Submission,Direct Traffic,2,438,2.0,Human Resource Management,Unemployed,0
-8ae83801-9f18-081f-08ab-d8986c023139,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-a1db8930-33b8-a434-1efc-47d4e982a391,Landing Page Submission,Direct Traffic,2,334,2.0,Finance Management,Unemployed,0
-c259613d-960c-8d3a-6e6e-30708b597b72,API,Direct Traffic,2,196,2.0,Select,Unemployed,0
-3543acf1-3d5e-8636-41ea-5ff2fa3d2236,Landing Page Submission,Organic Search,8,164,8.0,Retail Management,Other,0
-fc064d2b-8adf-2c1c-4880-b60c95d47d37,API,Google,3,1562,1.0,,Other,0
-83396441-1b61-9d90-6ea7-770ca5e304c4,Lead Import,Facebook,0,0,0.0,Finance Management,Unemployed,1
-fe497d8f-1eed-3e33-07d1-d38166611667,Landing Page Submission,Google,4,1148,4.0,Business Administration,Unemployed,1
-090508cc-73c9-3d4e-9361-1f139a297c6b,Landing Page Submission,Direct Traffic,2,516,2.0,Finance Management,Working Professional,0
-dc9ee53b-5ba4-998b-4184-163f71e41032,Landing Page Submission,Google,4,1317,4.0,Finance Management,Unemployed,1
-4384e5bc-428f-7696-03e4-8e8877a28a31,API,Google,2,331,2.0,,Other,1
-ef7b8940-12b5-9b95-29c6-071389888250,Landing Page Submission,Direct Traffic,5,329,5.0,Finance Management,Unemployed,0
-2d0d861c-3b5d-5a17-4061-6a6437c40578,API,Organic Search,5,1084,5.0,,Other,1
-53f30279-0d05-7fa2-3491-54fce1015cc8,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-32094ac6-97f1-7818-686b-f6633e0e44d5,API,Other,0,0,0.0,,Other,0
-89d50300-a15d-a594-3b56-cd36574d4d7f,API,Google,24,282,3.43,Human Resource Management,Unemployed,1
-c26acddf-394e-4de8-3942-0ad65a629ccb,Landing Page Submission,Direct Traffic,3,294,3.0,Human Resource Management,Working Professional,1
-3d3fc32c-9228-0b56-6d5a-fa6a40e12ef9,API,Google,6,83,3.0,Finance Management,Unemployed,0
-720276a2-5abf-2501-635c-81d39dba0002,API,Google,8,1286,4.0,Human Resource Management,Unemployed,1
-c2035a88-43a6-928e-6c84-694afcb44136,Landing Page Submission,Direct Traffic,4,631,4.0,Marketing Management,Other,1
-14fe324a-981b-0280-80e6-179d8e1e1c4b,API,Other,0,0,0.0,,Other,0
-38d5a65f-3c85-66d1-a42c-8f037d8a6d4e,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,0
-ad7285f3-1f84-0eae-a3ae-a2677957297e,API,Other,0,0,0.0,,Other,0
-fead6266-5217-08e9-55ef-02102d603206,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,1
-eefabaf6-5d9d-1a56-396b-fcefe7229166,API,Organic Search,9,1125,9.0,Select,Unemployed,1
-432c1398-34d3-7a69-576b-222aea3b8555,Lead Add Form,Reference,0,0,0.0,"Banking, Investment And Insurance",Working Professional,1
-b0ae9e47-362c-75f7-2b9f-e5e3142771d2,API,Organic Search,3,21,3.0,Operations Management,Working Professional,1
-dc180fde-55e5-2bc6-634d-2524115f41e6,API,Direct Traffic,2,396,2.0,,Other,0
-8d4c1467-8a5c-276b-12cf-b47739aba615,Landing Page Submission,Google,5,104,5.0,Legal Services,Other,0
-2e1f922c-9b9d-0729-9a52-2476b5909ae3,API,Other,0,0,0.0,Select,Unemployed,1
-58a5b399-7229-9967-545f-d07a019b09da,API,Other,0,0,0.0,,Other,0
-c329ac3f-915a-03b6-8973-ba100a890272,Landing Page Submission,Direct Traffic,5,1155,1.67,IT Projects Management,Unemployed,1
-e3aafc18-2029-999a-2649-d65853064e05,API,Other,0,0,0.0,,Other,0
-ed5f1e39-064f-4c4d-2e88-a43125d23e5a,API,Other,0,0,0.0,Select,Unemployed,0
-e199e93a-850e-7b97-0900-a2ff8b659e4e,Landing Page Submission,Google,5,161,5.0,Operations Management,Unemployed,0
-fca527c3-7cec-1024-9129-491303d036cc,Landing Page Submission,Direct Traffic,5,282,1.67,Marketing Management,Unemployed,1
-13e3da34-a74e-7c56-a051-4eb06d229c94,Landing Page Submission,Google,5,814,5.0,Marketing Management,Unemployed,1
-83731946-551a-74c4-11a3-760eec556e67,Landing Page Submission,Organic Search,2,387,2.0,Travel and Tourism,Unemployed,0
-eeb9d895-09f3-27bf-6b3a-4535c2473ae4,Lead Add Form,Reference,0,0,0.0,Hospitality Management,Unemployed,1
-42cf0728-6a52-88a6-14c8-ba230b3324ae,Landing Page Submission,Direct Traffic,1,206,1.0,Finance Management,Other,0
-04ec439e-837b-9829-9346-ce5aefc9068a,Landing Page Submission,Google,2,1188,1.0,Finance Management,Student,0
-f731448d-3ab8-7551-580c-4b197f2720d4,Landing Page Submission,Google,8,1144,2.0,Marketing Management,Working Professional,1
-1d13bf3f-6ac4-1f6b-84c7-9ae7873c2d7f,Landing Page Submission,Google,5,176,1.25,Supply Chain Management,Unemployed,0
-79fcfe3c-867a-36fa-29b7-c6a3fe2932a6,Landing Page Submission,Direct Traffic,5,1149,5.0,Travel and Tourism,Unemployed,1
-63bf05bc-5fb0-0a27-0c23-cf30a7cf88fd,Landing Page Submission,Direct Traffic,2,1047,2.0,Operations Management,Unemployed,0
-6f1943c7-4a06-6935-25e3-927f832da121,Landing Page Submission,Google,3,512,3.0,Business Administration,Unemployed,1
-7082f6df-82d0-63f2-60c7-2175229d40d3,API,Other,0,0,0.0,Select,Unemployed,0
-9e112bdc-2434-880a-0581-df39e7266af6,Landing Page Submission,Google,4,1500,4.0,IT Projects Management,Unemployed,1
-8c683040-55ac-5335-5fd1-ebe67ef578ba,API,Google,5,51,2.5,Select,Unemployed,0
-2c765c53-665b-703c-4c05-1af8075453ec,Landing Page Submission,Organic Search,5,255,2.5,Human Resource Management,Other,0
-07fb4542-9c70-45d7-2e26-6f07c9559b7b,API,Organic Search,4,190,4.0,,Other,0
-ee539aaa-7f25-7681-12c9-b6502782a568,Landing Page Submission,Direct Traffic,2,499,2.0,Finance Management,Other,0
-0a3069e9-9941-601f-a417-f0c41e967d88,Lead Add Form,Reference,7,866,7.0,Finance Management,Unemployed,1
-5811d4f1-5afc-0bc0-7ada-d6c005c06ca6,Landing Page Submission,Organic Search,5,255,5.0,IT Projects Management,Unemployed,0
-2c67da08-2b0d-4633-6d81-672bc1d429be,Lead Import,Facebook,0,0,0.0,Human Resource Management,Unemployed,1
-76a8dd16-18cd-7194-902a-0a6ac6da7576,Landing Page Submission,Organic Search,4,137,4.0,Business Administration,Other,1
-fab7f865-5556-6d4e-3404-00b1d40674af,Landing Page Submission,Google,2,137,2.0,"Banking, Investment And Insurance",Other,0
-1e6b76de-8a6e-1d95-a06f-ac73a96c38cc,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,1
-45d0271e-0a07-74f6-0276-9defd6cd524b,Landing Page Submission,Organic Search,7,37,7.0,Marketing Management,Other,0
-d270ea84-1030-2ea8-8796-46d66ecd3fe7,API,Other,0,0,0.0,Select,Unemployed,1
-4a65f3d0-7fa5-2700-11b3-9a40661f72f7,Landing Page Submission,Direct Traffic,4,419,1.33,Marketing Management,Unemployed,0
-049bf2e3-00df-61d2-693d-99266f2b0aad,Landing Page Submission,Direct Traffic,3,317,1.5,IT Projects Management,Unemployed,1
-18889dd7-3847-7b92-6453-e803db465562,API,Other,0,0,0.0,Select,Unemployed,0
-c59c1f8d-5416-128b-a7ba-fce8b3845465,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-72211406-411d-05cd-7dac-3da6d5ea829b,API,Google,2,200,2.0,Select,Unemployed,0
-410a282c-715a-6b3a-689a-8fda247e74d2,Lead Add Form,Reference,3,1076,1.0,Finance Management,Unemployed,1
-a6704f97-3105-693e-474b-1d7899c060f7,Landing Page Submission,Google,4,692,4.0,Marketing Management,Unemployed,1
-63522ad8-966d-6411-69d2-b2c840cc3d53,Landing Page Submission,Direct Traffic,1,328,1.0,Select,Student,0
-3dc9da64-40a7-027c-0514-fa89b3277758,Landing Page Submission,Direct Traffic,6,267,1.2,Finance Management,Unemployed,1
-38814814-040f-8a90-3a8f-af8af3e9611e,Lead Add Form,Reference,0,1127,0.0,Select,Unemployed,1
-60a88068-2605-341f-9d9d-1b85540c2e7f,Landing Page Submission,Google,7,720,3.5,Supply Chain Management,Unemployed,0
-6f192c96-1a4a-6fb6-0a6d-2a5f8ba79fc3,API,Google,2,36,2.0,Select,Unemployed,0
-42dc9b95-27d5-4d1d-3c27-ece0dad9605a,Landing Page Submission,Organic Search,2,330,2.0,Finance Management,Working Professional,0
-0eb264ac-0903-5421-8b51-21afe3f89aef,Lead Import,Facebook,0,300,0.0,Select,Unemployed,0
-270b0e86-7cc8-a4cb-82b8-6e0ac2f028d5,Landing Page Submission,Google,7,130,1.4,Supply Chain Management,Unemployed,0
-cec10788-9984-52b4-36d3-a11c605906e4,Landing Page Submission,Direct Traffic,2,389,2.0,Finance Management,Unemployed,0
-92da5482-23d5-2a37-7fcd-9b2766d5486e,API,Organic Search,8,14,8.0,Select,Unemployed,0
-d203118e-4f85-1a29-1e84-eb3f80490df8,Lead Import,Facebook,0,97,0.0,Select,Unemployed,0
-64aa463f-127e-a5c2-2409-affbb1dc5c3d,API,Other,1,1076,1.0,Select,Unemployed,1
-6f617f65-796d-0b1d-3890-7b604e7784e3,Landing Page Submission,Direct Traffic,1,594,1.0,Human Resource Management,Other,1
-9e9f5693-a421-668c-9d5f-f2841726498f,Landing Page Submission,Google,2,1437,2.0,Finance Management,Other,1
-59321920-8170-0f5e-7c7f-1527c13396ee,API,Organic Search,2,84,2.0,Select,Unemployed,0
-53ac3e15-603f-0ae5-50f0-7b72df5b2618,Landing Page Submission,Referral Sites,12,493,12.0,Marketing Management,Other,0
-37e789af-08fb-45ac-3dae-85ba58ae4807,Lead Add Form,Reference,0,0,0.0,Business Administration,Working Professional,1
-6dc10b09-3bbc-3a8a-2370-a70bb0833b75,API,Google,2,65,1.0,,Other,0
-1e0ad756-92e6-7dd7-5391-9da4f28e5569,Landing Page Submission,Google,4,25,4.0,Operations Management,Unemployed,1
-60b104f1-4762-0d4e-2788-01a5b13680a4,Landing Page Submission,Direct Traffic,4,1040,4.0,Legal Services,Unemployed,1
-e10baa51-a219-0b14-000f-ce2004920b89,Lead Add Form,Reference,0,123,0.0,Human Resource Management,Working Professional,0
-f5df2762-9161-3768-4b22-9d63f00135d7,Landing Page Submission,Direct Traffic,2,141,2.0,"Banking, Investment And Insurance",Other,0
-53f942bd-3074-4ac7-0f93-43df381927ed,Lead Add Form,Reference,0,0,0.0,Finance Management,Unemployed,1
-0da890f0-72c2-91be-5da6-0a250f605e56,API,Google,2,221,2.0,Human Resource Management,Working Professional,0
-193b9e68-11a5-9122-193f-ae562e001035,Landing Page Submission,Organic Search,3,151,3.0,Marketing Management,Unemployed,0
-215e9261-1206-03ba-2e78-987a5cd10bc4,API,Direct Traffic,5,35,1.25,Select,Unemployed,1
-148bcfed-7d97-7124-2620-26b860b4a256,Landing Page Submission,Direct Traffic,3,46,3.0,Finance Management,Unemployed,0
-19cea14f-1bdb-54ee-8e85-4ae04e318206,Landing Page Submission,Organic Search,15,1042,15.0,Retail Management,Unemployed,0
-bf669a31-16c5-7023-8ddb-d5e0046e12a9,Landing Page Submission,Direct Traffic,3,77,3.0,Human Resource Management,Working Professional,1
-3dcf1cde-6aac-1300-553e-b4b1a9c55ff4,API,Other,0,0,0.0,,Other,0
-14961ee6-77da-76d1-4720-830dba421766,Landing Page Submission,Direct Traffic,1,192,1.0,,Student,0
-0c7f0ba8-6337-1521-2170-ff2be36c9485,Landing Page Submission,Google,5,777,5.0,Business Administration,Unemployed,1
-414acbe6-a1b1-767b-44cd-80b6a421194d,Landing Page Submission,Google,3,535,3.0,Supply Chain Management,Working Professional,1
-b9800ebd-3ba2-3e98-9517-e8b5aa35299f,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,1
-1ba26ece-1f37-a427-99e3-c374b6df793c,API,Google,2,71,2.0,Select,Unemployed,0
-4385b31b-171b-71a3-812e-414ea7361165,API,Other,0,0,0.0,Select,Unemployed,0
-846cf5e9-8c04-0984-923f-cdc8f3ea715b,Landing Page Submission,Google,5,1362,5.0,Legal Services,Unemployed,0
-437b5588-8e26-9d34-22ab-5f87b77572c6,Landing Page Submission,Organic Search,2,1449,2.0,Finance Management,Unemployed,0
-032f814b-7c24-7ff9-5cb4-c91fb2ce638b,Landing Page Submission,Google,4,10,4.0,Finance Management,Unemployed,0
-3a68b96e-6f03-3974-377c-00b966a88cc8,Landing Page Submission,Google,2,1318,2.0,Supply Chain Management,Unemployed,1
-36ca6a36-4232-5308-545e-5b10a2ce4aa1,Lead Add Form,Youtube Channel,0,1463,0.0,Select,Unemployed,1
-a5dab6b8-a3b7-8f37-2a17-5d9ed6918d96,Landing Page Submission,Direct Traffic,2,53,2.0,Marketing Management,Unemployed,0
-e4e0a239-815a-594d-047d-d1d310a62f53,API,Other,0,0,0.0,Operations Management,Unemployed,1
-c708e8f1-938d-6f8e-2a92-a61cc74b246b,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-bdce429f-5d42-7581-5638-e7a754cb863f,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,0
-9116043e-0b13-3821-1db5-8185a568967d,Landing Page Submission,Direct Traffic,2,73,2.0,Finance Management,Unemployed,0
-86c8b3a6-3261-797b-9562-1e58745d6163,Lead Add Form,Unknown,0,1378,0.0,Select,Unemployed,1
-7cb0330c-5cdb-759e-9b7d-4c3c0ce065c4,Landing Page Submission,Organic Search,9,143,3.0,IT Projects Management,Other,0
-dfbd456a-81b6-8997-353e-4d8819003824,Landing Page Submission,Google,3,47,3.0,E-commerce,Unemployed,1
-6883eee3-0b8c-5693-8c3a-4a07a9010d31,API,Other,0,0,0.0,Select,Unemployed,0
-e3e3d6e9-4cfc-0115-56eb-84748c4365de,API,Organic Search,5,22,5.0,Select,Unemployed,0
-7e2e8877-310e-02c6-3da9-64b3b93854df,API,Other,0,0,0.0,Select,Unemployed,1
-63910005-84ca-8ac4-894a-403974db8bda,Landing Page Submission,Google,6,116,3.0,Operations Management,Working Professional,1
-0256cb91-a0cf-84b2-7f31-d74f9b818734,Landing Page Submission,Direct Traffic,14,143,1.56,Marketing Management,Unemployed,0
-69252223-a5fe-1e46-a1f8-f02b11f8171d,Landing Page Submission,Direct Traffic,6,195,6.0,Finance Management,Unemployed,0
-e30512c6-4cd6-66be-3e6e-e567e5e16c6f,API,Other,0,0,0.0,,Other,0
-12ca0758-060c-5959-1ea1-099033e0688f,Landing Page Submission,Direct Traffic,8,362,2.67,Marketing Management,Other,0
-8c65eeff-501c-1442-0fd6-3d2406c94d64,API,Google,3,1021,3.0,Retail Management,Unemployed,1
-74d79f17-1ec3-8e5a-a5fe-529a023049d0,API,Google,3,752,3.0,,Other,0
-a77982b2-1915-0c96-45af-619acae51d64,Lead Import,Facebook,0,19,0.0,Select,Unemployed,0
-86c4a75d-1cb0-581b-2087-8e9078db1f7a,Landing Page Submission,Direct Traffic,3,1494,3.0,Business Administration,Working Professional,1
-7f691f4d-1b43-77fa-4fb2-064c4f294658,Landing Page Submission,Google,5,201,5.0,Travel and Tourism,Other,0
-5725ed54-4c21-8185-6605-0b2ee95d2789,API,Google,2,31,2.0,Select,Unemployed,0
-17623f31-802f-6f44-2e21-3d1c016453c5,Landing Page Submission,Google,5,157,5.0,Marketing Management,Unemployed,0
-08c95a6d-7473-9da7-2b41-f81bfe986b85,API,Other,2,1134,1.0,Marketing Management,Student,1
-ddc59c10-6197-9e2b-0260-fd4dfdab5080,Landing Page Submission,Direct Traffic,1,1156,1.0,Business Administration,Other,0
-27e30088-2bb9-7f58-2875-e332fe7e0704,API,Organic Search,13,78,2.17,,Other,0
-e161151c-5b5e-7382-0776-341eda80a6d1,Landing Page Submission,Direct Traffic,10,1448,5.0,Business Administration,Unemployed,0
-3b15f5c6-a1fe-3d54-3755-64aa7db700a7,API,Other,0,0,0.0,,Other,0
-20ecef79-775c-2a1d-8923-d21446eb3e5e,API,Google,5,1356,1.25,Legal Services,Other,1
-a66e6e5a-9f66-721f-8c08-a288dd456bf5,Landing Page Submission,Direct Traffic,5,1062,5.0,Healthcare Management,Unemployed,1
-70391320-45d8-84bc-0fd6-9da84f074f38,Landing Page Submission,Organic Search,5,115,5.0,Healthcare Management,Other,0
-1b5a4095-43ee-3224-94b3-1aed400b5041,Landing Page Submission,Google,4,482,4.0,Human Resource Management,Other,0
-0348d59d-1524-8989-0162-880387e96714,Landing Page Submission,Direct Traffic,2,413,2.0,Marketing Management,Unemployed,0
-fdde3b8d-288e-5a1c-636d-5700880f5d50,Landing Page Submission,Direct Traffic,2,883,2.0,Operations Management,Unemployed,0
-953a50f4-1a18-36c9-6fbe-b5512b47597e,Landing Page Submission,Direct Traffic,5,121,5.0,Business Administration,Unemployed,0
-43a95a4a-54e9-304f-7b24-72a44b4823aa,Landing Page Submission,Direct Traffic,4,1256,4.0,Retail Management,Working Professional,1
-d729ec60-5d16-4b95-820d-bfe245645680,API,Google,2,1240,1.0,IT Projects Management,Unemployed,1
-125c2f86-37bd-3f1a-2fc8-f7003e5f9c64,Landing Page Submission,Google,3,62,3.0,Human Resource Management,Unemployed,0
-7068f188-4f30-6482-a190-e4f8710832b0,Landing Page Submission,Google,4,1375,4.0,IT Projects Management,Unemployed,1
-fe2ef361-2c65-6c86-119f-135e48841914,Landing Page Submission,Organic Search,4,1,4.0,Finance Management,Unemployed,1
-3b3ee206-a63b-24c7-9364-bb342dac44ea,API,Other,0,0,0.0,Select,Unemployed,0
-742beb29-199c-7fc1-3b38-8b5b9cfd6de5,Landing Page Submission,Direct Traffic,3,261,3.0,"Banking, Investment And Insurance",Other,0
-75db6e9f-54a3-9e6f-71da-16d976645ff3,Landing Page Submission,Organic Search,5,164,5.0,Finance Management,Other,0
-9d2501a4-11b4-8899-52ac-cf0a06079263,Landing Page Submission,Direct Traffic,1,384,1.0,Human Resource Management,Other,0
-2726430a-3960-2b77-0e9f-0e182eaf8dc4,API,Other,0,0,0.0,Select,Unemployed,0
-01976026-7142-291a-03a6-d77389805e57,Landing Page Submission,Google,3,143,3.0,Human Resource Management,Working Professional,1
-67f3f98c-724a-3ec6-944b-6e6c26275e2f,API,Organic Search,5,1030,5.0,Select,Unemployed,0
-f7eca03c-90db-83ec-07fe-3c6300025959,API,Google,3,1528,3.0,Select,Unemployed,1
-3504da1d-43fd-70da-415d-f974a60511d8,API,Google,4,29,2.0,Select,Unemployed,0
-0e13d713-57f6-36b5-0736-f8bf817736ec,Landing Page Submission,Organic Search,4,1121,4.0,Supply Chain Management,Unemployed,1
-127d1f1d-0b4d-0c84-15a3-1061a5e04f6c,API,Other,0,0,0.0,Select,Unemployed,0
-75fcc3f1-5713-0b77-007a-dcc91d3e5a22,Landing Page Submission,Google,5,1925,5.0,Legal Services,Working Professional,1
-01baf374-1f07-9888-7f3d-c131b4e29750,Landing Page Submission,Google,5,187,5.0,Finance Management,Unemployed,0
-0d3adec0-542f-932c-4004-1edb51a4272d,Landing Page Submission,Google,3,1399,3.0,Marketing Management,Unemployed,1
-679b989d-794c-0006-9af6-c953905d72fd,Lead Add Form,Reference,0,1620,0.0,Select,Unemployed,1
-977c8646-6ace-8030-a135-e0639ccb363f,Landing Page Submission,Google,13,62,2.17,Media and Advertising,Other,0
-ff3ed367-5c84-9cf3-59c7-1a16a5fa0e5e,Landing Page Submission,Direct Traffic,2,560,2.0,Operations Management,Unemployed,0
-5ffecf37-4e52-a5a5-605a-dc590a1e3599,Lead Add Form,Reference,0,0,0.0,Marketing Management,Working Professional,1
-119e5d1e-25a9-5e4b-20b8-88f8856366b3,Landing Page Submission,Google,18,1428,6.0,Travel and Tourism,Unemployed,0
-865a731b-2d2b-988a-9d28-99a5fc3c1c45,Landing Page Submission,Direct Traffic,7,252,2.33,Operations Management,Unemployed,0
-d80fe713-14a7-85b7-98fc-5df3c56f54e1,API,Google,3,970,3.0,Marketing Management,Unemployed,1
-60e634a7-2da1-880d-49c2-62152ae33d87,API,Other,0,0,0.0,,Other,0
-b753e57b-243d-2c7e-7fff-0eaa1874324b,Landing Page Submission,Direct Traffic,1,273,1.0,,Other,0
-ccb0ddc9-53ce-7887-5a56-fd44fbd7a237,Landing Page Submission,Direct Traffic,2,1305,2.0,Marketing Management,Other,1
-3c85d644-1831-8ef0-2d0b-ad4d1d658784,API,Organic Search,6,592,3.0,Select,Unemployed,1
-f409d56a-0e4b-0598-7f1e-928047e19cb2,Landing Page Submission,Direct Traffic,3,747,3.0,Human Resource Management,Unemployed,0
-41c1bc49-0db3-7f57-19f4-32f6ad3b9c30,Landing Page Submission,Direct Traffic,2,453,2.0,Travel and Tourism,Unemployed,0
-992b426d-3cec-381f-4bb9-66c335e73689,API,Organic Search,6,1401,2.0,Media and Advertising,Unemployed,1
-dcb34430-97f9-248e-93ff-c400a3d9015f,Landing Page Submission,Direct Traffic,2,24,2.0,Finance Management,Unemployed,0
-1766852a-1633-79db-a261-f242b78e8e0f,API,Direct Traffic,2,267,1.0,,Other,0
-b1b25a07-3a1a-0f8b-927c-6b4ae53c5d8a,API,Other,0,0,0.0,Operations Management,Working Professional,1
-dcf833f7-90af-02dc-709a-30bf8e4aa468,Landing Page Submission,Direct Traffic,2,1613,2.0,Human Resource Management,Working Professional,1
-731bf708-5dae-6c12-944d-181be41f4bcc,API,Other,0,0,0.0,Select,Unemployed,0
-e5c6af2b-0404-651b-50a8-a47c6a734f60,API,Other,0,0,0.0,,Other,0
-b46d9f09-5ff5-241b-8a8b-989c9d505521,Landing Page Submission,Direct Traffic,2,306,2.0,Finance Management,Unemployed,0
-3a02d689-28d7-34d8-22ab-045c18279fc2,Landing Page Submission,Google,3,1111,1.5,Operations Management,Other,1
-e26ec538-6bf0-8b67-5e88-9c5df1bd2bf8,Landing Page Submission,Unknown,2,9,2.0,Finance Management,Unemployed,1
-a868b78f-046a-5e0b-06ec-169130084a91,Landing Page Submission,Direct Traffic,4,439,4.0,E-commerce,Unemployed,0
-0012df22-a640-3e11-9eea-1da8c1540cfc,API,Other,0,0,0.0,Select,Unemployed,1
-9f47b5a0-659e-488f-7c18-2cd7cdea987d,Lead Add Form,Youtube Channel,0,1096,0.0,Select,Unemployed,1
-7a590761-8b66-51b7-0303-d8d98268330c,Landing Page Submission,Google,4,692,4.0,Human Resource Management,Unemployed,0
-764afa84-3909-3f45-92c3-8117758580c7,Landing Page Submission,Google,6,1069,6.0,Marketing Management,Working Professional,1
-bcc2d117-3e56-751d-63b7-a74da1fc5c6f,Landing Page Submission,Google,4,1602,4.0,Operations Management,Working Professional,1
-63659bb3-2b85-5e2e-3c3c-bfa8a0146da8,API,Google,5,96,2.5,Human Resource Management,Working Professional,1
-c17178b2-091d-494b-51ae-865bb30d1b33,Landing Page Submission,Google,5,58,5.0,Finance Management,Unemployed,0
-bfcb6977-1fd4-895d-851d-1a2858b7036a,Landing Page Submission,Google,9,491,4.5,IT Projects Management,Unemployed,0
-f1fdcc45-2ed2-9f46-5dd1-bafde6882d1a,Landing Page Submission,Google,4,709,4.0,Hospitality Management,Unemployed,1
-ab04e4c5-1f54-352e-3cdf-3a036bac7340,API,Google,3,342,3.0,Select,Unemployed,1
-4781ddc8-462b-5015-3f2a-43b2a3924b47,API,Direct Traffic,3,492,3.0,Select,Unemployed,1
-ad8d261a-1744-60da-0c7d-6b4f3d2940c4,API,Other,0,0,0.0,,Other,0
-a1d49348-15c4-390b-16c8-36331ae728fd,Landing Page Submission,Organic Search,9,1309,4.5,Supply Chain Management,Unemployed,0
-09763fe3-9e20-2326-7891-ef739ab822e6,Landing Page Submission,Direct Traffic,6,263,6.0,Human Resource Management,Student,0
-8ebbde14-36bc-504c-9143-8e99a4fa893b,API,Referral Sites,4,1412,4.0,,Other,0
-981152cf-08b8-4c9f-6e37-7b5005b33afd,Lead Add Form,Reference,0,1687,0.0,Human Resource Management,Working Professional,1
-eef0221f-0c36-20b1-a547-1c0c94232be5,Lead Add Form,Reference,0,0,0.0,Marketing Management,Working Professional,1
-40cae78b-89f6-9dd8-2ba9-ef8dbeb096c9,API,Other,0,0,0.0,Finance Management,Unemployed,1
-a761f109-739a-6029-0bec-982f0d430186,API,Other,0,0,0.0,Select,Unemployed,0
-bd1291b4-8763-732e-2254-ba92b931779c,API,Other,0,0,0.0,,Other,0
-042dea55-4f57-0c3f-2c6d-5045a20c35ba,API,Other,0,0,0.0,Select,Unemployed,0
-773087b2-0e16-41fe-295d-980744722d05,API,Other,0,0,0.0,Select,Unemployed,0
-ecb0f4b1-12c7-3ebb-1217-0fe4cf684494,Lead Add Form,Reference,0,1010,0.0,Marketing Management,Unemployed,1
-3c274f73-0bf0-32de-0755-9aeb0202339f,Landing Page Submission,Direct Traffic,1,1245,1.0,Human Resource Management,Unemployed,1
-1274286a-2ebe-2653-9f19-b61e90fc86d6,Lead Add Form,Reference,0,0,0.0,Supply Chain Management,Unemployed,1
-7a2aea64-654d-535a-5ed8-ee03e93794fb,API,Google,3,291,3.0,,Other,0
-897e76c6-0e72-6fcf-19d1-d82da125823e,API,Other,0,0,0.0,,Other,0
-bfb3508a-3f54-4d31-160f-0304d97261f3,Landing Page Submission,Direct Traffic,2,125,2.0,Travel and Tourism,Unemployed,0
-1f2c23a6-07d4-37e1-261f-53493ad1a362,Landing Page Submission,Direct Traffic,10,349,10.0,,Other,0
-7326a8ab-6ad5-8ec5-235e-f70dc4d275cc,Landing Page Submission,Google,5,375,5.0,Finance Management,Unemployed,0
-d755b36f-32e1-8534-9a4b-ce191c0e2173,Landing Page Submission,Google,6,217,3.0,Marketing Management,Other,0
-3244ccff-444c-7532-5d0f-155572e08ff5,API,Organic Search,4,1248,1.33,,Other,0
-37547e1a-9658-8900-298d-a1c8d20d2860,Landing Page Submission,Google,2,7,2.0,Operations Management,Other,0
-680a941c-9e9e-a325-5eda-333e80723bac,API,Google,3,59,3.0,,Other,0
-41833863-28ac-5154-4add-12f5e3e35df2,Landing Page Submission,Google,3,1412,3.0,Finance Management,Unemployed,0
-8a8b1bcf-8e91-1c9f-2c9f-f641acf76383,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-34b5ab7b-8b66-8f3d-24a2-11316cf406bf,Landing Page Submission,Direct Traffic,2,74,2.0,Legal Services,Unemployed,0
-dff92384-8711-27bc-5baf-4512f8c028b9,API,Other,0,0,0.0,Select,Student,0
-1d02c18e-33f4-9488-343d-b28bf4044366,API,Other,0,0,0.0,Select,Unemployed,0
-3da70d0b-a65a-0f60-0d75-42fc3e39384e,API,Other,0,0,0.0,Select,Unemployed,1
-01b0ed7c-33b9-5461-76cb-e02c826630af,Landing Page Submission,Direct Traffic,3,1742,3.0,Finance Management,Other,1
-2ba4d49b-0d08-7e7d-5a70-6d6d6cb20d9a,Landing Page Submission,Google,7,133,7.0,Marketing Management,Unemployed,0
-13dcd9f2-8928-1c3d-2a8e-63e291b52e52,API,Other,0,0,0.0,Select,Unemployed,0
-ab841ad1-8139-86c0-81a0-b75098a83cb6,API,Other,0,0,0.0,,Other,0
-203a320a-3b1f-89af-5d7f-1d55cb104563,API,Referral Sites,4,237,4.0,,Other,0
-9a81c699-0128-5e2c-a62f-d7106a60931a,API,Google,5,921,5.0,Human Resource Management,Working Professional,1
-690f1d68-8117-6df7-787a-dcffd3fc41e9,API,Organic Search,7,998,1.75,Select,Unemployed,1
-73d979db-a06f-658c-1c23-34aea6e95b72,Landing Page Submission,Direct Traffic,5,1491,2.5,Marketing Management,Working Professional,1
-ed5ddb42-3aae-623a-7ddb-231ca1c40e39,API,Other,0,0,0.0,Select,Unemployed,1
-2f5f56bf-784d-92b7-925d-40c347091483,Landing Page Submission,Google,4,370,4.0,Travel and Tourism,Unemployed,0
-4a98b274-8bff-398a-a595-efb67ad20efe,API,Other,0,0,0.0,Select,Unemployed,1
-3df4e85e-a1dc-68b1-6f54-b1f8e77e42a5,API,Other,0,0,0.0,Marketing Management,Unemployed,0
-54644833-090e-829d-225c-bcbc3aa76cd5,Landing Page Submission,Direct Traffic,5,19,1.25,Rural and Agribusiness,Unemployed,0
-19d80de0-9890-87d9-a431-d3148f773268,API,Google,1,205,1.0,Select,Unemployed,0
-b5c7918d-3a80-88d2-301a-2f63fcc91224,Landing Page Submission,Google,4,237,2.0,Media and Advertising,Other,0
-aa52bf4d-82f8-01e1-a185-2cec3d0034b6,API,Other,0,0,0.0,Select,Unemployed,1
-4873f138-7aa2-0932-7c87-01965a13819f,API,Other,0,0,0.0,,Other,0
-3d0c7ede-75f7-2c79-5e01-0615ec16519a,API,Other,0,0,0.0,,Other,0
-0da72741-4524-11cd-4221-601b03c22c23,Landing Page Submission,Google,6,320,3.0,Human Resource Management,Other,1
-7f1a44d0-5ea0-9905-802d-3922e5c07d84,Landing Page Submission,Google,3,172,3.0,IT Projects Management,Unemployed,0
-7e6427da-098c-017b-6d99-ae43403a4d61,API,Other,0,0,0.0,Select,Unemployed,0
-f39344f0-7bce-9183-8905-1488f6e44767,API,Other,0,0,0.0,,Other,0
-b0b980c5-0dfb-848c-8c0c-f8b63cfa6106,Landing Page Submission,Google,4,1081,4.0,Human Resource Management,Unemployed,0
-143b76e8-2428-a3e4-086d-fd2a257a53f6,Landing Page Submission,Google,6,240,6.0,Retail Management,Other,0
-a8d56665-6bb2-458c-1139-cd0d7474018c,API,Google,2,1136,2.0,Operations Management,Unemployed,1
-3451bfa6-46f3-832f-63e7-e3235fda3600,Lead Add Form,Reference,0,0,0.0,Business Administration,Unemployed,1
-ddc12ae8-85e7-7f47-3fce-a96dc14e3047,API,Other,0,0,0.0,Select,Unemployed,0
-57c7e51c-1ff4-7bf8-5591-6ef0e85244b0,API,Direct Traffic,5,1156,1.25,Finance Management,Unemployed,0
-40f7d14c-3e06-6151-7be2-09cc40172868,Landing Page Submission,Direct Traffic,2,1393,2.0,"Banking, Investment And Insurance",Unemployed,0
-9dcc7a01-1ad1-69d7-232e-e70092b308c9,Landing Page Submission,Organic Search,7,166,7.0,Finance Management,Unemployed,0
-743a6596-526a-7b2f-9b42-de993d541058,API,Other,0,0,0.0,Select,Unemployed,1
-d6c7f97f-9b31-6847-4985-9fcacf6e24bb,Lead Add Form,Reference,0,1770,0.0,Finance Management,Unemployed,1
-4a955ff0-0aed-86dd-9041-6778d9f067f8,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-54448ea2-56b1-5837-31d4-105538f0741a,API,Other,0,0,0.0,,Other,0
-9f615e68-2730-4c76-3561-dc0626128c07,API,Organic Search,2,1302,1.0,,Other,1
-97c278fc-0f0d-2e5c-4538-f2a87f563633,Lead Add Form,Reference,0,266,0.0,Legal Services,Unemployed,1
-4a9b3e8c-7619-5689-1af6-077ce9be0783,API,Google,2,118,2.0,Select,Unemployed,0
-edcc6333-3308-188d-5318-a3e70132992a,API,Other,0,0,0.0,"Banking, Investment And Insurance",Working Professional,1
-a1764711-7f3c-52bb-465a-2fec2de7542c,Lead Add Form,Reference,0,0,0.0,Supply Chain Management,Unemployed,1
-55fd8272-29d4-6144-5959-83de36784a81,API,Referral Sites,11,825,11.0,Finance Management,Working Professional,1
-c2dc6d53-950a-046a-1cfb-3ece14ad7851,Landing Page Submission,Google,4,198,4.0,Supply Chain Management,Other,0
-ff6c403b-39e8-3067-44d8-f7940d3147a0,API,Other,0,0,0.0,Select,Student,0
-060d7697-8489-9ef2-3d70-f4101dca82f5,API,Organic Search,3,18,3.0,Select,Unemployed,0
-e31c166d-43a7-6ab0-5b23-70ec3edf2271,Landing Page Submission,Google,4,1106,4.0,"Banking, Investment And Insurance",Unemployed,0
-f826147b-5578-75ab-6fe4-4b3b656d6302,API,Other,1,132,1.0,Select,Unemployed,0
-ba993ec2-0ed5-8d31-9e55-137e65c1475c,API,Other,0,0,0.0,Media and Advertising,Working Professional,1
-ea432e50-21c9-1f62-22d8-b2b7226028ec,Landing Page Submission,Direct Traffic,3,289,3.0,,Student,0
-fbdfb113-705c-2727-a06e-c464f30232e1,Landing Page Submission,Direct Traffic,3,886,3.0,IT Projects Management,Working Professional,1
-c6bd4c03-7706-0290-0085-c5a2e0cf292b,API,Other,0,0,0.0,Business Administration,Unemployed,1
-22e36236-3702-2185-7828-0a08db9130e4,API,Other,0,0,0.0,,Other,0
-d29b8a65-8f2b-692e-8624-605fcbf46fb3,API,Other,0,0,0.0,,Other,1
-f5422c38-4baf-478f-0127-5e1f20ce91a6,Landing Page Submission,Google,3,124,1.5,Finance Management,Other,0
-9193593c-7a20-3f59-a322-eedf2e1a67bb,Landing Page Submission,Google,4,92,4.0,Business Administration,Unemployed,0
-cf780d5c-5864-0dfb-0375-68364be46c11,API,Google,1,176,1.0,,Other,0
-4479cd34-40ac-00ae-34b2-3be19cf97f19,Lead Add Form,Reference,0,0,0.0,Finance Management,Unemployed,1
-a4488f17-3e2e-1298-2472-d2b07cd17dba,Landing Page Submission,Organic Search,4,1558,4.0,Media and Advertising,Unemployed,1
-3119a6b1-0ca3-9220-1397-283f8d0b4bc6,API,Google,2,374,1.0,,Other,0
-3316bf47-7012-9ffe-4ab4-4af9235c687c,API,Google,9,1482,3.0,Marketing Management,Unemployed,1
-5ac4c0f4-315a-89e9-35b8-67ca43d51a2c,Landing Page Submission,Direct Traffic,3,69,3.0,Media and Advertising,Unemployed,0
-64eba395-9589-3c5e-75e5-81e5d5069a75,API,Other,0,0,0.0,,Other,1
-07cf805c-0b91-81bf-3c57-14c965de61e0,API,Google,2,1520,2.0,,Other,1
-5d8fa441-4f30-a1ac-1260-63eca8bd143d,API,Other,0,0,0.0,Select,Unemployed,0
-e406d5b6-846a-4aa8-11b9-8562c733953a,API,Google,2,1277,2.0,,Other,1
-b353ce08-76e5-558d-19ad-7ff3e5cb7a91,API,Google,2,406,1.0,Select,Unemployed,1
-b958755f-a0b3-2199-67c9-44d59fe98657,Landing Page Submission,Organic Search,4,362,4.0,Supply Chain Management,Unemployed,1
-f97fcd58-a492-0f35-4033-b28c43a74139,Landing Page Submission,Google,4,526,4.0,Operations Management,Unemployed,0
-50117067-6cd7-1c34-13d6-9974ec5b09a9,Landing Page Submission,Direct Traffic,3,1577,3.0,Human Resource Management,Other,0
-9af4a772-2bac-1836-49e9-1633fb40529e,API,Organic Search,2,1456,2.0,Select,Unemployed,0
-470f4903-4d85-1feb-21fd-fe2531e0768f,Landing Page Submission,Direct Traffic,1,508,1.0,IT Projects Management,Unemployed,0
-4368cd0e-4254-0599-58a2-0a39d4d922c4,Landing Page Submission,Google,4,632,4.0,Human Resource Management,Other,0
-85cca1db-9d05-2a17-4b50-c64de26d5580,API,Other,5,1387,1.67,"Banking, Investment And Insurance",Unemployed,1
-efee0f19-057d-1992-38a9-efc27fed3bfc,Landing Page Submission,Google,2,232,2.0,Marketing Management,Unemployed,0
-7c497a0e-5957-9ea6-15d7-db4c29e00bc9,API,Other,0,0,0.0,Select,Unemployed,1
-e538609d-0831-1654-7e75-c599ddf064ea,API,Referral Sites,11,366,3.67,Select,Unemployed,0
-c94a97df-56d0-4bfb-5c30-92080036a549,API,Organic Search,4,23,2.0,Select,Unemployed,0
-dbf526b9-8a05-a564-1fcc-c44429996b6b,Landing Page Submission,Organic Search,5,33,2.5,Travel and Tourism,Unemployed,1
-2970c2df-62af-9242-4c1c-8e1d99df80d0,Landing Page Submission,Direct Traffic,2,42,2.0,Operations Management,Other,0
-0722a574-262b-06ff-6825-7cda65be5df9,API,Other,0,0,0.0,,Other,0
-70ebfc0b-7ebb-0f7a-1cef-95cf3d264245,Landing Page Submission,Google,7,402,7.0,Marketing Management,Other,0
-2f52c30c-77d8-4972-6075-eb9cfe718d63,Landing Page Submission,Direct Traffic,2,149,2.0,Legal Services,Unemployed,0
-69a202ae-a49f-076d-07ef-9e342f414730,Landing Page Submission,Google,3,36,3.0,Finance Management,Working Professional,0
-01b4586a-54b3-2670-0a42-2ad3d245536c,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,1
-f578161f-0a5d-8370-28d2-43112e529760,Landing Page Submission,Direct Traffic,5,391,1.25,Marketing Management,Unemployed,0
-4bb63457-3403-465c-4309-d689ea8e7cc4,Landing Page Submission,Google,4,464,2.0,Retail Management,Student,1
-36f1d792-5924-8436-a6c9-8b4bdf1c8327,Landing Page Submission,Direct Traffic,4,437,4.0,Marketing Management,Other,0
-750ceec2-68c4-4ad4-0b6e-95d977095ac0,Landing Page Submission,Google,4,1239,4.0,Finance Management,Unemployed,0
-d46a0f6f-410c-4892-045c-4a60d38d4598,Landing Page Submission,Direct Traffic,3,558,3.0,Supply Chain Management,Unemployed,1
-4a37b859-99ee-7ec0-8778-28de5f43096a,Landing Page Submission,Direct Traffic,3,1535,1.5,Finance Management,Unemployed,1
-cb41e8ed-6304-990b-6b5b-93d8b28a7d2f,API,Other,0,0,0.0,,Other,0
-f4fde363-39f9-a2fb-08ef-fd45ea9a6199,Landing Page Submission,Google,2,1542,2.0,Marketing Management,Other,1
-bf0feadc-2af3-111a-417a-18be14757b97,API,Organic Search,3,461,1.5,Select,Unemployed,0
-1a915475-1dfa-8f5d-4c78-53a8c5744e9f,Landing Page Submission,Organic Search,6,1708,6.0,Human Resource Management,Other,0
-689b70eb-9e66-9832-22ee-4381f7e92b83,Landing Page Submission,Google,4,60,2.0,Human Resource Management,Other,0
-6d9e9b4a-99ba-79ab-77b9-40b720d3745f,API,Other,0,0,0.0,Select,Unemployed,1
-a6d7a943-134e-0b88-5035-c2f860087d9a,Landing Page Submission,Direct Traffic,5,2,2.5,Human Resource Management,Unemployed,0
-5de28fdd-76e8-0826-4aa8-94e209f52509,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,1
-7b0d7a82-0407-2fa7-0b1e-45651976a31b,API,Other,0,0,0.0,Select,Unemployed,1
-57f6fe0e-390f-7815-5584-4ac96ce45f3a,Landing Page Submission,Direct Traffic,4,329,2.0,Finance Management,Unemployed,0
-ef631146-6afe-038d-0baa-36131b9a0b20,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-76201835-76c5-00c3-024f-ab8eda7786aa,API,Other,0,0,0.0,,Other,0
-a673d7a5-702a-0120-4528-22e286952bf1,Landing Page Submission,Direct Traffic,7,22,7.0,IT Projects Management,Unemployed,0
-b13d6b84-2241-2c97-02cd-682c765103bf,API,Google,4,229,1.33,Select,Unemployed,0
-1c4d50e3-6fca-3bf8-6c27-f616277518d4,Landing Page Submission,Google,5,160,5.0,Business Administration,Unemployed,0
-b2243a82-876e-0719-6836-c77d3c4b0e4f,API,Other,0,0,0.0,Select,Unemployed,0
-63f43a77-75c8-7c99-a635-c209816aa0c2,Landing Page Submission,Google,5,222,5.0,Finance Management,Other,0
-815be3b6-8dc5-1486-25e3-66299a867070,Landing Page Submission,Direct Traffic,5,80,2.5,"Banking, Investment And Insurance",Other,0
-630d9c9b-5e4f-340e-3a79-c8bcb3b684f8,Lead Add Form,Reference,0,711,0.0,Marketing Management,Working Professional,0
-5f5a0a4f-6293-79ee-1819-94b636f048de,API,Other,0,0,0.0,,Other,0
-600de8cb-2a98-1249-4dbb-095b388f7565,Landing Page Submission,Organic Search,3,155,3.0,Media and Advertising,Unemployed,0
-d7cc485f-33f1-a6e0-2a13-4e21eb03541f,Landing Page Submission,Direct Traffic,3,1089,3.0,Human Resource Management,Unemployed,1
-c6877e5c-a707-1fd2-80a3-ba85d9536d14,Landing Page Submission,Direct Traffic,8,1688,1.6,Operations Management,Unemployed,1
-5f824b3c-2192-36bb-27a8-97f9c26b5733,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-9e1168b4-99a3-8090-481b-fa46fdd7a6b8,Landing Page Submission,Direct Traffic,10,1287,5.0,"Banking, Investment And Insurance",Unemployed,1
-398f623e-2c5f-0b9c-6843-102dd6872428,API,Other,0,0,0.0,,Other,0
-70a02a47-43e9-7f0d-9598-d578a7ef9b55,API,Other,0,0,0.0,Select,Unemployed,1
-0daf6adf-7d3d-1dbf-8d56-5b9f10c827d8,Landing Page Submission,Direct Traffic,4,487,1.33,Select,Unemployed,0
-3fe5b890-0bdc-4556-7518-ac3cfe282ee1,Landing Page Submission,Direct Traffic,1,212,1.0,IT Projects Management,Other,0
-ef75fa2a-907f-2cf3-0416-9742286b821a,API,Google,1,1759,1.0,Select,Unemployed,0
-acbd13bd-7c4e-0921-5ce9-25337b7e7f33,Landing Page Submission,Google,2,190,2.0,Human Resource Management,Other,0
-397052fd-337f-17a8-0091-ea47ad3902a1,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-625f39d2-76ce-04df-3b7f-5cae2fc791a1,API,Google,2,39,2.0,,Other,1
-4b3ae196-3248-459c-4a6c-00755198147f,API,Organic Search,16,1278,4.0,,Other,0
-b9db7185-9aaf-94f3-2259-87a1d29c9f8f,API,Organic Search,2,30,2.0,,Other,0
-f3e9b050-0524-56eb-4bc1-5f1671f48971,API,Other,10,1156,3.33,Legal Services,Unemployed,1
-0295d408-4e09-1c9b-1430-4f3a5cf12c18,API,Other,0,0,0.0,Select,Unemployed,1
-ea048805-7169-06c3-467d-2a8c96c20228,Landing Page Submission,Direct Traffic,7,340,2.33,Marketing Management,Unemployed,0
-549686c4-5ce5-2cec-07b0-bc23cc3d85e6,Landing Page Submission,Direct Traffic,4,517,2.0,IT Projects Management,Unemployed,0
-ab61f77e-4bd9-2c57-6030-3a9993e80162,Landing Page Submission,Direct Traffic,2,47,2.0,Select,Working Professional,0
-ecdc15b9-590a-40a5-2dc2-b28a38488467,API,Google,6,326,3.0,Human Resource Management,Unemployed,0
-835fc68e-8108-1714-8a71-4c4ee5c53451,API,Other,0,0,0.0,,Other,0
-d4b06e07-57de-15f8-90c5-5b2fb39a5b32,API,Other,0,0,0.0,Select,Unemployed,0
-69ba421f-8daf-33b6-0217-8054d3a5345e,Landing Page Submission,Google,5,1096,2.5,Finance Management,Unemployed,0
-b405fec3-248e-1fb8-9ab9-87af57793348,Landing Page Submission,Direct Traffic,3,54,3.0,E-commerce,Unemployed,0
-3a944cac-8c0a-882e-433f-6d8303681225,Landing Page Submission,Direct Traffic,3,219,3.0,Finance Management,Unemployed,0
-20fa110f-87ac-8a6c-6848-f1de8ea00386,API,Google,3,1293,3.0,Select,Unemployed,0
-2acab8ea-945c-7c74-60cc-5597bc318995,API,Other,0,0,0.0,Select,Unemployed,1
-b6aac025-9bf4-4dd0-7e59-d4416c2a1b12,Landing Page Submission,Google,3,1353,3.0,Finance Management,Unemployed,1
-472cdfb5-66c9-7ad1-6892-46035a281f0c,API,Other,0,0,0.0,,Other,0
-78308653-3e20-1bab-0ad4-606528833910,Landing Page Submission,Direct Traffic,3,245,3.0,Finance Management,Unemployed,0
-c1f67278-0f6d-8e4d-36d5-2579149b6b2a,API,Google,2,305,2.0,,Other,0
-a9138ebf-0ed5-2b96-7dcb-137907566a76,Landing Page Submission,Direct Traffic,6,184,6.0,Human Resource Management,Unemployed,0
-06c5dac3-88aa-2cbe-214a-e835ad360ee0,API,Other,0,0,0.0,,Other,0
-720e372b-04c8-9d6c-a168-00777d07304b,Landing Page Submission,Organic Search,4,685,4.0,Travel and Tourism,Unemployed,0
-9d2e62bb-56d1-72c0-3c89-fa22f96a965c,API,Organic Search,5,178,2.5,,Other,0
-a80be317-1254-0499-2104-0df5222b2c5a,Landing Page Submission,Direct Traffic,2,44,2.0,Media and Advertising,Unemployed,0
-e7fd5367-5dd3-6d92-8a58-073bae378bf5,Landing Page Submission,Organic Search,6,135,6.0,Supply Chain Management,Unemployed,0
-a4e6535f-0b49-1214-4719-4cd2eadd9358,API,Other,0,0,0.0,Select,Student,0
-73e4c1e8-4eed-5582-0888-979004a05c6e,API,Google,1,20,1.0,,Other,0
-5c8c4b03-3fb9-4b82-2c0e-e721ba465988,Landing Page Submission,Direct Traffic,4,477,4.0,Finance Management,Other,0
-499c3fc5-694e-333c-1791-c2654d6334ad,Landing Page Submission,Direct Traffic,4,497,4.0,Marketing Management,Unemployed,0
-9c3e1d15-03fd-318a-6761-452e7f38a1a5,Landing Page Submission,Direct Traffic,3,1041,3.0,Human Resource Management,Other,0
-40463a8a-58fa-92f3-7c28-5aafa6ca554a,Landing Page Submission,Direct Traffic,2,8,2.0,Business Administration,Unemployed,0
-43dcdcd2-10e8-4ff6-1aed-8a1323bb40d6,API,Other,0,0,0.0,Select,Unemployed,1
-4642f4e7-52fd-10a1-8ee7-f815af7f9a09,API,Other,0,0,0.0,Select,Unemployed,1
-b7b0e08d-128c-5d67-6cf7-242f58164a85,Lead Add Form,Unknown,0,0,0.0,Finance Management,Unemployed,1
-432c1a1a-5e09-735b-8fb4-75b9a165305b,API,Other,0,0,0.0,Select,Unemployed,1
-9a1cc2ed-3854-2b15-9db4-a0d66a855684,Landing Page Submission,Direct Traffic,6,158,3.0,"Banking, Investment And Insurance",Unemployed,0
-61f83125-61de-88ed-6415-ed140faa97cb,API,Other,0,0,0.0,Select,Unemployed,0
-fae05b98-9177-52b7-4942-0eff7a4a687f,API,Google,6,76,1.2,,Other,0
-af2175b8-5697-565f-57b2-2fb57a3c5f20,Landing Page Submission,Google,8,1472,2.67,E-commerce,Unemployed,0
-d6ebe5c7-02ea-9338-0034-ae726eff7067,Landing Page Submission,Direct Traffic,4,157,4.0,Finance Management,Other,0
-bfaa117d-1c6f-1692-156a-be8a1b3d0eb2,API,Google,3,1259,3.0,Select,Unemployed,0
-a95c568c-9451-234a-0d83-24083d18649f,API,Google,3,214,3.0,Marketing Management,Unemployed,0
-2b93f0aa-1e63-9b04-6a4f-01de490b81d1,Landing Page Submission,Google,4,1132,4.0,Marketing Management,Unemployed,1
-c5c28328-1645-3280-a5cd-ad194ab71622,API,Other,0,0,0.0,,Other,0
-988216be-378c-8bc8-8ecb-c3d3260d2119,Landing Page Submission,Google,3,280,3.0,Marketing Management,Other,0
-46405e3f-9cce-191b-6ea7-6fe3a0c5541e,API,Other,0,0,0.0,,Other,0
-75e8674e-986c-3610-4da6-bbc7fba36f4f,Landing Page Submission,Google,6,945,6.0,IT Projects Management,Unemployed,1
-8a39971c-6409-a13c-3e5b-2ce9c9bb8878,Landing Page Submission,Google,5,1694,5.0,Marketing Management,Unemployed,1
-f5718712-a4de-099f-2645-1eda838a1c2b,Landing Page Submission,Google,3,235,3.0,Marketing Management,Unemployed,0
-69962716-44f3-5212-93d2-db3595722520,Landing Page Submission,Direct Traffic,4,12,2.0,Retail Management,Unemployed,0
-578caed1-9093-15a0-13b4-1efb36a092eb,API,Organic Search,3,1158,3.0,,Other,1
-4f5edf17-2b76-888c-1637-055b6c839c96,API,Organic Search,3,117,3.0,Select,Unemployed,1
-e0772024-00b9-164c-13fe-d2a1c71889b2,Landing Page Submission,Google,3,151,3.0,Finance Management,Unemployed,0
-76c1f3f4-a50e-6a55-9cbe-a12f438a390f,Landing Page Submission,Direct Traffic,4,455,2.0,Finance Management,Unemployed,0
-43d59aa0-9991-069a-54a7-16276ab4a5b9,Landing Page Submission,Google,3,761,3.0,Healthcare Management,Unemployed,1
-450c9085-9ae2-3562-8f06-7aa8d64b9ef9,Landing Page Submission,Direct Traffic,2,877,2.0,Media and Advertising,Other,0
-58638b5a-37c4-6b7b-78ca-0f5fae421e95,API,Organic Search,3,1920,1.5,,Other,0
-d9bd0a0c-39fa-62a9-23bd-9369b6c081b9,Landing Page Submission,Google,2,1552,2.0,Marketing Management,Unemployed,0
-c32286d1-2667-602e-2e3b-1151746842ef,Landing Page Submission,Direct Traffic,9,208,9.0,"Banking, Investment And Insurance",Unemployed,0
-180216c2-8019-773d-8d65-ff31846a2b7b,API,Other,0,0,0.0,,Other,1
-e47666ba-24e6-6be5-683d-9472637543ff,API,Other,0,0,0.0,,Other,0
-b6a7472a-4d07-2204-4634-953ad54a8c73,Lead Import,Facebook,0,0,0.0,Human Resource Management,Unemployed,1
-84bf9ebd-22f7-46c3-6f44-d18babd192b0,Landing Page Submission,Direct Traffic,7,359,7.0,Supply Chain Management,Unemployed,0
-2dad9ce2-8f0c-99e8-12a3-7e46de928ee8,Landing Page Submission,Google,3,1033,3.0,"Banking, Investment And Insurance",Unemployed,1
-ef7c9a96-1b88-5427-8fab-ba5c71427980,Landing Page Submission,Direct Traffic,2,1135,2.0,Retail Management,Other,0
-379c22ba-1233-2f83-245a-97010e292f12,Landing Page Submission,Direct Traffic,14,545,7.0,Finance Management,Unemployed,0
-f3173c55-a424-a4b9-2cd4-e1b8053e4f78,Landing Page Submission,Google,5,752,2.5,Finance Management,Other,1
-e48596a2-1a50-0c60-1c9b-7dca87266584,Landing Page Submission,Google,5,46,5.0,Finance Management,Unemployed,0
-023976cb-35d8-a1dc-524d-61997f5e5f49,Landing Page Submission,Google,20,1334,2.0,IT Projects Management,Unemployed,0
-7020216b-0797-5f0a-0e4d-ad6be3d68867,API,bing,1,458,1.0,,Other,0
-89a46f72-7773-81d6-7f8e-23cbd65088dc,API,Other,0,0,0.0,,Other,0
-25c6916f-60e6-03b0-9739-e7a484df1043,API,Google,5,431,1.25,Select,Unemployed,0
-c0e586f4-357a-9e55-3cda-a96dea811814,API,Referral Sites,10,275,3.33,Select,Unemployed,0
-dfc69496-7d16-220e-5d84-5855edfc4186,Landing Page Submission,Direct Traffic,9,176,3.0,Supply Chain Management,Unemployed,0
-2a6ad5b3-0a60-133a-3765-ed9424c1067f,API,Organic Search,5,908,5.0,Select,Unemployed,1
-d8489d99-89ed-9be6-a5b1-6d43524c322d,API,Other,0,0,0.0,Select,Unemployed,0
-ce9d5b7c-262e-1255-79c1-d4f059d267da,API,Other,0,0,0.0,,Other,1
-abfc37c9-5a4a-18fe-6912-93caf08c2b4e,Landing Page Submission,Direct Traffic,3,1820,3.0,Marketing Management,Unemployed,1
-2be12642-6510-84a7-14a3-03bb27615116,API,Other,0,0,0.0,,Other,0
-507b1d5c-9290-948f-444e-7dd0b8f44953,Landing Page Submission,Google,4,1093,4.0,Marketing Management,Unemployed,0
-52afae5f-8104-62a1-8473-b487927b264a,API,Other,0,0,0.0,Select,Unemployed,0
-54880f24-959e-522c-2f06-893a0f483cd3,API,Other,0,0,0.0,Select,Unemployed,0
-043542fd-4c1c-6200-7769-7e04d68a08cf,API,Google,2,75,2.0,,Other,0
-6c7e0e03-07f5-09dd-4a25-f65c737b4ebd,API,Other,0,0,0.0,,Other,0
-0d8fccd1-65b9-411e-0a48-84a303a07ba4,Landing Page Submission,Direct Traffic,5,320,5.0,Human Resource Management,Unemployed,1
-5204a0ed-3fb5-112b-2441-032931065291,API,Google,2,455,1.0,Select,Unemployed,0
-beb73e96-60fb-10df-1239-7faa13e80d80,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-89239195-a20a-60c3-7ecb-80ae2b990443,Landing Page Submission,Direct Traffic,3,1528,1.5,Operations Management,Unemployed,1
-54b56047-984d-7a5b-4d6a-b28618ad82ad,Landing Page Submission,Referral Sites,13,436,13.0,IT Projects Management,Unemployed,1
-883e70d7-596a-482d-69c1-1fe97a5406b3,Landing Page Submission,Direct Traffic,4,261,4.0,Supply Chain Management,Unemployed,0
-600a0ff6-8e83-3a9b-5815-94752a289586,Landing Page Submission,Direct Traffic,3,1083,3.0,Retail Management,Unemployed,1
-22b428c7-5c05-9d6d-5d7d-e98f752140fa,Landing Page Submission,Direct Traffic,6,252,6.0,Travel and Tourism,Unemployed,0
-c5f586ac-60e5-8337-33d9-428c6a447826,Landing Page Submission,Direct Traffic,2,245,2.0,Marketing Management,Unemployed,0
-bedb7457-9adf-47cd-0d6a-7f82b86aa011,Landing Page Submission,Direct Traffic,7,236,7.0,Legal Services,Unemployed,0
-df04c40e-2795-863d-3720-a46aea627fc4,Landing Page Submission,Direct Traffic,6,243,6.0,Legal Services,Unemployed,0
-0a7ff2f9-862c-3943-4c39-5b251f146fdb,Landing Page Submission,Direct Traffic,3,1053,3.0,Operations Management,Working Professional,1
-e0e6d6b3-18c6-9b2c-6aa1-a1d97f06a46b,API,Other,0,0,0.0,,Other,0
-43584e2c-13a2-7f6b-5429-8e80d3f05e78,API,Organic Search,5,388,5.0,Marketing Management,Unemployed,0
-16954b1c-9bcb-24d8-9c69-026d57960e5f,API,Other,0,0,0.0,Select,Unemployed,0
-a47529b7-77e9-3aef-8f06-07f109955e5a,Landing Page Submission,Google,2,1130,2.0,E-commerce,Unemployed,1
-fe97993c-7d05-3c91-74e6-26a4a1a60401,API,Google,6,1270,3.0,,Other,0
-f3c31ebb-2789-9342-2c34-61b58d212b5c,Landing Page Submission,Google,4,701,4.0,Human Resource Management,Unemployed,1
-7cc49efe-5f79-4ed1-7020-9adbf7ce0c0f,Landing Page Submission,Google,1,292,1.0,"Banking, Investment And Insurance",Other,0
-5906e59f-1ee9-1fcd-9a79-7b476a8e5607,API,Organic Search,4,1644,4.0,Legal Services,Student,0
-c67818d1-77ab-58e7-8d4a-fe20eda652c9,Landing Page Submission,Organic Search,5,1016,2.5,E-commerce,Unemployed,1
-bcabc0de-8460-3ae8-883c-4f9b860e2d94,API,Other,0,0,0.0,,Other,0
-7addef7a-a369-7752-6957-f9621c1858a2,Landing Page Submission,Organic Search,7,339,3.5,Travel and Tourism,Other,0
-c8625e64-8ea5-7886-6feb-05bea1878b9c,API,Google,4,54,4.0,,Other,0
-70e47f9c-8628-800b-9655-03b9f0ab86fe,Landing Page Submission,Direct Traffic,2,280,2.0,Finance Management,Unemployed,1
-0496ab03-5ca5-1f22-7370-b76467263cc6,API,Other,0,0,0.0,"Banking, Investment And Insurance",Unemployed,1
-3c352da8-79ee-77f4-14e9-61686ffd2bcb,API,Other,0,0,0.0,,Other,0
-4cb9b92d-08c5-6a2f-5462-7ac1c07545fa,Landing Page Submission,Direct Traffic,6,973,6.0,Travel and Tourism,Unemployed,1
-3a84a91c-3466-4d6c-055f-a9df0acc8770,API,Other,0,0,0.0,Select,Unemployed,0
-9e6ffaf4-51cc-603a-1e6b-273c991259a0,API,Google,1,150,1.0,Select,Unemployed,0
-eff069c7-9e10-2815-29aa-ef542983402d,API,Other,0,0,0.0,Select,Unemployed,0
-e288c8db-7733-10d5-36ab-dc425b9e7eb3,Landing Page Submission,Direct Traffic,3,325,3.0,Finance Management,Unemployed,0
-23f182c5-3ab8-4b9e-2bdf-4d0c63b5876b,Landing Page Submission,Google,3,211,3.0,Finance Management,Other,0
-d04b9c61-5372-0fa5-549c-80f7d26c7f6e,API,Organic Search,13,99,13.0,Select,Unemployed,0
-4ff86c79-8208-3b04-07b1-db6cbb508d9a,API,Other,0,0,0.0,,Other,0
-7451d825-8fa0-9e4f-4102-1b20e37e0abc,Landing Page Submission,Organic Search,5,830,5.0,Hospitality Management,Unemployed,1
-a8044d77-4372-346b-a42f-3859a078497f,Landing Page Submission,Direct Traffic,2,46,2.0,Finance Management,Unemployed,0
-5880dca3-7eef-277a-8783-30fa245887a3,API,Referral Sites,4,947,2.0,Select,Unemployed,1
-2c7ec218-4253-3f64-941d-b033f9e93e1c,Landing Page Submission,Direct Traffic,4,754,2.0,Legal Services,Working Professional,1
-46446bc4-23f5-19b7-96fd-fc759f0916bd,Landing Page Submission,Direct Traffic,6,63,3.0,IT Projects Management,Other,0
-80628af4-4a8c-17d3-4ef1-485da32c2cbd,API,Google,4,213,4.0,Select,Unemployed,0
-60da6ae2-435d-84e2-0273-a162a1b89c88,Landing Page Submission,Google,6,1069,6.0,Operations Management,Unemployed,1
-ff915a1e-7935-4f51-20c5-7873e7c3a3c4,API,Other,0,0,0.0,,Other,0
-47c4e70e-4548-1e19-6df4-9c9cd8a928f5,Landing Page Submission,Google,3,845,3.0,IT Projects Management,Unemployed,1
-3c4e9f1f-4a82-7a70-0cf3-e401678695cb,Landing Page Submission,Google,2,774,2.0,Marketing Management,Working Professional,0
-a3cd2ac6-9aae-80e9-9508-70150a7e90a4,API,Google,2,1208,2.0,Select,Unemployed,1
-8dce22cf-50a4-564b-6053-3b00583d2895,Landing Page Submission,Direct Traffic,2,1191,2.0,Travel and Tourism,Unemployed,0
-d511cdfd-4422-a5ea-5ab2-fa51633e9262,Landing Page Submission,Google,3,1303,3.0,"Banking, Investment And Insurance",Unemployed,1
-df582c15-2c87-6c1b-0a08-451d35261c07,API,Google,3,899,3.0,Select,Student,1
-1d6972ed-8843-06c5-9885-0a52c60da6a5,Landing Page Submission,Google,9,287,3.0,Media and Advertising,Student,1
-87ee0eda-33d4-4ad0-8148-cd921b3d075b,Landing Page Submission,Direct Traffic,1,400,1.0,,Other,0
-b550dab1-8459-27ea-1bfb-adb6bac89ea9,API,Google,3,121,3.0,,Other,0
-3306fefc-6b29-27de-4300-789137239f5b,Landing Page Submission,Google,5,1388,5.0,Business Administration,Unemployed,1
-d29ca2f0-87f7-7e8c-9152-29e5c6f453ee,API,Google,2,467,2.0,Select,Unemployed,0
-9e8b4d4f-3575-63a9-856f-49aab8268dba,Landing Page Submission,Direct Traffic,7,1147,7.0,Supply Chain Management,Unemployed,0
-b6537dfd-4c14-59de-53e9-341b3e4b65a7,Landing Page Submission,Google,5,301,5.0,Marketing Management,Unemployed,0
-0d2d8ab2-1c67-63b8-89ab-3439674798a9,API,Other,0,0,0.0,Select,Unemployed,0
-9ca3c43d-946c-287f-6a21-02eadda86ed8,API,Other,0,0,0.0,,Other,0
-5b7ccd48-a04c-77d5-6aef-37865e8d4bf2,Landing Page Submission,Direct Traffic,2,107,2.0,E-commerce,Unemployed,1
-11402b94-807d-3582-2e18-0fa07f6c1d31,API,Other,0,0,0.0,Select,Unemployed,1
-2a874670-2b70-8775-766b-a0b6885e195f,API,Other,0,0,0.0,,Other,0
-fcfd0b23-6eec-3ab8-2e9c-a18996e39287,Landing Page Submission,Organic Search,6,311,6.0,Finance Management,Unemployed,0
-0aaae8f1-9147-6b94-12d9-a190ab674a2c,Landing Page Submission,Direct Traffic,2,150,2.0,Hospitality Management,Unemployed,0
-c3396d34-9387-8e15-a406-9be6e75d3bb2,API,Referral Sites,3,60,1.5,Select,Unemployed,0
-98453679-99d0-6fa2-474b-f13f58dc6bf3,Landing Page Submission,Organic Search,3,161,3.0,Travel and Tourism,Unemployed,0
-a4c043fb-2794-9ef5-a426-b671624b77db,API,Google,1,255,1.0,,Other,0
-864c982e-8557-8fca-4e47-a4edd1a274fc,API,Other,0,0,0.0,Select,Unemployed,0
-c9c4aea3-9c18-7bfc-0bf7-8fa415d17efd,Landing Page Submission,Google,2,127,1.0,Marketing Management,Other,0
-8367fd2b-5fa0-23a5-943a-be571d30040e,API,Google,6,310,3.0,,Other,0
-0e52e0d2-0cf7-47f7-7545-8e693c3d6fac,API,Other,0,0,0.0,,Other,0
-1760eba0-27f3-1d91-6a56-c779fc696c13,API,Organic Search,2,348,1.0,Select,Unemployed,0
-c14df06d-23b8-89fd-a722-4f1608cb1207,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,0
-ce94ae98-88a9-035c-486d-0f6a8c650fce,Landing Page Submission,Direct Traffic,10,251,10.0,Supply Chain Management,Other,0
-8d096c7a-0b26-075c-8809-7ccf8d4da468,Landing Page Submission,Direct Traffic,2,1522,2.0,Finance Management,Working Professional,1
-aeb02a82-58c8-08f0-2a72-eee208045867,Landing Page Submission,Google,4,1522,4.0,Business Administration,Other,0
-d2b29046-2439-00c1-0830-3836ee672495,Landing Page Submission,Google,3,160,3.0,Human Resource Management,Unemployed,1
-f2b321fa-7608-1b91-94ba-f517b466005b,API,Google,2,1451,1.0,Select,Unemployed,1
-69b352a8-2750-6e16-380d-795ed6246a76,Landing Page Submission,Direct Traffic,10,918,3.33,Finance Management,Working Professional,1
-9d786273-3480-2780-52a2-7e79f0960c68,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-8cfaa953-617e-587f-0249-1e9826906f4d,Lead Add Form,Reference,6,1812,2.0,Marketing Management,Unemployed,1
-f6ab2f15-332c-34a7-5e0b-571dde3a5af9,Landing Page Submission,Direct Traffic,2,1152,2.0,Finance Management,Working Professional,1
-ae1f04ff-a56f-8ca0-2555-cd1d0309a457,API,Google,3,734,1.5,Select,Unemployed,1
-a7fea842-2592-7ff2-2ead-51bf92eb2b56,Landing Page Submission,Direct Traffic,5,1816,5.0,Supply Chain Management,Other,1
-1c57692d-21b2-8003-9171-09e402e665bc,API,Other,0,0,0.0,,Other,0
-f8c7c639-0dde-1eba-1c24-aea424c39967,Landing Page Submission,Google,5,1176,5.0,Human Resource Management,Unemployed,0
-01029547-751c-2243-19cd-e253c9365105,API,Google,3,1490,3.0,Marketing Management,Unemployed,1
-7454f023-2f29-0e25-87e6-1f1855407f87,Landing Page Submission,Direct Traffic,1,1463,1.0,Supply Chain Management,Unemployed,1
-430aa6f5-a6f4-3677-4df6-a963ccf29cbc,API,Direct Traffic,9,100,4.5,Select,Unemployed,0
-4227a2f7-35d7-8ccd-13a2-bec059393afe,API,Other,0,0,0.0,,Other,0
-21fea7e6-2fee-42dc-07f4-9b881ea48f2a,API,Other,0,0,0.0,,Other,0
-e5529938-9b17-5d5c-539d-164c08f59a53,Lead Add Form,Reference,0,1464,0.0,Select,Unemployed,1
-bb2d49c6-a064-6760-2271-89b3e5b947a8,Landing Page Submission,Google,3,1545,3.0,E-commerce,Unemployed,1
-4e9f7529-5a1e-9710-4cc8-8085bbfa3e18,API,Organic Search,1,117,1.0,Select,Unemployed,0
-3869d52a-0f3b-8d60-6583-aab36ba08389,Lead Add Form,Reference,0,0,0.0,Business Administration,Working Professional,1
-325856b8-4b1f-9e05-1ea4-ccea96565721,API,Other,0,0,0.0,Finance Management,Unemployed,0
-601b88b5-5479-3747-930b-d6a2aacf1701,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-8316c864-62b7-49e7-42f2-ab7a85ef406b,Landing Page Submission,Direct Traffic,1,1320,1.0,Marketing Management,Working Professional,1
-49b4f2de-8232-926d-33af-1191df756219,Lead Add Form,Reference,3,1764,3.0,Finance Management,Unemployed,1
-b914899d-919b-8e0b-3731-90d9fd880791,API,Other,0,0,0.0,Select,Unemployed,0
-c705be79-369a-134f-73d9-9a9c4e5742b2,Landing Page Submission,Organic Search,5,1410,5.0,Operations Management,Other,0
-eb5cbcc8-9395-296d-1fee-f26e3200090e,API,Other,0,0,0.0,Select,Unemployed,0
-931caaf5-2b7c-676d-1a32-07fd7b371a7f,Landing Page Submission,Google,6,842,6.0,Finance Management,Unemployed,1
-671e5e64-5148-4a80-90ff-1ca110a16d03,API,Other,2,1704,2.0,,Other,0
-ef91cbae-325a-6483-1a16-669eb383342f,Landing Page Submission,Direct Traffic,4,1068,4.0,Finance Management,Unemployed,1
-5b0c4955-206f-6b33-8e21-98c6d2e77a5c,Landing Page Submission,Organic Search,4,1171,4.0,Finance Management,Working Professional,1
-376ba95b-3715-491d-9abb-69c2f66796d8,API,Google,3,1272,3.0,,Other,0
-d3eea209-1496-5680-78f7-beebd50661ff,Landing Page Submission,Direct Traffic,5,808,5.0,IT Projects Management,Working Professional,1
-3267f5de-7faf-062c-99a0-5c2f71579efc,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-a91279a4-6e06-785b-97b3-98fe80a41d82,API,Other,0,0,0.0,,Other,0
-6ee5079c-52e6-3196-0a5f-47f4ef8f0247,Landing Page Submission,Google,19,1845,2.71,Marketing Management,Working Professional,1
-3e9dfd25-9437-3685-135f-5cd00f4c1064,API,Direct Traffic,20,808,2.86,Supply Chain Management,Unemployed,0
-8cc85878-23a2-2d99-2c03-cbdf65b85b86,API,Google,3,51,1.5,Select,Unemployed,0
-a5a8e78c-6fb0-5c91-7971-149c6284886f,Landing Page Submission,Organic Search,8,94,2.0,Human Resource Management,Unemployed,1
-7008af38-7b89-4371-0f72-dc9131029d5d,API,Google,2,271,1.0,Select,Unemployed,0
-72136c53-10b1-7587-3081-b079f42c815c,API,Other,0,0,0.0,,Other,0
-bfc6b349-93e1-9c23-4cec-67bf608a356a,Landing Page Submission,Organic Search,4,502,4.0,Media and Advertising,Unemployed,0
-f1f61b52-4e4a-8ed3-2e96-b7b8fb5172a1,API,Other,0,0,0.0,,Other,0
-9282c983-7348-7905-2377-73934a806ba3,Landing Page Submission,Direct Traffic,2,206,2.0,Finance Management,Other,0
-ae2ec60e-62bc-a39e-5da6-8e4bb79d85d4,API,Google,2,1020,1.0,Select,Unemployed,1
-01ac70f8-6060-1ea3-2408-d517574f8789,API,Google,4,53,2.0,,Other,0
-0bc16654-9c5a-9ebd-0466-4e8b9cf260f8,API,Other,0,0,0.0,Select,Working Professional,1
-f2d1f4f5-10f9-88dc-3bf5-2cd8320795e8,API,Google,2,973,2.0,Select,Unemployed,0
-926fed65-5fed-7ed5-6523-a29905120ddc,Lead Add Form,Reference,0,0,0.0,Finance Management,Unemployed,1
-6a365e4b-32a4-6825-6dea-06f6e02a72f3,Landing Page Submission,Google,5,75,2.5,Human Resource Management,Unemployed,0
-7b06952f-27aa-3379-068c-d749200467bf,Landing Page Submission,Direct Traffic,2,364,2.0,Operations Management,Other,0
-50536624-55e0-4b37-97ea-ae85c3e528e0,Landing Page Submission,Organic Search,14,255,7.0,Media and Advertising,Unemployed,0
-c5586830-194d-59d6-4957-b9402f1a4c80,API,Other,0,0,0.0,,Other,0
-b9231432-4d74-92bc-8fd1-d9c98f7a9ce8,Landing Page Submission,Direct Traffic,1,239,1.0,Healthcare Management,Unemployed,0
-c366ab88-258f-08a1-49eb-25a04db27059,API,Other,0,0,0.0,,Other,0
-f9b261e3-2bf8-88d8-1dc0-8f527b6b4223,API,Google,2,42,2.0,,Other,0
-c3ea0fde-276c-a377-12df-7f29b6ff1e07,API,Google,2,1567,1.0,Select,Unemployed,1
-3c40f46e-088c-a0d3-1bd5-09d144e52469,Landing Page Submission,Direct Traffic,3,527,1.5,Media and Advertising,Working Professional,1
-b28749b4-5367-8496-7b0c-c497d9fe75c3,Landing Page Submission,Google,3,873,3.0,Marketing Management,Other,1
-efd45604-4063-8ca5-9e9a-178afd5926b0,API,Google,1,1194,1.0,,Other,0
-ba59909a-6c43-5baa-0f01-fff97b369e06,API,Google,6,596,2.0,Select,Unemployed,1
-d6f682d1-98eb-2dd3-3727-484cc8be874e,Landing Page Submission,Organic Search,4,1544,2.0,"Banking, Investment And Insurance",Unemployed,1
-9dee594a-3ef1-7154-909d-3b818a7a351d,Landing Page Submission,Direct Traffic,3,1011,3.0,Healthcare Management,Unemployed,1
-a4342429-853d-0b35-4788-c55f2f4788d6,API,Google,4,219,4.0,Select,Unemployed,0
-1802bdb9-24ee-4b43-97f0-33bc66f74971,Landing Page Submission,Direct Traffic,2,178,2.0,E-commerce,Other,0
-ceecd12e-9004-5867-83f6-0d744d0370fc,API,Other,0,0,0.0,Select,Unemployed,0
-a9e84dc7-7003-468a-5300-bf2d1c7a5ba9,Landing Page Submission,Organic Search,7,60,7.0,Rural and Agribusiness,Unemployed,1
-78f2de06-8288-95f0-a483-c8445f675779,API,Other,0,0,0.0,Select,Unemployed,0
-fed5457b-a4d4-8410-4f76-66035982065c,Landing Page Submission,Organic Search,6,298,6.0,Supply Chain Management,Unemployed,1
-dbe5fd57-6c73-1ba7-323e-e312a0e3935f,Landing Page Submission,Organic Search,4,345,4.0,Operations Management,Unemployed,0
-7a035686-6e1e-9e28-3b36-c6dfc14c5315,Landing Page Submission,Direct Traffic,2,254,2.0,Supply Chain Management,Unemployed,1
-a0a2ad42-0570-7ba3-11ce-dbd2e5c5256d,API,Organic Search,4,861,4.0,Marketing Management,Unemployed,1
-ee6804b1-79e9-62ed-6be9-aa7adfb2576a,Landing Page Submission,Organic Search,5,82,5.0,Legal Services,Unemployed,0
-095cb707-820e-3f8f-8716-796b4e9027bf,Landing Page Submission,Organic Search,8,266,8.0,Healthcare Management,Unemployed,0
-92d12f68-538c-2407-6b38-10dff3b79320,API,Other,4,1137,1.33,Operations Management,Working Professional,1
-a63769ef-6284-1440-7bc6-a84779cd7594,API,Other,0,0,0.0,,Other,0
-d7222bf9-a429-03f6-6c8a-6de0f40f4923,Landing Page Submission,Direct Traffic,2,377,2.0,E-commerce,Unemployed,0
-4f36c30a-7918-4c2a-7eda-8da517556021,Landing Page Submission,Google,4,182,4.0,Finance Management,Unemployed,0
-5c0fd1bd-21ac-3fe5-3830-9a8db750662b,API,Google,3,8,1.5,,Other,1
-c7512677-11f6-8be7-197d-5f19a4f2a781,API,Referral Sites,10,198,3.33,,Other,0
-68f0a257-7007-3452-5f6f-49bd1a9e0a9c,Landing Page Submission,Google,5,1328,2.5,Retail Management,Unemployed,1
-7416f6a8-140b-9d55-6fc4-8f38689d513a,Landing Page Submission,Google,3,1231,3.0,Business Administration,Unemployed,1
-e87135e7-0596-03ba-25ce-a7b447e9a2a8,API,Other,0,0,0.0,Hospitality Management,Working Professional,1
-ad0ceff9-2cc1-6ecd-816f-a5838ed867a2,API,Google,3,519,1.0,Select,Unemployed,1
-e8271c94-4ef6-739c-192f-10583ba9441e,Landing Page Submission,Direct Traffic,2,430,2.0,IT Projects Management,Unemployed,1
-a713b3c9-9294-06ae-6bd6-7ff3aeef308b,Landing Page Submission,Google,4,1347,2.0,Media and Advertising,Unemployed,0
-95c66b9c-296d-08ad-4edf-7f805bf14e59,Landing Page Submission,Google,2,238,2.0,Travel and Tourism,Unemployed,0
-48ae6191-872e-0a48-1234-d533205f76cb,Landing Page Submission,Direct Traffic,5,290,1.67,Marketing Management,Other,0
-8c45a656-7479-5283-946d-d0d8940d0b13,Landing Page Submission,Google,3,66,3.0,Media and Advertising,Unemployed,0
-75e81722-4909-0f3f-6c37-69230e880499,API,Google,2,350,1.0,Select,Unemployed,0
-fda84404-3716-6448-a4ec-59459b8582e0,Landing Page Submission,Direct Traffic,2,306,2.0,Human Resource Management,Student,0
-9791a82a-0e8c-70a3-1257-a662fd1d1114,Lead Add Form,Reference,0,1636,0.0,Select,Unemployed,1
-3fb74520-1466-7205-0520-41ca57a99d42,Landing Page Submission,Direct Traffic,2,463,2.0,Media and Advertising,Unemployed,0
-21189000-5cd8-62e4-5919-4662822b5e63,API,Other,0,0,0.0,Select,Unemployed,1
-8a56cd3f-4529-08e6-3e5e-1895ec1c1458,API,Other,0,0,0.0,Select,Unemployed,0
-95bb8c44-9b81-55bb-0bb8-f6da9ff86c7c,Landing Page Submission,Google,4,221,4.0,Finance Management,Other,0
-7b3aa07d-a071-2748-1080-c23de1d590c9,Landing Page Submission,Google,8,1558,2.67,Finance Management,Unemployed,1
-7ee59efa-0f6d-1676-9c39-8ea2c69a4d0e,API,Google,3,992,3.0,Select,Unemployed,1
-367dd7de-6d84-9021-41ef-dc5d93ad6533,Lead Add Form,Reference,0,1252,0.0,Marketing Management,Student,1
-7b06c414-3ee6-027e-8b4e-42c28d4d0969,Landing Page Submission,Google,7,1115,7.0,Business Administration,Other,0
-4b4af037-87b3-258b-6d86-214cfeffa598,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-e64bac31-3b04-3446-3e08-d1c7b14c8502,Landing Page Submission,Direct Traffic,3,1019,3.0,E-commerce,Other,1
-6cd37b98-92f9-83c2-148e-92993ff00804,API,Other,0,0,0.0,,Other,0
-2a022c2a-23c0-246f-341b-413c2bcf459a,Landing Page Submission,Direct Traffic,6,1266,3.0,Marketing Management,Unemployed,1
-b2305c64-5dc7-9c5e-926b-495373643c2c,API,Google,2,195,2.0,,Other,0
-22ae6d43-16e4-57d5-2a44-4b3a5ef73ffc,Landing Page Submission,Direct Traffic,5,430,1.67,Human Resource Management,Unemployed,0
-789ba374-a34a-6627-0856-0a912340055e,Landing Page Submission,Google,4,1599,4.0,Human Resource Management,Unemployed,1
-0445471b-00ef-3295-0e6d-71adc725743f,Landing Page Submission,Direct Traffic,3,2087,3.0,Operations Management,Other,0
-a47ce828-6203-a56e-1e16-ff399cc749ae,Landing Page Submission,Organic Search,6,22,6.0,Legal Services,Other,0
-77a6b0c5-6534-7462-7f0c-ddad5c353096,API,Other,0,0,0.0,Select,Unemployed,0
-1b46ef67-15d3-2a7f-66af-dbd5fc4003ab,API,Google,6,1308,3.0,,Other,0
-2f4f49df-69b4-91b3-0702-a93edf851187,API,Google,2,1303,2.0,IT Projects Management,Working Professional,1
-1db0ced1-8467-6f15-a014-b7e6cd68472f,Landing Page Submission,Direct Traffic,3,381,1.5,Operations Management,Unemployed,0
-78651472-0e53-a12a-9996-d7dc67c666c7,API,Other,0,0,0.0,,Other,0
-74983e1e-a464-6eef-1279-6906bf26822a,API,Other,0,0,0.0,Select,Unemployed,1
-97212b83-2dad-1152-4461-7b82a0d49b91,Landing Page Submission,Google,6,90,3.0,"Banking, Investment And Insurance",Unemployed,0
-c4d82dbb-0b27-9c29-2443-2df938fc4e48,API,Other,0,0,0.0,Select,Unemployed,0
-e6e6e903-6761-964c-893f-e1c44d723307,API,Other,0,0,0.0,,Other,0
-5eb5bd36-74bd-1a7b-92be-3b91833b5d0e,Landing Page Submission,Google,4,1234,1.33,Human Resource Management,Unemployed,1
-c36bc356-1c27-1bb7-78cd-f90967a433b3,API,Organic Search,2,1581,2.0,Select,Unemployed,0
-982d9126-47ea-111f-2689-d0f3109f8e83,Landing Page Submission,Google,2,702,2.0,Marketing Management,Unemployed,0
-1f2b831e-63de-99a2-092a-ce7a951aa2b5,API,Google,2,416,1.0,Select,Unemployed,0
-9b35470e-964e-145b-1874-8951466b2d3d,Lead Add Form,Reference,0,0,0.0,Finance Management,Working Professional,1
-e6c59534-265a-2212-356e-b51d18b16504,Landing Page Submission,Direct Traffic,11,1858,5.5,Hospitality Management,Unemployed,0
-f7bbd561-4b65-8f0c-471a-0c4cec08859c,API,Other,0,0,0.0,,Other,1
-e0b03f12-3d4c-5c48-6d7e-cb35fef639d7,Lead Add Form,Reference,27,350,5.4,Healthcare Management,Unemployed,1
-901992bf-2e99-6bf3-62b2-432405741e50,Landing Page Submission,Direct Traffic,4,298,4.0,IT Projects Management,Unemployed,0
-a1a6393a-1b28-375c-1e96-0bf1f28953fc,API,Other,0,0,0.0,Human Resource Management,Working Professional,0
-df36052e-91f5-45d4-95d4-4aad832d1caa,Landing Page Submission,Direct Traffic,2,70,2.0,"Banking, Investment And Insurance",Unemployed,1
-733dce62-080c-3467-031f-37dae9c28d07,Landing Page Submission,Direct Traffic,3,50,3.0,IT Projects Management,Unemployed,0
-75ecc82c-930c-5247-a14a-3904901d5644,API,Other,0,0,0.0,,Other,0
-842d2c63-6037-6a5a-778f-b53416e86129,Landing Page Submission,Google,3,126,3.0,IT Projects Management,Unemployed,1
-8abf6fdc-0a00-32d8-10d0-01a2551084c7,Landing Page Submission,Google,5,1403,2.5,IT Projects Management,Unemployed,0
-a6632133-6000-6cd1-4646-0ac0c55d379d,API,Other,0,0,0.0,,Other,0
-030bee51-3b74-5769-7cc7-f4e85e570a11,Landing Page Submission,Direct Traffic,4,3,4.0,Marketing Management,Unemployed,0
-3cce189f-53d9-a2e1-2443-c86172ad2bfa,API,Other,0,0,0.0,,Other,0
-f62627ad-4d47-0322-517f-d2617fac7d56,Landing Page Submission,Google,6,14,3.0,Healthcare Management,Unemployed,0
-6d96d261-3051-557f-9aba-882fa2e29cf1,API,Other,0,0,0.0,Business Administration,Unemployed,1
-639cdd3e-4e77-266f-4c7b-8467b87a42db,Landing Page Submission,Direct Traffic,1,499,1.0,IT Projects Management,Other,0
-323c5eff-1946-36f6-2874-8724d4cc0393,API,Other,0,0,0.0,,Other,0
-88bbb915-9447-3f51-5847-69e68e9e5991,Landing Page Submission,Google,2,1816,2.0,Select,Unemployed,0
-e80c3bc1-a60a-8e00-8929-eb3767627b55,Landing Page Submission,Google,6,950,6.0,Marketing Management,Unemployed,0
-558884d9-9a8c-8b7a-2649-e94ac3136245,API,Google,2,1303,2.0,,Other,0
-bb5b3524-9e8f-4274-397f-88f05b966e3b,Landing Page Submission,Organic Search,4,1075,4.0,"Banking, Investment And Insurance",Other,0
-1ee88051-2012-0bba-78e6-ced3537394d5,Landing Page Submission,Google,5,37,2.5,Legal Services,Unemployed,0
-75432ce6-5278-a112-4d95-723578635b63,API,Other,0,0,0.0,,Other,0
-cf72237a-66c4-6508-31b3-854eba6d86ee,Landing Page Submission,Direct Traffic,2,1477,2.0,IT Projects Management,Other,0
-4b05e22f-60eb-6841-8043-4a3df5d753f7,API,Google,3,1362,3.0,Select,Unemployed,1
-e09f0e46-7329-3d8a-573a-4f2424c9660d,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,0
-9723caa7-33bb-2d9d-2053-4b2425bf47ea,Landing Page Submission,Direct Traffic,2,1255,2.0,Hospitality Management,Other,0
-5f5e57c4-9432-8d9b-46a0-3025977699db,API,Other,0,0,0.0,,Other,0
-9facc4e8-4cd7-5988-7dcb-e1fe4a587e38,Landing Page Submission,Direct Traffic,5,420,5.0,Select,Other,0
-f22329d9-6176-26b7-4712-a7e4a2e15419,Landing Page Submission,Organic Search,8,275,4.0,Rural and Agribusiness,Unemployed,0
-6ee98407-648f-35c4-6edf-b3eb1d703059,Landing Page Submission,Direct Traffic,4,6,4.0,Human Resource Management,Unemployed,0
-7159e331-578c-013b-9069-c6cf961d3dd7,Landing Page Submission,Direct Traffic,6,0,3.0,Marketing Management,Unemployed,0
-a2684a68-6c9f-5339-a041-8aa73c8d1f56,Landing Page Submission,Direct Traffic,8,10,4.0,IT Projects Management,Unemployed,1
-457e7b6d-60df-5813-1ad6-f4eea8769cc6,Landing Page Submission,Google,5,1123,2.5,Healthcare Management,Student,1
-4ed16f43-3c67-8ffa-a712-965c477d7e4b,Landing Page Submission,Direct Traffic,2,1360,2.0,Human Resource Management,Unemployed,0
-c2631e62-107e-0b87-6d80-6d2f94d78814,Landing Page Submission,Direct Traffic,3,458,1.5,Media and Advertising,Unemployed,0
-76715809-7a5d-4b10-93f4-4e41d467a6d9,API,Other,0,0,0.0,,Other,1
-8d54a853-006b-9f93-7b03-56addd5f3f71,Landing Page Submission,Google,2,1182,2.0,"Banking, Investment And Insurance",Student,1
-24bdc16b-1e86-1300-7ce0-cf73445a604e,Landing Page Submission,Direct Traffic,2,855,2.0,Supply Chain Management,Working Professional,1
-3e597858-0924-046b-5ee4-ef2aac7e524d,Landing Page Submission,Direct Traffic,3,417,3.0,"Banking, Investment And Insurance",Unemployed,0
-a3a471d1-2df2-84f5-68f9-88d2da0c0afb,Landing Page Submission,Direct Traffic,8,1845,2.67,IT Projects Management,Unemployed,1
-e966aca7-8b70-90f8-230e-4570031949ea,Landing Page Submission,Direct Traffic,3,180,3.0,Hospitality Management,Unemployed,0
-9f149909-1fff-445d-8866-f24e4be13909,Lead Add Form,Reference,0,0,0.0,"Banking, Investment And Insurance",Working Professional,1
-c34bc458-3b1b-1314-915f-63f1f14a9aa3,API,Other,0,0,0.0,Select,Unemployed,0
-2f4adb50-0c5a-105f-2b0f-9ea0e7064322,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-d4f6a8fa-2d03-7f46-605a-0b3c55932f85,Landing Page Submission,Google,5,977,5.0,Finance Management,Unemployed,1
-8629c5b0-1256-254a-9ab9-ed039e724f63,Landing Page Submission,Direct Traffic,3,432,1.5,Human Resource Management,Unemployed,0
-68419fbc-9daa-a022-145f-44e3b4ca48ed,Landing Page Submission,Direct Traffic,2,84,2.0,Supply Chain Management,Unemployed,1
-144d4983-4058-53a0-2152-f83562f3597f,API,Other,0,0,0.0,Select,Unemployed,0
-5e3f721c-0635-2f99-11de-832033c96551,API,Google,6,286,1.5,,Other,0
-105dde53-84fb-896f-36e5-62be29600548,API,Organic Search,4,83,4.0,Select,Working Professional,1
-b5df9b8a-480c-008f-3f2a-e44cf5e371c3,Landing Page Submission,Google,4,34,4.0,Hospitality Management,Working Professional,0
-46c4f91a-6cdb-3d85-561f-6a63a3b6170e,Landing Page Submission,Direct Traffic,2,856,2.0,Marketing Management,Working Professional,1
-575226dd-78b5-7f3c-50db-015fb46a57f0,Landing Page Submission,Direct Traffic,3,69,1.5,Supply Chain Management,Unemployed,0
-a2aa19a9-7270-9a75-3dcc-bff3e8687d87,Landing Page Submission,Google,5,497,5.0,E-commerce,Unemployed,0
-a3f87a37-990c-5cb1-733d-f6fb84743688,Landing Page Submission,Google,5,140,5.0,E-commerce,Unemployed,1
-3f562b72-891c-20be-2de5-cd68317046e0,API,Google,3,1774,3.0,Finance Management,Unemployed,1
-5b1b146f-6dc6-1344-92cd-2940d17635a6,API,Google,2,1257,2.0,Select,Unemployed,1
-7765fffa-42a2-766f-11fa-c448a624037d,API,Organic Search,3,726,3.0,Select,Unemployed,0
-d14ab000-a249-9c39-54ce-b7b47abc9414,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-0d3bab20-72fb-7c69-7375-efc740264290,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-6753ba95-4460-2640-2ba9-a693d8f3246d,API,Google,3,815,1.5,,Other,1
-fcbad2b9-2372-07d3-3eb7-fbc7af8502ae,API,Other,0,0,0.0,,Other,0
-18bb3fe2-0e24-9fdf-6e54-7357eeac6f60,Landing Page Submission,Direct Traffic,3,101,1.5,Finance Management,Unemployed,0
-8ad91f3b-6e24-214c-8601-ce1cf86241af,Landing Page Submission,Direct Traffic,2,1849,2.0,Operations Management,Unemployed,1
-78015bce-6818-0e40-5e1d-c840b47aa044,Lead Add Form,Reference,0,109,0.0,Select,Unemployed,0
-9efa2106-6698-55c4-440d-54e17d1729ae,API,Google,11,115,5.5,Human Resource Management,Unemployed,1
-572cd047-37d1-3c59-02b7-05ed37fc2eca,Landing Page Submission,Google,5,44,2.5,Human Resource Management,Unemployed,0
-66f5d29d-8ca5-62d2-358c-78d702608e0c,Landing Page Submission,Organic Search,21,230,5.25,Travel and Tourism,Other,0
-971a4961-7245-4d63-9c9c-6e45fa9fa316,API,Other,0,0,0.0,,Other,0
-f8956017-4088-752a-4962-e58b210844b2,Landing Page Submission,Direct Traffic,1,134,1.0,Operations Management,Unemployed,0
-dab282fc-6f70-3c97-2013-8106645b7012,Landing Page Submission,Direct Traffic,5,1675,5.0,Finance Management,Unemployed,0
-78649a2e-9183-01f4-353a-290253f29a74,API,Direct Traffic,10,1082,3.33,Marketing Management,Other,0
-a5c7028a-6090-26b5-4b24-c2b1245649df,Landing Page Submission,Direct Traffic,4,116,4.0,Supply Chain Management,Unemployed,1
-017eff5b-5779-9642-4130-9249eaaa2877,API,Google,4,92,4.0,Select,Unemployed,0
-e4aefaa1-0631-570e-9797-6ebe0fca932e,Landing Page Submission,Direct Traffic,4,504,4.0,"Banking, Investment And Insurance",Unemployed,0
-0a554801-6f34-97d9-7ec8-07c2efd4a4b7,API,Google,3,253,3.0,,Other,0
-8cefa372-5441-1662-9a0e-8d039cad8e53,Landing Page Submission,Direct Traffic,3,457,3.0,Media and Advertising,Unemployed,0
-52960719-809e-74d7-9cb3-254b6bb03e08,Landing Page Submission,Google,5,952,5.0,Operations Management,Unemployed,1
-cb3d9ea0-4e3d-5947-680f-1ac6649c840a,API,Other,0,0,0.0,,Other,0
-8dfd036c-2422-69d2-428d-ec6c3dbf96db,Landing Page Submission,Google,4,455,4.0,Operations Management,Unemployed,0
-b58608bc-3e61-a756-4835-89b975479014,Landing Page Submission,Direct Traffic,23,351,3.83,"Banking, Investment And Insurance",Unemployed,0
-75572e45-3a86-858f-94b6-765356eda682,API,Google,7,1320,1.75,Marketing Management,Unemployed,0
-a65e628c-6002-7d1a-55db-f3c4234386ab,Landing Page Submission,Direct Traffic,3,784,3.0,Marketing Management,Unemployed,1
-802ba6a1-a12a-2171-163b-3c073dbf3035,Landing Page Submission,Google,4,1304,4.0,Finance Management,Unemployed,1
-9cba7a03-7a04-427f-0a76-bdeb72f925ae,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-3df33c7b-4eb8-44f7-6467-919463572808,Landing Page Submission,Google,4,111,4.0,Media and Advertising,Other,0
-dfba86cd-952c-0a1c-2fe8-f811d8e85cf1,API,Google,2,1252,1.0,,Other,0
-6527df41-227d-1e1e-6b28-be5a13d47bba,Landing Page Submission,Direct Traffic,2,273,2.0,Travel and Tourism,Unemployed,0
-9e193ecd-8470-13b3-7d5a-92c7956356f1,API,Organic Search,8,234,4.0,Travel and Tourism,Working Professional,1
-c8eb796f-8eca-3420-61fa-2890520418b6,API,Other,0,0,0.0,Select,Unemployed,0
-5f587d91-948c-6188-64d1-d0dd25d46379,Landing Page Submission,Direct Traffic,2,198,2.0,Marketing Management,Unemployed,0
-af50aa22-5d05-5274-a789-1d169a5f6d5c,API,Google,3,1341,3.0,Human Resource Management,Unemployed,1
-27da84d0-7d69-4430-a085-1e4d88053627,Landing Page Submission,Google,5,1298,5.0,E-commerce,Unemployed,0
-776efd24-1d9b-89ff-26b5-dfbf370c44e0,Landing Page Submission,Google,7,136,3.5,Finance Management,Other,0
-3c935d1e-236c-05e7-8ddf-a6c19c110602,API,Google,6,151,1.0,Select,Unemployed,1
-89ac45fd-0436-147b-4d33-07430a6a2459,Landing Page Submission,Google,8,657,8.0,"Banking, Investment And Insurance",Unemployed,1
-509f0988-1142-2c1d-8d59-e339667ca25a,Landing Page Submission,Direct Traffic,3,471,3.0,Human Resource Management,Unemployed,0
-b8457f09-a0cb-197d-a20b-1d57a3293976,API,Google,3,268,1.5,Select,Unemployed,1
-30dde1d2-5110-0387-1c4d-8c48df32a3f6,API,Organic Search,23,1295,3.29,Healthcare Management,Unemployed,1
-02be8e41-558e-a193-9315-7e57fcc05a99,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,1
-7ce23010-72e3-51f2-14e3-5007996b39d3,API,Google,5,1449,5.0,Human Resource Management,Other,0
-24586b96-5021-0c13-6db7-5bf8fd6691b6,Landing Page Submission,Google,4,1245,4.0,Human Resource Management,Unemployed,1
-2120a09d-61f5-688b-5950-f5c5b0ed089a,Landing Page Submission,Direct Traffic,2,1621,2.0,Operations Management,Unemployed,0
-6b8b0247-a240-1112-7d93-fb65d6a9964d,API,Other,17,75,3.4,Marketing Management,Unemployed,0
-d3568cad-5bab-99c6-9979-86af3a9c7768,API,Google,2,987,1.0,Human Resource Management,Working Professional,1
-3c0877f5-8655-61ee-765c-fb781dde5565,API,Google,3,491,1.5,Marketing Management,Unemployed,0
-022542e0-1415-8154-858e-ef3c03631f9b,API,Other,0,0,0.0,,Other,0
-f1d1ff01-62b7-7636-785c-0c85c8e7598a,Landing Page Submission,Direct Traffic,5,1399,1.67,Human Resource Management,Unemployed,0
-47c335c7-9ea3-1201-6328-c5dc697e00a5,API,Referral Sites,10,278,5.0,,Other,0
-ea1d4f55-2ec1-9813-26e6-7ed86f9e6d9c,Landing Page Submission,Direct Traffic,5,586,5.0,Healthcare Management,Working Professional,1
-95a15628-42c0-2583-a6c2-13b72292255a,Lead Add Form,Reference,0,0,0.0,E-commerce,Student,1
-e8397aef-53dd-30f1-28ed-fd476fca1b2e,Landing Page Submission,Organic Search,5,26,5.0,Hospitality Management,Other,0
-2eab8a92-0b01-0bb9-2bc6-e7aaf51b20ff,Landing Page Submission,Google,2,1099,2.0,Select,Unemployed,1
-730f5842-7438-367d-6ada-ba16a1d57559,Landing Page Submission,Google,5,17,5.0,Human Resource Management,Unemployed,0
-6965a948-0789-6d76-8356-9add00ca182a,Lead Add Form,Reference,0,0,0.0,Finance Management,Working Professional,1
-67aa30b3-6fbc-9de2-6855-f74abba47cb9,Landing Page Submission,Google,10,1159,2.5,Finance Management,Other,0
-446550d4-6844-2724-5a44-81cc5f5633b7,Landing Page Submission,Direct Traffic,2,621,2.0,Supply Chain Management,Other,0
-1204c5ec-51d3-3d0d-5c71-5da471207450,Lead Add Form,Reference,0,0,0.0,Finance Management,Working Professional,1
-9ff8709e-3820-7e20-8d9f-fb1a22ad00d1,Landing Page Submission,Google,5,637,2.5,IT Projects Management,Other,0
-5590a63f-870a-6ae6-1ef6-f9b650b30f70,API,Other,0,0,0.0,,Other,0
-c5e568a8-4674-7541-3c3c-d2edef1f0efa,Landing Page Submission,Direct Traffic,2,24,2.0,Business Administration,Unemployed,0
-04f5a325-6035-789e-85f1-aa62ef699805,Landing Page Submission,Google,7,146,3.5,Human Resource Management,Other,1
-8826ca9d-79f4-84c9-9b80-e033c2734288,API,Other,0,0,0.0,Select,Unemployed,0
-df92c5f1-8ca4-a364-11a2-849275e16b34,Landing Page Submission,Google,5,418,2.5,Marketing Management,Unemployed,1
-1eb58982-640d-0dae-5909-e11db22926b5,Landing Page Submission,Google,3,287,3.0,Finance Management,Unemployed,0
-e4e404fb-42ed-8ce9-1f33-1a421c382f81,Landing Page Submission,Direct Traffic,5,1323,5.0,Travel and Tourism,Working Professional,1
-2a1f7004-1ece-59a2-1f27-437114f1a55a,API,Google,2,222,2.0,Select,Unemployed,0
-e835709a-1323-64f9-7a7a-30cb57169917,Landing Page Submission,Google,7,1010,2.33,Retail Management,Unemployed,1
-bd3a5868-5a61-9c47-3d56-aee7ee2e79c3,Landing Page Submission,Google,6,277,6.0,Finance Management,Other,0
-1ccffbac-5488-7602-0080-f7c32ff68e90,API,Google,7,953,3.5,"Banking, Investment And Insurance",Unemployed,1
-5596eff9-6c85-55fc-2352-932f520b7a2d,Landing Page Submission,Direct Traffic,4,482,4.0,IT Projects Management,Other,0
-925c3dd2-85c8-260a-99b6-3184e0dc4dbf,Landing Page Submission,Direct Traffic,3,676,3.0,"Banking, Investment And Insurance",Other,1
-ccf249fb-53dd-218d-9c95-dec4202e9287,Landing Page Submission,Direct Traffic,4,53,2.0,Operations Management,Unemployed,1
-b04925ee-88ac-5bed-31ab-c7479e364a6b,Landing Page Submission,Direct Traffic,3,372,3.0,IT Projects Management,Unemployed,0
-154cdc4b-1791-088d-3951-cb6c15d83bf8,Landing Page Submission,Direct Traffic,4,68,2.0,E-commerce,Other,0
-fe944437-1d78-45a1-1563-12d0ad94a794,API,Google,10,438,1.43,,Other,0
-699b356f-a145-891f-63e5-4e91857a2939,Landing Page Submission,Direct Traffic,4,281,4.0,E-commerce,Working Professional,1
-d2534a3c-199f-00f4-4cef-7bb8cfe189b9,API,Direct Traffic,2,1745,2.0,Select,Unemployed,0
-a9be7a53-7e35-266e-79ae-8cd7fc850933,Landing Page Submission,Direct Traffic,4,977,4.0,Supply Chain Management,Other,0
-d08e1574-3f78-588a-9656-7e024e52a15f,Lead Import,Facebook,0,0,0.0,E-commerce,Unemployed,0
-f53af586-9dbd-23f8-9531-23ac9ab8504f,Landing Page Submission,Organic Search,7,1245,7.0,Travel and Tourism,Unemployed,1
-f2eecf45-16ab-4854-074e-046bde1aa2ce,API,Other,0,0,0.0,Select,Unemployed,0
-d877762b-8c33-953f-98b5-7b8662185262,API,Other,0,0,0.0,,Other,0
-2f0f0f64-77e0-13fa-15a1-865f7f2da44c,API,Other,0,0,0.0,,Other,0
-bf63c70e-9679-0cda-52e1-28df63df5c96,API,Google,2,234,2.0,Select,Unemployed,0
-5d06bfee-0cfe-2217-a690-c3e360ba003f,Lead Import,Facebook,0,0,0.0,E-commerce,Unemployed,0
-05535381-0888-23d9-5ce6-7ae346a070a7,Landing Page Submission,Google,2,1704,2.0,Finance Management,Unemployed,1
-3169f75c-42d2-2c19-5d84-8d58e9de9ab4,API,Other,0,0,0.0,Select,Unemployed,0
-d5f35bee-14e0-509f-0d55-280e891e6625,Landing Page Submission,Direct Traffic,3,1321,1.5,Supply Chain Management,Unemployed,1
-9c892d83-7052-4783-8672-4bca18d8451e,Landing Page Submission,Google,7,461,2.33,Finance Management,Unemployed,0
-8a207dcc-03ee-4c44-0142-ca3fcba54904,API,Other,0,0,0.0,Human Resource Management,Working Professional,1
-666b22fd-3ba9-10ac-8fd8-226f601c5bc9,Landing Page Submission,Direct Traffic,2,203,2.0,Finance Management,Other,1
-7e4ff98d-a2d6-46e4-9ff2-f2d8666366c7,Lead Add Form,Other,0,0,0.0,Select,Unemployed,1
-a650f220-67f4-6fb0-8597-d59671385390,Landing Page Submission,Direct Traffic,4,1559,4.0,Human Resource Management,Unemployed,1
-daa99cb0-514d-a3bf-509a-ddbd69578e80,API,Google,2,114,2.0,,Other,0
-9ad2ca31-6c18-4cb5-42d7-207a1f2e9dcc,API,Other,0,0,0.0,Select,Unemployed,0
-ecbc3b82-535c-35c7-0cb0-b21a63578f91,API,Google,6,320,3.0,Select,Unemployed,0
-efb753d1-881f-634a-24c7-c426ce62468d,Landing Page Submission,Google,4,291,4.0,Marketing Management,Other,0
-4f1750b0-1d7d-463b-88c8-a4cc63446cf4,Landing Page Submission,Google,4,239,4.0,Human Resource Management,Other,0
-7874e04b-72cc-a372-63f2-d856bfa873e0,API,Google,2,1453,1.0,Finance Management,Working Professional,1
-0b19cb49-09a2-16e6-352a-4d06222346c2,API,Other,0,0,0.0,,Other,0
-fbf4a19c-a5c0-7c25-a026-91f8935c0b5f,Landing Page Submission,Direct Traffic,4,503,4.0,Finance Management,Other,0
-ea3d3e23-8c2c-29a9-8670-d62ffd42123b,Landing Page Submission,Direct Traffic,2,384,2.0,Finance Management,Unemployed,1
-208774ae-8fae-439a-2bdc-0e57d07f54b2,API,Other,0,0,0.0,Select,Student,0
-c42da8c5-26b3-12ff-a34d-693296de8b36,Lead Add Form,Reference,0,781,0.0,Supply Chain Management,Unemployed,1
-8e49f219-2ccc-6719-766c-963240682dd7,Landing Page Submission,Direct Traffic,2,181,2.0,Retail Management,Unemployed,0
-7d357fdc-a543-a5ef-5d58-c07ecfae8663,Landing Page Submission,Google,5,266,5.0,Human Resource Management,Unemployed,0
-84efad16-9a9d-1bba-398f-123ed686797f,API,Organic Search,5,930,5.0,Rural and Agribusiness,Unemployed,1
-df3062e7-a6ce-9016-7e5e-48653e494292,API,Other,0,0,0.0,Select,Student,0
-a86e9ec9-3d8c-95c9-1f91-dbfebd736579,API,Google,4,422,4.0,Select,Unemployed,0
-b04e88da-884a-1045-9736-285a83228152,Lead Add Form,Reference,3,75,1.5,Select,Unemployed,0
-c2bb2ee3-8644-a277-728d-d8c038082405,API,Google,3,38,1.5,Select,Unemployed,0
-9f35c50d-8a23-5ca1-750f-2f08dddc2308,Landing Page Submission,Direct Traffic,2,40,2.0,Rural and Agribusiness,Unemployed,0
-a031dfba-5639-4b21-28d6-d1211ae81d8f,Landing Page Submission,Direct Traffic,1,258,1.0,Select,Unemployed,0
-4411de0e-099c-95a7-1fe8-26c98168888b,API,Other,0,0,0.0,,Other,0
-474eefed-656d-8265-0304-b6fdd1ed1457,Landing Page Submission,Organic Search,3,422,3.0,Operations Management,Unemployed,0
-cee52d24-99a1-6b55-56b4-c15b83012b01,Landing Page Submission,Organic Search,8,61,4.0,Marketing Management,Other,0
-75482ac1-2d2b-2f54-a44b-b346a5360be9,API,Other,0,0,0.0,,Other,0
-17ab90dc-8eb7-1d8a-1c21-f3c0e2d04711,API,Other,0,0,0.0,,Other,0
-ae4b1d88-a200-2923-175f-a477e2999d26,Landing Page Submission,Direct Traffic,5,1341,2.5,"Banking, Investment And Insurance",Student,1
-22fc36ef-9241-3349-32a1-7ccac05930a3,Landing Page Submission,Organic Search,3,278,3.0,Marketing Management,Unemployed,0
-aa083bf5-7c51-54cc-4782-7be57b52a743,Landing Page Submission,Direct Traffic,3,172,3.0,Finance Management,Unemployed,0
-44023323-0ac6-9468-2dea-7ef7be4625ef,Landing Page Submission,Google,5,448,2.5,Human Resource Management,Other,0
-b905bda0-5264-2a41-2cd6-618283a4670a,Landing Page Submission,Direct Traffic,2,122,2.0,Finance Management,Unemployed,0
-ded7a686-444e-2b8c-92bc-eab88cda1afc,Landing Page Submission,Organic Search,5,1050,2.5,Business Administration,Unemployed,0
-a3abc52f-68ea-4b7d-498a-e20565fd9233,Landing Page Submission,Direct Traffic,2,267,2.0,Human Resource Management,Unemployed,0
-cbecaaa3-3f4f-1aa8-014f-b35af68f0eef,API,Other,0,0,0.0,,Other,1
-fd43d307-5d91-8f90-73d1-263f10042c8f,API,Other,0,0,0.0,,Other,0
-304a4c60-a355-4141-2760-a5d0f0ae186c,API,Other,0,0,0.0,Select,Unemployed,0
-dcc37320-046f-6ff1-44e4-84b2fe319d56,Landing Page Submission,Google,6,373,6.0,Finance Management,Unemployed,1
-e730119a-2d66-1218-0932-3e05ba4f5661,API,Other,0,0,0.0,,Other,0
-31780d0d-2493-74a3-6cb5-a530e43c6762,Landing Page Submission,Direct Traffic,2,247,2.0,Human Resource Management,Unemployed,0
-67883b07-8683-0bd5-9c4e-eed3a27e772d,API,Other,1,1286,1.0,Human Resource Management,Unemployed,0
-cc0d69ba-26ec-763d-a21b-176cf425157e,API,Organic Search,3,317,3.0,Select,Other,0
-1b7d4480-22f9-3aa1-132e-1132d29005eb,Landing Page Submission,Direct Traffic,2,1984,2.0,Finance Management,Unemployed,0
-ff2b5467-938d-4f07-3ff7-bf0314de0dbe,API,Other,0,0,0.0,Select,Unemployed,1
-27ea04c1-8510-3946-8945-3c69c93c6a8b,API,Organic Search,4,310,4.0,Select,Unemployed,0
-e779b25f-3ffe-4b6b-7c16-ef1ba6f274a5,Landing Page Submission,Direct Traffic,11,608,2.75,Marketing Management,Unemployed,1
-887d0897-1f84-76cb-5508-4537b3233342,Landing Page Submission,Google,2,391,2.0,Finance Management,Unemployed,0
-fa15fb1c-66d5-77a5-4f6d-e20faa1f4f3a,API,Referral Sites,8,903,8.0,Finance Management,Unemployed,1
-f6d0e371-301a-1d1f-9f02-eb2c1cda4300,API,Other,0,0,0.0,,Other,0
-afd651b3-29f2-9bbb-2e9a-93571cee144b,Landing Page Submission,Organic Search,17,409,8.5,Human Resource Management,Unemployed,0
-aae6519d-1530-3aa7-0b60-eab6a8405986,Landing Page Submission,Direct Traffic,4,20,4.0,Supply Chain Management,Unemployed,0
-7fb60dd8-9ef7-89db-7892-d9d7ea6f1411,Landing Page Submission,Direct Traffic,4,1602,1.33,Operations Management,Unemployed,1
-8b787d42-28e4-8ad0-54aa-720f5adf1f7a,Landing Page Submission,Direct Traffic,2,1534,2.0,Healthcare Management,Working Professional,1
-12f831f4-4bd9-29d3-39ce-5ce84e1d90ed,Lead Add Form,Reference,0,0,0.0,IT Projects Management,Working Professional,1
-b1dcccf6-6189-9cb9-24fb-d37ca61d7e8f,Landing Page Submission,Google,3,1499,3.0,Healthcare Management,Working Professional,1
-e6563db7-86ca-89eb-1f32-e8e309eb989c,Landing Page Submission,Direct Traffic,4,1409,4.0,Marketing Management,Unemployed,0
-62cb4287-37f8-65a0-46d2-2af9d4a4158b,Landing Page Submission,Google,6,101,6.0,"Banking, Investment And Insurance",Unemployed,0
-5f421b97-4473-a207-8e6b-04b0d6ab148d,Landing Page Submission,Google,3,298,3.0,Retail Management,Unemployed,0
-28d93a20-9f9c-00c6-3c9d-40acb9056636,API,Google,3,1188,3.0,Legal Services,Other,0
-8cb06131-a6d3-052c-0d24-f4acac8e08b5,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-e0a46e90-9f56-185a-9e31-26f2d9dd6876,API,Referral Sites,6,973,6.0,Select,Unemployed,0
-e2e841f3-79a2-4439-3c11-ccfb6a1f3733,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-bfd78a91-2155-690c-1bdb-ca22ec8a597e,API,Other,0,0,0.0,,Other,0
-d4727cd0-057e-068d-8b7d-2a167e239e69,Landing Page Submission,google,4,288,4.0,Select,Other,0
-46d623c7-5aef-04d7-8aad-34a0f7b451a4,Landing Page Submission,Google,6,361,6.0,Finance Management,Unemployed,0
-a8c117f4-89a6-4e4b-0fe9-60b895db6745,API,Other,0,0,0.0,,Other,0
-73ae3663-9fe5-8cb7-1653-018a1bd51b12,Landing Page Submission,Google,2,1058,2.0,Operations Management,Unemployed,0
-b7a81497-6982-2d91-764c-944fa7ba324e,Landing Page Submission,Direct Traffic,12,179,6.0,Finance Management,Unemployed,1
-d8b1c704-3046-7063-2dba-fdf933fd2daa,API,Other,0,0,0.0,Finance Management,Working Professional,1
-572c2163-953b-362b-6841-0908e3506b8f,Landing Page Submission,Direct Traffic,2,1221,2.0,E-commerce,Other,1
-c8881e60-2030-0d6f-13b9-ac17031d079b,API,Google,4,352,2.0,,Other,0
-e15bb3f3-11b0-09f7-2b25-c809f5409427,Landing Page Submission,Direct Traffic,5,38,2.5,Retail Management,Unemployed,0
-599a0d5f-781b-3218-5608-e6c444469cb6,API,Google,2,1261,1.0,Human Resource Management,Unemployed,1
-8209d9f2-78de-921e-8863-ea45246b6fa5,Lead Add Form,Reference,0,0,0.0,Healthcare Management,Working Professional,1
-62135dd0-4889-5c9a-8c97-db8be09e8eb8,Landing Page Submission,Direct Traffic,2,1603,2.0,"Banking, Investment And Insurance",Unemployed,0
-1a3b07c9-1cfb-99d8-497b-9e2722e18263,API,Organic Search,2,153,2.0,Select,Unemployed,1
-ba072f63-27b9-29a6-5c65-aa56c5ec9b5c,API,Other,0,0,0.0,Select,Unemployed,1
-02496742-77b2-7fe2-87c9-c4e329429edb,Landing Page Submission,Direct Traffic,5,73,5.0,Business Administration,Other,0
-75f3e36d-8d6d-6c4f-5bea-a51d0af34142,API,Other,0,0,0.0,,Other,0
-64b9afc1-94e9-682d-755c-658141f60683,Landing Page Submission,Organic Search,5,1060,2.5,IT Projects Management,Unemployed,1
-68a183da-79f0-093a-1d64-7568419b4fa2,Landing Page Submission,Google,4,93,1.33,Business Administration,Unemployed,0
-2c7c632b-6054-a618-309a-da682608597f,API,Other,0,0,0.0,Select,Unemployed,0
-a8b5ac98-1590-58ce-3035-5feb3ad322ec,API,Other,0,0,0.0,,Other,0
-c6a13394-5177-0b2f-56f6-476d72201bcd,Landing Page Submission,Organic Search,8,1485,4.0,Finance Management,Unemployed,1
-30d742a6-a183-43eb-48af-7a2f45b40901,Landing Page Submission,Direct Traffic,3,1679,1.5,Finance Management,Unemployed,1
-f737ac47-49c8-48a7-70e1-d262cad2a188,Landing Page Submission,Google,3,990,3.0,Healthcare Management,Unemployed,0
-5681452b-4649-33a3-6651-f5d374e5323d,API,Google,4,1295,4.0,E-commerce,Unemployed,1
-d1603b8d-2524-9908-453e-a7d79ebe580d,Landing Page Submission,Google,6,529,6.0,Operations Management,Unemployed,0
-6c43e305-160e-74c2-71fa-949830d90c76,Landing Page Submission,Google,4,1005,4.0,Human Resource Management,Unemployed,1
-84207936-a56d-457c-2fb0-85ab099d1fa2,Landing Page Submission,Google,3,359,3.0,Marketing Management,Other,0
-d3274597-787f-142a-4eef-03ec71949187,API,Other,0,0,0.0,Select,Unemployed,0
-0edf6c33-35b2-4cd4-a370-02d87989a45a,Landing Page Submission,Organic Search,4,436,4.0,Travel and Tourism,Unemployed,0
-85f0bfc6-8402-06b4-663d-20aa5abd94ab,Landing Page Submission,Direct Traffic,2,1380,2.0,Marketing Management,Other,1
-37d414d4-13a2-3078-850f-6d707a3f87c9,Landing Page Submission,Google,21,1198,5.25,Supply Chain Management,Unemployed,1
-6c406863-2b3a-422f-3f2f-3d5e86329c98,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,1
-979ac2e5-a413-8050-9e6d-e95563d03f70,Landing Page Submission,Direct Traffic,1,496,1.0,IT Projects Management,Student,1
-0ec2ae3f-4894-7e17-4b1f-5b0155373d08,API,Google,3,233,1.5,Finance Management,Other,0
-034f97b6-3d48-5984-a3b7-50d79dd4a6c7,API,Organic Search,3,180,1.5,,Other,0
-3e8c6b77-0278-9e4f-76b0-f7b21e6a9e64,Landing Page Submission,Direct Traffic,2,32,2.0,Business Administration,Unemployed,0
-14e7f3da-88bd-967d-9bfc-1b7e20b07619,API,Google,5,952,5.0,Marketing Management,Unemployed,1
-e1d1ce52-2fb1-1ad8-3afe-f8f034b94758,Landing Page Submission,Direct Traffic,3,541,3.0,Business Administration,Other,0
-d8e76cb7-5fe1-4d1d-4fa8-0571c8bd65d4,API,Google,1,1238,1.0,Select,Unemployed,0
-48ae506f-3cda-441a-a344-20f455269a58,Lead Add Form,Reference,0,0,0.0,Marketing Management,Working Professional,1
-8584d5b9-4756-4195-5afb-e974a3d4733a,API,Google,2,344,2.0,Select,Unemployed,0
-6d7a32a4-06fb-a3e4-5a8b-98b0415c9e2b,API,Other,0,0,0.0,Marketing Management,Working Professional,1
-0bc736f9-87ce-08a7-81d5-64f5f86f0361,API,Other,0,0,0.0,Select,Unemployed,0
-ec70d762-0bae-1b7a-3434-20d668213daf,API,Other,0,0,0.0,Select,Unemployed,1
-18623937-2aae-9000-0ceb-0c3f240a10bf,API,Google,6,158,3.0,Select,Student,0
-37266c10-8360-113e-5725-d3b9a315688c,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,1
-5d54cff7-1a53-9101-495e-9c41bad94630,Landing Page Submission,Google,2,57,2.0,Finance Management,Unemployed,0
-e9408dfa-26ae-63c1-3adc-0c88b6e76913,Lead Add Form,Reference,0,0,0.0,Media and Advertising,Unemployed,1
-2a286db1-441c-a788-24e9-f3b874f21e26,Landing Page Submission,Direct Traffic,5,1757,2.5,Finance Management,Unemployed,0
-2d373e8a-09e4-376b-a6c2-bebcd91558c0,Landing Page Submission,Organic Search,3,291,3.0,Travel and Tourism,Unemployed,0
-59919cea-01b1-8cf2-69af-bd59250361f0,API,Google,2,90,2.0,,Other,0
-8aa0982b-2904-9644-429f-a7f6f733109f,Landing Page Submission,Organic Search,7,467,7.0,Healthcare Management,Unemployed,1
-9271ed82-23ef-7e0a-488d-c05d00bf6e28,Landing Page Submission,Direct Traffic,6,1279,3.0,Supply Chain Management,Unemployed,1
-88f886c1-3a21-2564-583f-b4004f418b05,Landing Page Submission,Direct Traffic,1,44,1.0,Business Administration,Unemployed,0
-0dbc1af4-2373-6178-4e95-96fc241b1824,Landing Page Submission,Direct Traffic,2,181,2.0,Legal Services,Unemployed,1
-8a64df74-6fcc-9c91-a3c3-b32635999e98,Landing Page Submission,Google,8,1562,2.67,Marketing Management,Other,1
-23bb6e48-939b-82f2-6844-c8b00db79ed3,API,Other,0,0,0.0,,Other,0
-29de2ec6-20a3-6d8c-a17f-76467702a4b3,Landing Page Submission,Direct Traffic,4,1463,2.0,Human Resource Management,Unemployed,0
-3e3d351f-0894-68b7-7d8e-3000b21386fd,Landing Page Submission,Google,3,255,3.0,Marketing Management,Unemployed,0
-e7fc0556-a58c-5157-251f-7bab913f3d89,Landing Page Submission,Organic Search,9,113,2.25,Human Resource Management,Other,0
-c9d9ac2e-209b-9815-5148-7be1e5a14145,Landing Page Submission,Direct Traffic,3,15,3.0,Rural and Agribusiness,Unemployed,0
-f1e7e4f8-7e0b-557a-309e-157d6a088f8e,Landing Page Submission,Direct Traffic,4,1385,4.0,Supply Chain Management,Unemployed,1
-68e3a6cd-7adf-2313-19e1-56d6660f3af8,API,Google,1,95,1.0,Human Resource Management,Unemployed,0
-2a5c7196-21d6-726c-84f8-1a0514cd27e9,API,Google,1,101,1.0,,Other,0
-b26c7cd5-1e31-09ad-0046-b196a9021a23,Landing Page Submission,Google,4,384,4.0,Marketing Management,Unemployed,0
-de40ae5c-7d74-1fae-8ea7-185b78f890fa,API,Other,0,0,0.0,,Other,0
-90ac9774-6231-786c-113d-be857c992d50,API,Google,4,1859,2.0,IT Projects Management,Working Professional,1
-87f54c0b-2c0b-732c-43e9-35963a564dbe,Landing Page Submission,Google,4,1758,4.0,Finance Management,Unemployed,1
-3dd195ba-7ce5-221a-1c38-2d0a85117fa5,API,Referral Sites,9,367,3.0,,Other,0
-a74033cc-538e-3937-88da-3ed55233787d,Lead Add Form,Reference,0,0,0.0,Finance Management,Working Professional,1
-7bed4d3c-9e8c-84cb-9b94-ab5ab9c90aeb,Landing Page Submission,Direct Traffic,9,1637,9.0,Operations Management,Unemployed,0
-7dec904f-6394-102c-5191-81f9d19e9b8f,Landing Page Submission,Google,2,31,2.0,Human Resource Management,Other,0
-03956760-0258-7bae-5d28-864454979192,API,Other,0,0,0.0,,Other,0
-8aa9cac5-394e-40cb-6592-3a650e3c4c4f,API,Google,2,69,1.0,,Other,0
-893bd924-a1f8-6041-446c-5901910e88c2,Landing Page Submission,Organic Search,5,71,5.0,Supply Chain Management,Other,0
-ed4988bb-4dfc-1f3e-5db5-50b5407d5560,Landing Page Submission,Direct Traffic,9,234,1.8,Finance Management,Unemployed,0
-4e0831db-0d62-9336-80de-8c7fa3612041,API,Other,0,0,0.0,Select,Unemployed,1
-bfbc8981-4248-53e0-5fa3-e75147176c65,Landing Page Submission,Direct Traffic,5,803,2.5,Finance Management,Working Professional,1
-ad67d929-1f38-84c8-7cd0-a091efc137e7,Lead Add Form,Reference,0,0,0.0,Retail Management,Unemployed,1
-9ffcd066-0e78-1734-58dc-3aec4fb22067,API,Google,3,937,1.5,Marketing Management,Unemployed,0
-6fbfdc05-0d72-536a-4c37-d8c5b3022f90,API,Other,0,0,0.0,Select,Unemployed,0
-f85d4ab7-5142-6754-a735-0e5751a369d8,Landing Page Submission,Google,3,1367,3.0,Human Resource Management,Other,1
-3d9efa58-3d08-2d4a-4258-c08c914f92f5,Landing Page Submission,Direct Traffic,8,642,2.0,Business Administration,Unemployed,1
-92cead8d-3d09-3021-78eb-d9492cb61061,API,Google,2,128,1.0,Select,Unemployed,0
-65913b9c-1716-7960-56b5-706bd5551ba3,Landing Page Submission,Google,4,1646,4.0,Finance Management,Unemployed,0
-f637a8c6-3ea1-80a9-5ba0-4a7480fa0b4f,Landing Page Submission,Direct Traffic,2,835,2.0,Media and Advertising,Unemployed,1
-a472faf2-0edf-3137-90e5-04850daa7a4a,API,Other,0,0,0.0,,Other,0
-b98e1afd-7b62-8e51-88b2-2656a38f60f0,Landing Page Submission,Direct Traffic,2,305,2.0,Supply Chain Management,Unemployed,0
-1c747d9d-3726-7c71-54b0-7bbb19c1879e,API,Google,7,11,2.33,,Other,0
-8aaf54a1-1f6b-0c61-798e-894a10385dca,API,Other,0,0,0.0,Select,Unemployed,0
-e76fae31-34af-5297-9c53-d1e83eac0427,Landing Page Submission,Google,4,441,4.0,Finance Management,Unemployed,0
-680ebdfb-26a7-79a3-4300-6f3198e05450,API,Other,0,0,0.0,Select,Unemployed,0
-29a3484b-6b7e-9fe1-3f97-e79e2ba70164,Lead Add Form,Unknown,0,0,0.0,Select,Unemployed,0
-2628a391-2d58-919b-6195-f35925a98411,Landing Page Submission,Direct Traffic,1,186,1.0,Operations Management,Unemployed,0
-20fc33b0-a246-8969-0701-f32f6873834b,API,Other,0,0,0.0,,Other,0
-fa3bbf26-6975-900e-7226-29a3b087a50e,Landing Page Submission,Direct Traffic,1,315,1.0,IT Projects Management,Unemployed,1
-4920bd07-65aa-5425-8555-083f5a3756ab,API,Google,13,58,2.6,,Other,0
-c66a69d9-0d4f-0dd3-7fab-e72966655ebe,Landing Page Submission,Direct Traffic,5,768,5.0,Marketing Management,Unemployed,0
-ca6658c5-82bd-77df-3b3e-cfb6f3b9310c,API,Other,0,0,0.0,,Other,0
-95b54f41-8bda-4fb2-3e38-de35884a026f,API,Other,0,0,0.0,Select,Unemployed,0
-a5b31b76-3fd8-5a3e-726b-3f35a1b228a8,Landing Page Submission,Direct Traffic,4,105,4.0,IT Projects Management,Other,0
-ce862753-5156-394f-8099-5c35c9b05eb8,Landing Page Submission,Direct Traffic,10,1643,3.33,Healthcare Management,Other,0
-2ae46def-5cf6-809c-2650-ff0d8d2a88cf,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-fe257d9e-0bf3-61ec-58c4-d93e32387e62,Landing Page Submission,Organic Search,4,1224,4.0,Business Administration,Unemployed,1
-5d9c56c4-8642-82ed-a197-93e1b3a5844d,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-15ed51dd-9cdb-5109-6d3b-5d32f8eb8aa7,Landing Page Submission,Direct Traffic,4,158,4.0,Operations Management,Unemployed,0
-29770261-4e90-2b30-7a7e-101d94fc59e0,Landing Page Submission,Organic Search,8,269,8.0,Finance Management,Unemployed,0
-e75e22c5-1704-717e-a51d-2192001c9567,API,Other,0,0,0.0,Select,Unemployed,0
-516439d3-00eb-a2ca-16e3-b441988323e1,Landing Page Submission,Google,5,1090,5.0,Hospitality Management,Other,1
-961ca144-994d-45f1-4470-feac70055d60,Landing Page Submission,Google,27,340,3.38,Hospitality Management,Unemployed,0
-2d129bc5-870f-9a51-435b-736637b11568,Landing Page Submission,Direct Traffic,2,156,2.0,Human Resource Management,Unemployed,0
-467c2d65-0e46-9bb9-1c8b-dce095981e37,API,Google,2,189,1.0,,Other,0
-b9efa0ee-a398-1e8a-1b86-048c1ba142d8,Landing Page Submission,Google,4,1136,4.0,Human Resource Management,Unemployed,1
-ea39985e-0ebe-5acd-463f-aacc981c3146,API,Other,0,0,0.0,Marketing Management,Unemployed,1
-436c08fa-77d4-656c-6a59-7d34fcd77be5,Landing Page Submission,Organic Search,8,106,8.0,Travel and Tourism,Other,0
-42109fca-a540-908a-5282-bec720e080e2,Landing Page Submission,Direct Traffic,3,866,3.0,Supply Chain Management,Other,1
-2a61efb1-34dd-7325-a071-db490c0f5fa2,API,Organic Search,24,1527,24.0,,Other,1
-ab191135-2925-52f5-809a-6b9aeeab7c8f,API,Google,3,1040,3.0,,Other,1
-6328f9db-820d-2820-1136-bff745341427,Landing Page Submission,Google,3,325,3.0,Human Resource Management,Other,0
-ecd028f9-8f5e-1c4a-8169-212e64321e75,Landing Page Submission,Organic Search,5,614,5.0,Finance Management,Unemployed,1
-71144283-1475-6f3e-8afd-ee2745e45df6,Landing Page Submission,Google,4,298,4.0,Finance Management,Unemployed,1
-b06ddec7-0a92-5c99-0231-5c75fda0556d,Landing Page Submission,Google,9,1033,9.0,Human Resource Management,Unemployed,1
-81edef71-92e0-57c8-3173-abfdcd7a3667,Landing Page Submission,Organic Search,5,497,5.0,Operations Management,Other,0
-17d507a3-0826-4bd2-2854-24f7a1b70b6c,API,Google,2,1043,2.0,IT Projects Management,Unemployed,1
-715adc2c-9071-5be2-8477-c2ccc1c08450,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-e4fcf5c2-5a83-99e5-0c9f-f7e170e2a60c,API,Google,6,247,6.0,,Other,0
-43dbce80-0784-1231-3a20-b76b11745163,Landing Page Submission,Direct Traffic,9,223,9.0,"Banking, Investment And Insurance",Unemployed,0
-09ac98dd-5926-53bf-532d-79e6cb584f04,Landing Page Submission,Direct Traffic,2,1764,2.0,Human Resource Management,Unemployed,1
-e1b31dbc-5f15-a5a1-7cc3-c3ecb3461261,Landing Page Submission,Direct Traffic,3,1054,1.5,Operations Management,Unemployed,0
-5a73dba2-9d52-3fe2-0c95-84b159989efa,Landing Page Submission,Direct Traffic,14,470,2.8,,Other,0
-b90c392f-899e-6555-7bbe-8e484dfa410a,Landing Page Submission,Direct Traffic,2,1122,2.0,IT Projects Management,Other,0
-e649799c-13eb-a389-3e65-f2817d370e83,Lead Add Form,Reference,0,785,0.0,Select,Unemployed,1
-bb2b3cc7-3bfb-3506-6fdf-fdf8a2775c53,API,Google,3,1314,1.5,Select,Unemployed,0
-51922be6-589a-a02e-4833-e3e9a1326669,API,Other,0,0,0.0,,Other,0
-2e4e9b4d-315c-8654-5af4-70ca80929bce,Landing Page Submission,Google,6,250,6.0,IT Projects Management,Other,0
-23e237c5-660a-a506-4c91-365c4b9f04c6,API,Google,3,271,3.0,Select,Unemployed,0
-5a14cabd-787e-9059-8a88-538838d4131f,API,Google,3,156,3.0,Select,Unemployed,0
-c2cc29a7-0aed-5e5d-70db-7e0f4cbf16be,Landing Page Submission,Google,2,105,2.0,Human Resource Management,Unemployed,0
-34eba1f0-80d3-9482-1cf5-47cc2f674c60,Landing Page Submission,Organic Search,4,1381,4.0,Marketing Management,Working Professional,1
-82960b9a-5f3d-8b52-306d-e80b8a6d617d,Landing Page Submission,Google,5,80,5.0,Business Administration,Other,0
-09510aa5-4e19-0bef-9262-e0834a9e105f,API,Other,0,0,0.0,,Other,0
-2f172838-199f-1813-3249-6a8d75d747dc,API,Google,1,257,1.0,,Other,0
-571796f7-0014-9490-7b63-1aab4deea6b4,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,0
-9409990f-8474-92a3-5849-36d438c179e4,Lead Add Form,Youtube Channel,1,69,1.0,Select,Unemployed,1
-4286ea8d-80df-9dc1-80f7-e51b09de751a,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-4c6eef77-888a-6918-2780-e10b76be7118,Landing Page Submission,Direct Traffic,1,495,1.0,IT Projects Management,Unemployed,0
-54544d06-5373-7cae-6fbd-67f9dc874291,Landing Page Submission,Direct Traffic,9,78,4.5,Hospitality Management,Unemployed,0
-ee4ba7f1-5049-8464-7bd0-1e553ae5a76f,Landing Page Submission,Google,4,3,4.0,Supply Chain Management,Other,0
-fb995448-903a-80f1-0a14-67fce6d387d5,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-f4440bda-0d26-6da5-5f5d-58a437de9708,Landing Page Submission,Direct Traffic,2,1139,2.0,Travel and Tourism,Other,0
-6611025b-096d-5fc9-4e40-baba7f396c69,API,Other,0,0,0.0,,Other,0
-119add17-1dd3-0734-25ee-e099ffaba4a5,API,Organic Search,7,133,3.5,Select,Unemployed,0
-656cb09d-7048-24aa-9673-9780e0b71919,API,Other,0,0,0.0,Select,Unemployed,0
-d265151a-1220-72df-352f-8db458d38abe,Landing Page Submission,Google,4,1606,4.0,Finance Management,Unemployed,1
-20003e09-2895-5d24-65b9-fe34684b2c86,API,Google,4,90,1.33,Select,Unemployed,0
-7ac81d6a-a24d-4510-1633-4d6305d9831b,API,Google,6,1135,3.0,,Other,0
-744051c4-2e0a-5d9f-93fd-8efbbbdf6c94,API,Other,0,0,0.0,,Other,0
-db32f413-6bca-1cf4-5ba9-f69d39f18e7f,API,Other,0,0,0.0,,Other,0
-b6b4062e-341d-67ac-5bfd-2cb2a8a705d0,API,Other,0,0,0.0,Select,Unemployed,0
-99034f9f-2b15-33c8-0fb9-7dae33c4940a,API,Other,0,0,0.0,,Other,1
-498ebb6e-8f52-05b3-0214-7470d76045c1,API,Other,0,0,0.0,,Other,0
-98273a47-4846-28bf-7e9d-1dbc7a9c3248,Landing Page Submission,Direct Traffic,2,1659,2.0,IT Projects Management,Unemployed,1
-19f320b1-8be6-43e1-75c2-d01614823b2f,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Working Professional,1
-ae60bac5-5f3d-1d2d-306f-2af2260f900d,Lead Import,Facebook,0,0,0.0,Media and Advertising,Unemployed,0
-3a5db317-0b25-8b51-2e75-2814d8b305b4,API,Google,2,535,1.0,Select,Unemployed,0
-7caaad4e-674a-5df5-528c-2efa4d909e12,Landing Page Submission,Direct Traffic,12,277,2.4,Select,Unemployed,0
-735f011a-1e94-5eb4-27a0-efc59ccf560b,API,Organic Search,4,1132,4.0,Select,Unemployed,1
-4e80f277-0b86-6f0a-35af-5f43740d1091,API,Organic Search,7,96,2.33,,Other,0
-db6b6390-7d11-2383-7cd6-e39aa3e305f4,API,Referral Sites,4,223,2.0,Select,Unemployed,0
-cd9d22b3-6140-04b3-1f26-4633164a91c4,API,Other,0,0,0.0,Select,Unemployed,1
-bb2fd469-69ba-4f2e-8e76-d6abaadd581d,Landing Page Submission,Google,5,497,5.0,Marketing Management,Unemployed,0
-e5f3a18c-4786-2181-a52d-841cae033aec,Landing Page Submission,Direct Traffic,4,1246,4.0,IT Projects Management,Unemployed,1
-7ce4290d-71f9-9cbb-946f-607d07d8a144,Landing Page Submission,Google,6,168,2.0,Finance Management,Unemployed,1
-ab971c11-2ed6-4257-6eb0-501067326fbd,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,1
-be10788a-8201-11fa-0fed-848bd6b922f7,Landing Page Submission,Google,2,305,2.0,Marketing Management,Unemployed,0
-e50c7f85-6a8b-1a4c-9fc6-fe7553e34927,Landing Page Submission,Direct Traffic,3,1318,3.0,Human Resource Management,Unemployed,0
-880dbaf5-6b68-66b0-7ca5-4942014148a5,Landing Page Submission,Google,3,127,3.0,E-commerce,Unemployed,0
-d1e78fe1-555d-7e83-7309-9a79a8bf9cd9,Landing Page Submission,Google,5,563,5.0,Finance Management,Working Professional,1
-84d8d882-5f30-78a1-5f38-0cc5e3dda521,Landing Page Submission,Google,5,1593,5.0,Marketing Management,Unemployed,1
-c1dcdfeb-a4bd-2e49-1118-4d9563ae3a37,API,Google,1,649,1.0,,Other,0
-c119f6a1-9f2c-3e9c-5594-19f4dbc72916,API,Other,0,0,0.0,Select,Unemployed,0
-99c60b7c-6e10-51a5-a4fe-58f517630e49,Landing Page Submission,Direct Traffic,5,1145,5.0,Operations Management,Unemployed,0
-acee9a8c-43ce-6137-18e6-1847a0e49eff,Lead Add Form,Reference,0,0,0.0,Human Resource Management,Unemployed,1
-19089d3c-4dee-5636-7437-8ad75c0868ce,Lead Add Form,Reference,0,0,0.0,Supply Chain Management,Working Professional,1
-d8564748-8ed6-18b5-610b-dca003e5678a,API,Google,2,1132,1.0,Operations Management,Working Professional,1
-35674ba2-6621-0fe4-2249-091db9ab39c3,Landing Page Submission,Direct Traffic,4,365,4.0,"Banking, Investment And Insurance",Other,0
-8830523b-a159-6f1d-831f-292e257f49e9,Landing Page Submission,Organic Search,4,229,2.0,Supply Chain Management,Other,0
-66375bb8-6ced-4355-4948-cfc66ccf0bf7,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,0
-8ac4dd29-363a-7ed0-76a3-f6e7f9a343e1,API,Other,0,0,0.0,Select,Unemployed,0
-dd8b8bdf-0af1-6df6-5c1a-ac8fbeef9989,Landing Page Submission,Referral Sites,17,71,3.4,Select,Unemployed,0
-dd56f0ff-751c-4cbc-4fb8-cb01a1856889,Landing Page Submission,Direct Traffic,2,271,2.0,Operations Management,Unemployed,0
-8850b30a-16e9-5db2-355c-0536d6818184,Landing Page Submission,Google,4,78,4.0,Human Resource Management,Other,1
-4aaa7f10-a188-5950-08cf-d0aad69fa00c,Landing Page Submission,Organic Search,11,4,11.0,Human Resource Management,Unemployed,0
-251c4cd1-45ff-8bbd-2edc-e968d1ce40e1,Landing Page Submission,Organic Search,6,1189,6.0,Media and Advertising,Unemployed,0
-b3b66dc9-1c16-9199-0a25-e0fb46148812,Landing Page Submission,Google,6,1049,3.0,Business Administration,Unemployed,1
-3f3a898e-3379-49fa-2e58-036f1e2c0b78,Landing Page Submission,Direct Traffic,3,39,3.0,Human Resource Management,Unemployed,1
-b121809b-927d-4411-50f0-9bd87a63917b,Lead Add Form,Reference,0,1743,0.0,Select,Unemployed,1
-119595d1-037b-8412-3da2-f839597b5586,API,Google,2,1486,1.0,Select,Unemployed,1
-7a5f16a7-41ca-0dab-1a15-0541d5534a8c,Landing Page Submission,Direct Traffic,2,289,2.0,Human Resource Management,Other,0
-cc281840-4605-1329-40c7-d875ebbe3e12,Landing Page Submission,Direct Traffic,13,207,3.25,Human Resource Management,Unemployed,0
-807ae35d-38db-53a7-79f0-03f668665fd9,Landing Page Submission,Direct Traffic,6,721,1.5,Supply Chain Management,Unemployed,1
-7d9c8655-1db0-4936-8e6d-230f32ac9987,Lead Add Form,Reference,0,0,0.0,Select,Unemployed,1
-63541b55-7c7b-34a3-8563-18ddc3826e58,Landing Page Submission,Direct Traffic,2,29,2.0,Marketing Management,Unemployed,0
-bc410650-4816-2051-3e54-b5ef3b9a597a,Landing Page Submission,Organic Search,9,1063,3.0,Finance Management,Unemployed,0
-bd25d13f-1c25-22c4-437f-ab001b7a9402,API,Referral Sites,3,192,1.5,Select,Unemployed,0
-340ba8f7-9fd4-1485-543a-4dfd613e568d,Landing Page Submission,Direct Traffic,2,597,2.0,Marketing Management,Other,0
-d64b8d50-021a-2262-4665-708f2a2e9f20,Landing Page Submission,Google,5,461,5.0,Legal Services,Other,0
-ceb8624e-7322-7175-5619-63996f1c497f,API,Other,0,0,0.0,Finance Management,Unemployed,1
-a65e643c-a522-74a3-589c-f2a8fb6c5f6b,Landing Page Submission,Direct Traffic,2,353,2.0,Supply Chain Management,Unemployed,0
-2644f7a0-7293-944d-1f76-441ca8e31b29,API,Other,0,0,0.0,,Other,0
-b6ea2274-3057-451f-6758-612aedd47d60,Landing Page Submission,Direct Traffic,3,1029,3.0,Marketing Management,Unemployed,1
-f8f566c5-5069-5f83-22e6-87d7cc91245c,Landing Page Submission,Google,4,108,4.0,Healthcare Management,Other,0
-92b4bfc3-2fb8-728b-90e7-805e7e227707,API,Direct Traffic,11,10,5.5,Select,Unemployed,0
-1c2739fd-256f-0eb0-5c23-78531c0d39f1,Landing Page Submission,Direct Traffic,5,1551,5.0,Finance Management,Other,1
-8cadac51-5b17-5e96-a128-37ef237e21cc,API,Google,3,1557,3.0,"Banking, Investment And Insurance",Unemployed,1
-79d2315c-8bcc-874f-7be8-e16bdb6325b8,Landing Page Submission,Direct Traffic,1,237,1.0,Human Resource Management,Unemployed,0
-e1be25ba-0882-a2d2-236d-ece454c8240e,Lead Add Form,Youtube Channel,3,555,1.5,Human Resource Management,Unemployed,1
-7b1970a1-87ee-11a5-a05c-badea2643ca1,Landing Page Submission,Organic Search,12,796,6.0,Rural and Agribusiness,Student,1
-08f22969-6eed-0d5b-9eea-2f414beb09ce,API,Referral Sites,7,250,2.33,,Other,0
-716198b2-989f-9e38-768e-488d6188a541,Landing Page Submission,Direct Traffic,3,96,3.0,Travel and Tourism,Unemployed,1
-0838734a-2802-2508-9803-85d34e2a79d8,Landing Page Submission,Direct Traffic,1,891,1.0,Operations Management,Student,1
-2f356890-6ea7-1f82-069e-c5c3f6704930,API,Google,2,217,2.0,Select,Unemployed,0
-4359eedf-9e68-72d8-62af-11eb26f59ec4,Landing Page Submission,Direct Traffic,12,414,6.0,Supply Chain Management,Unemployed,1
-d141b752-179c-507e-6c9d-25b95a641aad,API,Other,0,0,0.0,,Other,0
-d7651165-5b36-13b7-646a-1a13ae980f3f,Landing Page Submission,Google,3,314,3.0,Retail Management,Unemployed,0
-14f586e9-90db-998a-5b98-44576da70dc7,Landing Page Submission,Organic Search,6,634,6.0,Marketing Management,Other,0
-bb9b8d00-0efc-3076-9b28-02b3b5789413,API,Organic Search,3,1219,3.0,Select,Unemployed,0
-766a3c80-401b-4828-0655-2b880daa2138,API,Google,2,972,1.0,Select,Unemployed,1
-86ee5cae-747b-658c-4324-7b3c597d15fe,Landing Page Submission,Direct Traffic,4,1300,4.0,Finance Management,Working Professional,1
-182eba1a-3007-77d9-3307-9615cc284a31,API,Google,2,783,2.0,Select,Unemployed,1
-7a084795-7e96-a2d0-9fe7-dd73147284aa,API,Google,12,341,3.0,Select,Unemployed,1
-d8b21d86-5101-7cd7-3aa9-8026088b3f0e,Lead Add Form,Reference,0,0,0.0,Marketing Management,Unemployed,1
-ae6d9b5d-8600-7360-7287-ca5b6b6c5922,Landing Page Submission,Google,4,634,4.0,Operations Management,Working Professional,1
-e33c7bd1-0718-046e-a72d-db7ba73d98cc,Landing Page Submission,Direct Traffic,2,404,2.0,Finance Management,Other,0
-75f83aa7-9070-2402-756b-898a1d78a69e,API,Google,2,1122,2.0,Select,Unemployed,1
-127310f1-40ba-90ae-132d-854da41a3000,Landing Page Submission,Direct Traffic,5,406,5.0,Retail Management,Unemployed,0
-c4af9621-6206-1002-1b79-dbd08f978299,Landing Page Submission,Google,2,723,2.0,Finance Management,Unemployed,0
-5d001236-9e7f-0407-4d24-6debc8b70790,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-837b5342-4e67-8ff0-6cc7-dfaf087579ba,Landing Page Submission,Direct Traffic,2,360,2.0,Retail Management,Working Professional,0
-d2f56035-4e3f-78b2-07eb-36da947a3e78,Landing Page Submission,Direct Traffic,27,212,2.45,Finance Management,Unemployed,1
-f0d2dcb0-9a03-862a-417b-f5edaef268fb,Landing Page Submission,Direct Traffic,3,71,1.5,Marketing Management,Unemployed,0
-0118978c-2c0d-a56a-98a4-fed8539a075d,Landing Page Submission,Direct Traffic,6,357,2.0,Supply Chain Management,Other,0
-2edf4214-1091-2b3e-5f9a-b2e62f151d91,Landing Page Submission,Direct Traffic,3,145,3.0,Finance Management,Unemployed,0
-e62ea978-39e9-2c8f-2c62-2ae186427392,Landing Page Submission,Google,4,1688,4.0,Operations Management,Working Professional,1
-9123095e-2b9b-518f-a2f1-a4b762651cbf,API,Google,2,360,2.0,Select,Unemployed,0
-aa20caaf-012e-1349-1c0b-319347ca2aea,Landing Page Submission,Organic Search,5,623,5.0,Legal Services,Unemployed,0
-98641e37-4b73-a04d-3883-1e91a53c9ce0,Landing Page Submission,Direct Traffic,2,351,2.0,"Banking, Investment And Insurance",Unemployed,0
-9b5a0168-93da-185e-411c-b3d30267990d,Landing Page Submission,Direct Traffic,2,1223,2.0,"Banking, Investment And Insurance",Unemployed,0
-8f6096c8-323c-88e5-48be-ef7b4de19226,Landing Page Submission,Direct Traffic,7,43,3.5,Retail Management,Unemployed,0
-ff34905e-3082-5bc7-2b46-060fa8687ca9,Landing Page Submission,Google,3,48,3.0,IT Projects Management,Student,1
-b7c42983-4bbd-96a4-2f1e-f39147ee9b42,Landing Page Submission,Google,9,665,2.25,Marketing Management,Other,1
-e56153ba-2d41-63cc-3df7-a6b5137b8df2,API,Other,0,0,0.0,Select,Unemployed,1
-4f4d0bff-8b85-075b-814c-83d659fd9de4,Landing Page Submission,Google,4,1437,4.0,Human Resource Management,Other,0
-23dcde76-7be7-697b-4ec6-ea0df09f8e3f,API,Organic Search,7,1531,1.75,,Other,0
-af8b9155-5a39-2209-4d9b-d24ee9e98493,Landing Page Submission,Direct Traffic,2,242,2.0,Finance Management,Unemployed,0
-ac5422bf-28cf-2a5f-192a-daf0a42b566b,API,Other,0,0,0.0,,Other,0
-8ee29e7f-931e-4bef-82f4-4a2b9c1f27fe,API,Organic Search,6,504,6.0,Legal Services,Unemployed,1
-5f505916-5ded-49d3-364f-e76a73380708,Landing Page Submission,Google,2,1371,2.0,Finance Management,Other,0
-b4ace47e-9a6a-8c54-1c6e-bb1c39af8b4f,Landing Page Submission,Direct Traffic,3,1389,3.0,Marketing Management,Working Professional,1
-79d674d2-2108-5ae0-98ac-2a46fe0269d7,Landing Page Submission,Direct Traffic,2,111,2.0,Media and Advertising,Unemployed,0
-d9e0cb2d-6f51-0aad-65a7-15ffdcd701cd,Landing Page Submission,Direct Traffic,5,278,2.5,Finance Management,Unemployed,0
-d0d4a7e4-2130-983e-315c-b69834c38aa7,Landing Page Submission,Google,2,663,2.0,Human Resource Management,Unemployed,0
-f7a08c15-a5d0-6a0e-7997-aa791c0a8eff,API,Referral Sites,3,12,3.0,,Other,0
-995e85ff-105c-62ed-72f4-bc447c9576c8,Landing Page Submission,Direct Traffic,1,526,1.0,,Student,0
-54e4ea5d-3b93-92ca-27f4-2c1614b34f77,Landing Page Submission,Organic Search,6,981,6.0,Finance Management,Other,1
-0b5caabe-a320-3553-1466-ec7bdce14625,Landing Page Submission,Google,2,265,2.0,Finance Management,Other,0
-a31d6b6c-879c-55b1-0996-9579cbe48a18,Landing Page Submission,Direct Traffic,9,280,3.0,Business Administration,Other,0
-b3962423-7ff3-5013-1d23-388e6c750752,API,Other,0,0,0.0,,Other,0
-41a6e996-8f9d-69f7-7185-e9e5c14d4dbf,Landing Page Submission,Google,5,19,2.5,Human Resource Management,Other,0
-3c5aa922-90c2-3077-1306-00fcad6b0e7e,Landing Page Submission,Direct Traffic,2,223,2.0,Finance Management,Other,0
-2a195a8f-8259-78ac-68ed-d5b08d035097,API,Other,0,0,0.0,Select,Unemployed,0
-fe01aefb-27e6-a5c7-3fe2-c2fd9aaa4ae6,Landing Page Submission,Google,4,416,4.0,Media and Advertising,Unemployed,0
-db57817c-044d-0929-370b-4436ab004604,API,Google,5,610,2.5,Select,Unemployed,0
-57d040a9-32f6-46ab-1ad7-64d9ba867fe3,Lead Add Form,Youtube Channel,0,0,0.0,Select,Unemployed,1
-2bfebb66-3ab7-530a-13fb-f5d75b4f574b,API,Google,2,1392,1.0,Marketing Management,Unemployed,1
-2057a01e-6a02-88ff-3cab-64ef5c7c43cd,Landing Page Submission,Google,6,107,3.0,"Banking, Investment And Insurance",Other,0
-664dc554-26cf-5664-1ec2-732887290cae,API,Google,2,464,2.0,,Other,1
-13d92056-336e-9c0b-001f-8bf7132985a7,Landing Page Submission,Organic Search,7,136,7.0,Travel and Tourism,Unemployed,0
-e280dabb-6d08-3836-72b3-bbdfadce671a,Lead Add Form,Reference,0,0,0.0,Business Administration,Unemployed,1
-6297b659-58a7-83e9-69c4-2cc2d00aa1bb,Lead Add Form,Reference,0,0,0.0,Operations Management,Unemployed,1
-7e44f6eb-9f73-a6f0-49d3-6ee79ed04953,Landing Page Submission,Google,4,35,4.0,Finance Management,Unemployed,0
-60db4987-1ad3-33d4-281c-cf46ed5b9629,API,Other,0,0,0.0,,Other,0
-7d34d4c8-4b3d-8fa3-79af-587136d12621,API,Google,6,234,6.0,,Other,0
-937662d2-a3a2-4618-6c62-9880c7a41912,API,Other,0,0,0.0,,Other,0
-8fac3f3e-5ee2-98d4-589b-c7bedb1f8eb5,Landing Page Submission,Google,4,1614,4.0,Marketing Management,Unemployed,0
-8bb6f05e-91eb-3e7f-9ef3-e2637e8c513c,API,Google,2,726,2.0,Select,Unemployed,0
-81ac2f0d-7781-a244-6630-e83821fe6b16,Landing Page Submission,Google,5,8,2.5,Operations Management,Other,0
-669aac69-9534-4f53-2f53-3b1f740b98b5,Landing Page Submission,Direct Traffic,1,127,1.0,Legal Services,Unemployed,0
-393e134c-429f-10ea-9919-4f46723572cd,Landing Page Submission,Organic Search,5,107,5.0,Human Resource Management,Unemployed,0
-c5573a27-38a2-4830-557e-19cfc558a695,API,Other,0,0,0.0,,Other,0
-6075e0c1-146b-3daf-9c22-7243cd0494d2,Landing Page Submission,Google,8,396,2.67,Marketing Management,Unemployed,1
-3360b7ca-59cf-52ed-3640-b3edc1b33bf7,API,Other,0,0,0.0,Select,Student,0
-9d6d6dad-9e14-321a-1909-ac3dc7174d0b,API,Other,0,0,0.0,,Other,0
-08395ff2-5f47-4094-6d28-a0bf2e917b72,Landing Page Submission,Direct Traffic,3,218,3.0,Travel and Tourism,Unemployed,0
-576013e3-840f-219d-05ac-5a707bd77295,API,Other,0,0,0.0,,Other,1
-18c21546-64b1-05ac-030d-8439f30c8d8c,Landing Page Submission,Direct Traffic,1,343,1.0,Supply Chain Management,Unemployed,0
-342d98b5-865d-19d3-32a8-334095ec6e1f,Landing Page Submission,Direct Traffic,3,231,3.0,Human Resource Management,Unemployed,0
-e8530c47-0752-485d-177b-7b0f775d7f7d,API,Google,6,1232,3.0,,Other,1
-50835603-95bd-1b87-712b-d028ed7426bf,API,Other,0,0,0.0,Select,Unemployed,1
-d38c20db-1cbc-3890-7ee4-0406c90e9d25,Landing Page Submission,Direct Traffic,4,1447,4.0,Operations Management,Other,0
-16308a71-7f2e-41eb-2e70-5f0d0df40335,Landing Page Submission,Google,5,72,1.67,Human Resource Management,Working Professional,0
-729a7c68-9626-4a7b-081d-d27d85524f63,Landing Page Submission,Direct Traffic,4,1095,4.0,Marketing Management,Other,0
-e15bb9e0-5852-24e9-24d6-bf0e59247fc2,Landing Page Submission,Google,3,105,3.0,Supply Chain Management,Unemployed,0
-90c38036-20bf-0328-89cb-f58f97e44339,API,Google,8,518,2.67,,Other,0
-6a6ba0b8-11db-7526-490c-ac9c163a1293,Landing Page Submission,Direct Traffic,5,12,5.0,Business Administration,Unemployed,0
-f3fb3d9f-a725-9b1b-6f31-78573f645a08,Landing Page Submission,Direct Traffic,2,207,2.0,Select,Working Professional,0
-86a04dc8-1f9f-6eb8-7642-56378d757c31,Landing Page Submission,Direct Traffic,3,1576,1.5,IT Projects Management,Other,1
-39bc9fe8-01f1-675d-695c-c992adfc7e7f,API,Other,0,0,0.0,Select,Unemployed,1
-4e9bf149-9d8e-9073-8cf1-0fea12b72b67,Landing Page Submission,Direct Traffic,3,521,3.0,Finance Management,Student,1
-cd2349bf-1694-94bd-5358-a1243a98a3a6,API,Other,0,0,0.0,Select,Unemployed,1
+Age,Gender,AnnualIncome,NumberOfPurchases,ProductCategory,TimeSpentOnWebsite,LoyaltyProgram,DiscountsAvailed,PurchaseStatus
+64,1,31880.893223130934,17,0,22.753472516233717,1,1,0
+25,0,143559.69217478845,11,4,31.580804623321796,1,0,1
+52,1,135258.5479812607,4,1,31.327378822714074,0,1,0
+66,1,37758.11747465244,14,4,17.827492934546594,0,2,0
+34,1,20418.37426855623,9,1,54.45995479214512,0,0,0
+65,1,67090.60741479749,12,1,41.6976835914591,0,1,0
+47,0,47559.22711082555,17,3,15.200213793827238,0,5,0
+20,0,127256.42332340807,20,1,30.50200101860687,0,3,1
+49,0,70394.34470923411,15,3,32.68792387981611,1,5,1
+18,1,129969.78715810517,14,1,15.87649339449767,0,4,1
+68,0,111480.97135177662,15,3,19.077529103355513,1,5,1
+25,1,28581.279738231406,12,2,52.575966367442035,1,1,1
+19,1,24590.47614223108,1,3,14.971057541914627,0,5,0
+22,1,26497.273725758234,6,0,17.469503860115964,0,2,0
+49,0,97118.80411395995,0,4,52.05237899286045,0,1,0
+30,1,64611.75591244557,12,1,40.71356953934719,0,2,1
+30,0,58066.864771125416,5,0,20.80526163792766,0,2,0
+38,1,41703.90153713583,9,3,57.627243399825176,0,4,1
+64,0,131245.8436577522,15,2,43.83761823768599,0,0,0
+54,0,86646.80437433414,10,0,12.741666370496109,0,2,0
+31,0,96846.93942360714,15,4,37.03317499903258,0,1,1
+44,1,135999.3247581548,0,3,36.567936443342546,0,3,0
+41,1,77725.68739628638,1,2,52.22398147095976,0,3,0
+43,0,76162.46058728578,10,1,39.71456313713853,0,1,1
+68,1,121482.12326532243,13,0,4.535584163943805,0,0,0
+70,1,67880.23896589028,2,0,47.12201035128081,0,2,0
+53,1,135718.3478614819,3,2,43.73879500388463,0,1,0
+49,0,95780.38738455421,18,0,21.860932294304227,1,2,1
+21,1,38492.417929335505,15,0,30.14476979927109,1,2,1
+57,1,117678.76118377593,10,0,30.93599614002427,0,4,1
+64,0,23067.345403918785,4,0,47.13402220750432,0,0,0
+50,0,52625.66597423874,13,0,25.348016654369804,1,4,1
+42,1,45381.27838434397,3,0,51.4496247722116,0,3,0
+64,1,121448.89606422745,18,3,36.7212246330152,1,4,1
+18,0,101206.2639510543,14,2,56.89069996578395,1,5,1
+51,1,61286.28338394516,4,0,15.05435669306135,0,0,0
+61,0,118307.76981352299,20,3,29.547148231960172,0,4,0
+65,1,81396.63454118762,20,0,45.26603793883453,0,2,0
+49,1,138198.62676200282,19,0,58.12432161091142,0,1,0
+19,1,100078.10853382328,11,0,54.84369658610351,1,0,1
+58,1,95025.9361849817,18,0,10.14551137758852,0,0,0
+21,0,71115.37613362989,10,1,36.259178265015166,0,4,1
+50,0,149406.87710487028,13,4,12.504807513740166,1,4,1
+66,0,85078.46425011198,1,0,4.869165286151542,0,4,0
+21,1,36652.447027606,16,4,44.28492758150246,1,2,1
+34,1,58300.52152500511,17,3,9.100899133354659,1,1,1
+57,1,127579.92642369366,16,2,41.3435038525026,1,3,1
+55,0,25686.07940016316,15,2,23.929225790819064,0,3,0
+46,1,133864.8008572174,14,2,24.60174852319119,1,1,0
+54,1,25129.73927581691,20,2,57.34635225708844,0,3,0
+57,0,68324.12863230462,15,2,51.60808460137574,0,2,0
+26,0,58681.298671446675,15,2,52.66542252758025,0,1,1
+27,0,65252.42711187745,19,2,56.72335758504024,1,5,1
+45,1,120618.87915985913,12,1,17.93222116882105,1,5,1
+52,0,77639.40186929441,20,0,43.76243152254478,0,1,0
+60,1,87787.93957566663,7,0,37.61285397438406,1,5,1
+61,1,83180.06419368839,8,3,20.33708632787156,1,3,1
+52,1,48869.86319013168,15,2,13.878118728108133,1,0,0
+62,0,76169.99478274549,12,3,10.731107584311133,0,4,0
+18,0,86356.22357055018,11,1,35.40099338090647,1,0,1
+45,1,23275.14381469982,19,4,12.837293318647834,1,3,0
+32,0,144744.96376173434,18,1,58.02697619475345,0,5,1
+41,0,116615.11583510845,19,2,32.15601677499265,0,1,0
+22,1,113951.9045007697,2,0,18.655656736349467,0,1,0
+42,1,108080.49476966391,9,1,21.041864490295637,0,3,0
+44,0,105839.35356117396,8,2,59.051925468401734,1,3,1
+41,1,102836.19198507645,6,2,2.130905363973689,1,5,1
+47,0,112813.84222585667,9,1,45.22724277887863,0,3,1
+51,1,96466.29470329077,3,4,39.81901966111593,1,3,1
+39,1,140524.38175159553,13,2,53.38243743297993,0,5,1
+68,0,104526.14201175993,8,0,42.272521199315904,0,0,0
+35,0,51093.413548070326,11,3,59.00081727727441,1,3,1
+25,0,40658.061797015966,18,3,4.287951156358083,0,4,0
+48,1,112211.70770143924,2,0,45.11433032677228,1,0,0
+36,0,49670.59725418089,19,4,35.820075645334896,0,2,0
+42,0,109457.51179125048,1,2,5.176694724659292,0,4,0
+68,1,60677.96124777427,0,2,58.16910386285568,1,4,1
+48,1,146863.58813830698,6,0,17.759444953385312,0,2,0
+21,0,76396.26454494885,18,2,52.572437963523996,1,5,1
+65,0,56305.891499073354,11,2,36.669872505236285,0,4,1
+50,1,57327.93455099482,20,1,30.655176821653956,1,3,1
+36,0,123789.44426738583,2,1,54.07125314068228,0,5,1
+51,0,49533.34241305693,8,3,55.148586497171934,0,5,0
+56,0,61794.441162224655,20,2,53.1083901224929,0,2,0
+37,1,112875.14132926149,1,4,20.06846074158527,0,1,0
+46,1,22494.995986997368,14,3,56.91996789485297,1,1,0
+38,1,56530.58485813277,9,3,43.55224358243608,1,5,1
+18,0,29053.349261112744,17,1,35.68623716879406,0,3,1
+55,0,81936.80822469291,6,1,56.94371189784098,1,4,1
+66,0,127577.4598738194,14,4,26.180631959441243,0,5,0
+42,0,48710.861785191155,13,4,53.05013849639244,0,0,0
+32,1,144193.50924551068,18,0,36.533121840258175,0,3,1
+19,0,116945.39175506018,17,3,5.953791243356875,0,5,1
+33,1,92502.14741250571,8,3,40.649165968651566,1,0,1
+68,0,136365.30629184973,6,2,2.947704218119308,0,0,0
+40,1,124336.13834537567,10,2,6.458480649802572,0,0,0
+54,0,121892.93198310163,10,1,48.524266715902414,0,3,1
+19,1,107485.66091127621,7,1,28.26032122753378,1,4,1
+46,0,95978.35826846538,20,3,16.30458458930938,0,0,1
+70,0,89340.26173949713,7,2,38.13599895590893,0,3,1
+41,0,45868.97806472678,6,3,48.91859565027234,0,5,0
+33,0,92992.99643473809,11,0,29.504944088364468,0,3,1
+33,0,21964.388947881755,9,1,38.83467684615532,1,2,0
+50,1,145159.8855329168,14,1,21.393759196969697,1,0,0
+40,1,75588.17338143385,11,2,2.061299762770872,1,1,0
+28,1,20496.589945615804,9,2,36.85345282199785,0,0,0
+30,0,87268.02572815536,12,3,6.6196871043993,0,4,1
+23,1,90490.83671394028,8,0,15.120604906294158,1,1,1
+38,0,87431.12926947736,0,4,43.59700567014704,1,2,1
+41,1,108740.23875904232,8,1,37.69854213972985,0,0,0
+50,1,95764.88856085365,12,0,52.929129241705276,0,5,1
+61,1,114517.37901000072,12,1,30.98195957429383,0,0,0
+39,1,126883.38528613503,16,3,42.085383519448804,1,4,1
+41,1,64051.884414037704,18,0,16.152972225785927,1,0,0
+58,1,122052.1506988174,17,4,21.254757182548715,0,2,0
+52,1,34798.99115195818,5,1,6.524340706684125,1,1,0
+23,1,45458.300937455104,3,3,33.410255545974884,0,3,0
+57,1,76759.8446699396,3,1,11.278429829212069,0,2,0
+48,1,110029.21609982404,16,1,45.138234405361864,1,5,1
+43,0,113869.22196635582,12,0,16.379037635143256,0,2,0
+41,1,28095.50376464513,10,2,25.068331283702623,0,0,0
+66,0,73432.73978452095,10,4,47.54776231216068,0,4,1
+53,0,108115.71604030575,11,3,18.38159664348691,1,4,1
+26,1,128438.79761008786,3,4,7.0714002121780375,0,1,0
+40,0,136232.2593293226,0,4,4.728108477196455,0,3,0
+20,0,97867.20606303737,6,4,7.6086910710241344,0,3,1
+53,1,67808.71561404766,17,0,32.09595923306126,0,5,1
+35,1,104039.63641293097,1,3,16.245166224351834,1,5,1
+20,1,99727.91903535927,1,1,49.42957396558621,0,1,1
+26,0,109980.97442023715,4,0,34.79287144435012,0,2,0
+61,1,118945.79981561055,4,0,19.62754665645883,0,0,0
+41,0,40809.312544094486,20,1,47.69041222825027,0,1,0
+46,0,20001.5125181976,4,2,8.372437398957064,1,4,0
+67,0,110024.06746699929,8,3,31.66141683787224,0,5,1
+19,1,120604.35524492033,12,3,11.318152235496896,1,1,1
+36,0,44193.18432001605,17,3,11.49515946533548,0,0,0
+58,1,90382.98895518607,5,3,41.27335750709702,0,2,0
+46,0,142940.7591100367,12,4,22.60067395779632,1,3,1
+65,0,143121.7867241075,19,2,59.53241111089002,0,2,0
+64,0,38477.826093149495,17,3,6.394149862840845,1,1,0
+45,0,46322.472821480864,11,4,46.43125247889389,0,2,0
+50,0,64894.45379183542,18,4,26.483193337603897,1,1,0
+23,1,75968.81400008698,11,3,31.0242300552805,0,1,1
+38,1,138400.121013709,7,3,41.316255395036066,1,0,1
+65,1,26529.38149031659,18,3,6.586178439782908,0,4,0
+44,1,85798.44216923173,9,0,20.955627071719807,0,3,0
+67,1,136028.02769413,20,2,11.230367906161042,1,4,1
+24,0,141252.36605725897,8,4,19.27426168781471,1,3,1
+57,1,79069.05349279492,8,4,43.22162230133536,0,2,0
+62,1,87062.04735260266,7,0,21.1278102233613,0,3,0
+19,1,23144.929305876183,19,2,26.68227072707041,0,5,0
+70,1,59690.387970575066,2,0,46.616893813070575,0,4,0
+51,0,49383.769716079965,1,0,29.718311852786616,1,1,0
+49,0,87170.79007941482,3,4,11.359206880442361,0,0,0
+38,0,38203.132681931296,1,4,10.412857444616991,1,0,0
+53,1,21575.700703706127,10,4,59.90080663768644,0,1,0
+22,1,56597.755793940894,16,4,14.827835349994656,1,1,1
+22,0,132393.2692379471,6,1,44.12961059922951,0,5,1
+62,0,139460.4493731421,10,2,21.16318169722971,0,0,0
+59,0,123832.8449150947,7,2,49.28016124284287,0,1,0
+56,1,95714.94556694204,7,0,31.282369769656093,0,2,0
+54,1,66425.75070906537,3,4,40.202588768502316,0,0,0
+40,0,71551.97865869521,10,3,32.60394364195861,0,3,1
+19,1,120009.63617337418,9,0,43.91969108588111,0,5,1
+22,0,69652.15315487646,2,4,13.131667774261123,0,1,0
+49,1,21213.11057752213,11,0,18.67382285727894,0,3,0
+36,0,27738.21104521032,1,0,22.334831787097983,0,0,0
+23,0,129674.45632673708,14,3,39.1355416152957,0,4,1
+35,1,97367.1177377386,14,2,40.06459772268257,0,1,1
+42,0,74762.24692822936,15,3,21.370608571366134,0,2,0
+59,1,52058.4725471432,19,1,25.939451602103194,1,2,0
+66,1,77089.47616238728,3,4,51.09358179153721,1,2,0
+38,0,62927.95843329468,19,0,8.907468764820514,0,5,1
+23,0,85899.6569350385,13,2,10.258119050196402,0,2,0
+31,1,115923.0374129989,2,1,35.61813901907323,0,1,0
+41,0,28476.596863863968,2,2,13.809090538723531,0,5,0
+51,0,98454.10248563922,4,0,22.03992585958878,0,2,0
+18,0,67898.35958915527,2,0,51.942370856784265,0,1,0
+68,1,103955.40564517678,7,0,11.15965128599435,1,1,0
+46,0,32041.312796677736,16,1,51.422522521520186,0,2,0
+52,1,119368.44608882567,6,2,54.46211463152128,0,4,1
+55,0,56724.488576470794,15,0,54.99486114049874,0,4,1
+52,0,22722.844934018667,18,2,50.149021572523125,0,3,0
+70,1,34883.39294856766,18,1,23.37772011192513,0,0,0
+21,0,81251.8268612659,11,4,6.7017944657274136,0,2,0
+63,1,130496.79829248606,1,0,7.11456686236694,1,4,0
+28,0,143620.71728533128,0,4,25.581526207411283,0,3,0
+50,0,37571.61759012696,13,2,28.35370238626354,0,2,0
+50,1,22340.852228059084,13,4,26.3041789742879,1,0,0
+52,1,78466.17951857019,18,2,15.770075775501777,1,1,0
+64,1,84680.1807789933,2,2,34.02794760860609,0,1,0
+43,1,68865.47706895001,14,2,37.5651234150024,1,3,1
+50,0,64894.45379183542,18,4,26.483193337603897,1,1,0
+58,0,21580.380292060287,7,3,7.80877459955008,0,1,0
+65,1,87154.44169797728,7,0,7.49839469221902,0,3,0
+63,1,92623.51153855529,13,3,55.138441079452114,1,1,1
+54,1,105362.03958202389,11,3,9.4279085479235,0,1,0
+61,1,124930.21985743473,13,4,24.029220976431723,0,5,0
+19,0,34496.58760176593,13,1,39.704079924533445,1,2,1
+29,0,112824.24378069134,20,4,53.43639654126607,0,4,1
+20,1,63854.92107998205,16,0,38.57246639277682,0,5,1
+68,0,134789.1972278705,3,0,5.462191466238418,0,3,1
+31,0,112716.8948267403,6,2,36.86390662077785,0,3,1
+67,0,80311.07898560326,18,1,32.979597110316405,0,5,1
+37,0,102019.83272979125,18,2,26.843285984669432,0,5,1
+21,1,122561.22133088094,8,1,55.46695399349658,0,2,1
+25,0,45905.14374068411,20,4,41.711523612498624,0,1,0
+32,1,25453.659046112713,15,3,28.67452491901702,0,1,0
+70,1,124576.83699833565,3,4,8.41132117621792,0,1,0
+50,0,113878.62060926776,15,0,32.954218445110726,0,5,1
+26,1,107636.93841968819,1,2,14.377319387003324,0,0,0
+31,1,47872.8427891114,5,3,40.87766474698243,1,2,1
+39,1,84715.62604445772,9,0,56.511699782187826,0,4,1
+69,1,46524.632501756845,7,4,11.263692374077307,1,1,0
+23,0,97095.76344428194,13,4,24.56650446282041,1,3,1
+49,0,52068.25238781099,9,1,28.00688521280659,0,3,0
+62,0,83471.34781283117,0,4,41.67561089840815,0,4,0
+43,1,46739.34408542216,10,3,37.20730807599587,1,1,0
+45,0,112826.85403915647,3,3,24.12788458945976,0,0,0
+26,1,53107.18086598665,14,1,48.74249341574773,1,3,1
+19,0,124905.51381491916,13,3,48.69311152738636,0,2,1
+35,0,137813.0954677348,13,1,43.438735932481706,0,5,1
+18,0,33697.43989261134,9,1,14.723627866776601,0,3,0
+25,0,83421.02571042711,14,1,27.003603423971548,1,5,1
+39,0,59512.526593153554,0,4,9.735525809840949,0,5,0

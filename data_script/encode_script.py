@@ -9,21 +9,21 @@ if hasattr(sys.stdout, "reconfigure"):
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "dataset"
 
-TARGET = "Converted"
-CAT_COLS = ["LeadOrigin", "LeadSource", "Specialization", "Occupation"]
+TARGET = "PurchaseStatus"
+ONEHOT_COLS = ["ProductCategory"]
 
 train_df = pd.read_csv(DATA_DIR / "train_clean.csv")
 val_df = pd.read_csv(DATA_DIR / "val_clean.csv")
 test_df = pd.read_csv(DATA_DIR / "test_clean.csv")
 
-# Bước 4: One-Hot Encoding các cột phân loại (đồng bộ cột theo Train)
-X_train = pd.get_dummies(train_df.drop(columns=[TARGET]), columns=CAT_COLS, dtype=int)
+# Bước 4: One-Hot Encoding cho ProductCategory (Gender và LoyaltyProgram đã là nhị phân 0/1)
+X_train = pd.get_dummies(train_df.drop(columns=[TARGET]), columns=ONEHOT_COLS, dtype=int)
 feature_cols = X_train.columns.tolist()
 
-X_val = pd.get_dummies(val_df.drop(columns=[TARGET]), columns=CAT_COLS, dtype=int).reindex(
+X_val = pd.get_dummies(val_df.drop(columns=[TARGET]), columns=ONEHOT_COLS, dtype=int).reindex(
     columns=feature_cols, fill_value=0
 )
-X_test = pd.get_dummies(test_df.drop(columns=[TARGET]), columns=CAT_COLS, dtype=int).reindex(
+X_test = pd.get_dummies(test_df.drop(columns=[TARGET]), columns=ONEHOT_COLS, dtype=int).reindex(
     columns=feature_cols, fill_value=0
 )
 
@@ -37,5 +37,6 @@ for X_part, y_part, name in [
     out.to_csv(DATA_DIR / name, index=False)
 
 print(f"Số đặc trưng sau mã hóa: {len(feature_cols)}")
+print("Danh sách cột:", feature_cols)
 print(f"Train={X_train.shape}, Val={X_val.shape}, Test={X_test.shape}")
 print(f"Đã lưu 3 file *_encoded.csv tại: {DATA_DIR}")

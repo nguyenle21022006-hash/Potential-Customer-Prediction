@@ -8,11 +8,11 @@ if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "raw" / "Leads.csv"
+DATA_PATH = BASE_DIR / "raw" / "customer_purchase_data.csv"
 OUT_DIR = BASE_DIR / "split"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-TARGET = "Converted"
+TARGET = "PurchaseStatus"
 
 df = pd.read_csv(DATA_PATH)
 
@@ -31,6 +31,6 @@ test_df.to_csv(OUT_DIR / "test.csv", index=False)
 print(f"Tổng số mẫu: {len(df)}")
 for name, part in [("Train (70%)", train_df), ("Val   (15%)", val_df), ("Test  (15%)", test_df)]:
     rate = part[TARGET].mean() * 100
-    print(f"Tập {name}: {len(part):4d} mẫu | Tỷ lệ Converted=1: {rate:.2f}%")
+    print(f"Tập {name}: {len(part):4d} mẫu | Tỷ lệ {TARGET}=1: {rate:.2f}%")
 
 print(f"\nĐã lưu 3 file tại: {OUT_DIR}")

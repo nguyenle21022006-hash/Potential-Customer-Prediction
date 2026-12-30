@@ -15,12 +15,12 @@ matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-DATA_PATH = BASE_DIR / "raw" / "Leads.csv"
+DATA_PATH = BASE_DIR / "raw" / "customer_purchase_data.csv"
 OUT_DIR = Path(__file__).resolve().parent / "eda_outputs"
 
-TARGET = "Converted"
-NUM_COLS = ["TotalVisits", "TotalTime", "PageViews"]
-CAT_COLS = ["LeadOrigin", "LeadSource", "Specialization", "Occupation"]
+TARGET = "PurchaseStatus"
+NUM_COLS = ["Age", "AnnualIncome", "NumberOfPurchases", "TimeSpentOnWebsite", "DiscountsAvailed"]
+CAT_COLS = ["Gender", "ProductCategory", "LoyaltyProgram"]
 
 
 # 1.2. Các hàm vẽ biểu đồ phân phối
@@ -31,7 +31,7 @@ def fig_target_distribution(df):
     fig = Figure(figsize=(7.5, 4.8), dpi=100)
     ax = fig.add_subplot(111)
     bars = ax.bar(
-        ["0 (Không chuyển đổi)", "1 (Chuyển đổi)"],
+        ["0 (Không mua)", "1 (Có mua)"],
         counts.values,
         color=["#4C72B0", "#55A868"],
         width=0.48,
@@ -45,7 +45,7 @@ def fig_target_distribution(df):
             fontsize=10,
             fontweight="bold",
         )
-    ax.set_title("Phân bố nhãn Converted", fontsize=13, fontweight="bold")
+    ax.set_title("Phân bố nhãn PurchaseStatus", fontsize=13, fontweight="bold")
     ax.set_ylabel("Số lượng")
     ax.set_ylim(0, counts.max() * 1.2)
     ax.grid(axis="y", alpha=0.25)
@@ -56,12 +56,12 @@ def fig_target_distribution(df):
 def fig_numeric_histograms(df):
     n_cols = 3
     n_rows = math.ceil(len(NUM_COLS) / n_cols)
-    fig = Figure(figsize=(13, 4.5 * n_rows), dpi=100)
+    fig = Figure(figsize=(13, 4.2 * n_rows), dpi=100)
 
     for i, col in enumerate(NUM_COLS, 1):
         ax = fig.add_subplot(n_rows, n_cols, i)
         vals = df[col].dropna().to_numpy(dtype=float)
-        ax.hist(vals, bins=30, density=True, color="royalblue", alpha=0.7, edgecolor="white")
+        ax.hist(vals, bins=25, density=True, color="royalblue", alpha=0.7, edgecolor="white")
         x_grid = np.linspace(vals.min(), vals.max(), 200)
         ax.plot(x_grid, gaussian_kde(vals)(x_grid), color="navy", linewidth=1.8)
         ax.set_title(f"Histogram of {col}", fontweight="bold")
@@ -75,7 +75,7 @@ def fig_numeric_histograms(df):
 def fig_numeric_boxplots(df):
     n_cols = 3
     n_rows = math.ceil(len(NUM_COLS) / n_cols)
-    fig = Figure(figsize=(13, 4.5 * n_rows), dpi=100)
+    fig = Figure(figsize=(13, 4.2 * n_rows), dpi=100)
 
     for i, col in enumerate(NUM_COLS, 1):
         Q1, Q3 = df[col].quantile(0.25), df[col].quantile(0.75)
@@ -94,17 +94,20 @@ def fig_numeric_boxplots(df):
 
 
 def fig_categorical_distributions(df):
-    fig = Figure(figsize=(13, 8.5), dpi=100)
-    colors = ["#66c2a5", "#fc8d62", "#8da0cb", "#e78ac3"]
+    fig = Figure(figsize=(13, 4.8), dpi=100)
+    colors = ["#66c2a5", "#fc8d62", "#8da0cb"]
 
     for i, (col, color) in enumerate(zip(CAT_COLS, colors), 1):
-        ax = fig.add_subplot(2, 2, i)
-        vc = df[col].fillna("Missing").value_counts().iloc[::-1]
-        ax.barh(vc.index.astype(str), vc.values, color=color)
+        ax = fig.add_subplot(1, 3, i)
+        vc = df[col].value_counts().sort_index()
+        bars = ax.bar(vc.index.astype(str), vc.values, color=color, width=0.55)
+        for bar in bars:
+            h = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, h + len(df) * 0.01, f"{int(h)}", ha="center", fontsize=9)
         ax.set_title(col, fontweight="bold")
-        ax.set_xlabel("Số lượng")
-        ax.tick_params(axis="y", labelsize=8)
-        ax.grid(axis="x", alpha=0.25)
+        ax.set_ylabel("Số lượng")
+        ax.set_ylim(0, vc.max() * 1.15)
+        ax.grid(axis="y", alpha=0.25)
 
     fig.tight_layout()
     return fig
@@ -114,72 +117,74 @@ def fig_categorical_distributions(df):
 def fig_scatter_and_boxplot(df):
     fig = Figure(figsize=(13, 8.5), dpi=100)
 
-    ax0 = fig.add_subplot(2, 2, 1)
-    df_sc = df[df["TotalVisits"] <= 30]
+    ax0 = fig.add_subplot(2, 3, 1)
     for cls, color in [(0, "#4C72B0"), (1, "#DD8452")]:
-        sub = df_sc[df_sc[TARGET] == cls]
-        ax0.scatter(sub["TotalVisits"], sub["TotalTime"], c=color, label=f"Converted={cls}", alpha=0.35, s=14)
-    ax0.set_title("TotalVisits (<=30) vs TotalTime", fontweight="bold")
-    ax0.set_xlabel("TotalVisits")
-    ax0.set_ylabel("TotalTime")
-    ax0.legend(fontsize=8.5)
+        sub = df[df[TARGET] == cls]
+        ax0.scatter(sub["Age"], sub["TimeSpentOnWebsite"], c=color, label=f"Purchase={cls}", alpha=0.5, s=18)
+    ax0.set_title("Age vs TimeSpentOnWebsite", fontweight="bold")
+    ax0.set_xlabel("Age")
+    ax0.set_ylabel("TimeSpentOnWebsite")
+    ax0.legend(fontsize=8)
     ax0.grid(alpha=0.25)
 
     for idx, col in enumerate(NUM_COLS, 2):
-        ax = fig.add_subplot(2, 2, idx)
+        ax = fig.add_subplot(2, 3, idx)
         g0 = df.loc[df[TARGET] == 0, col]
         g1 = df.loc[df[TARGET] == 1, col]
-        bp = ax.boxplot([g0, g1], tick_labels=["0", "1"], patch_artist=True, showfliers=False)
+        bp = ax.boxplot([g0, g1], tick_labels=["0", "1"], patch_artist=True)
         for patch, color in zip(bp["boxes"], ["#4C72B0", "#55A868"]):
             patch.set_facecolor(color)
-        ax.set_title(f"{col} theo Converted", fontweight="bold")
-        ax.set_xlabel("Converted")
+        ax.set_title(f"{col} theo PurchaseStatus", fontweight="bold")
+        ax.set_xlabel("PurchaseStatus")
         ax.grid(axis="y", alpha=0.25)
 
     fig.tight_layout()
     return fig
 
 
-def fig_conversion_rate(df):
-    fig = Figure(figsize=(13, 8.5), dpi=100)
+def fig_purchase_rate(df):
+    group_cols = CAT_COLS + ["DiscountsAvailed"]
+    fig = Figure(figsize=(13, 8), dpi=100)
     overall_rate = df[TARGET].mean() * 100
 
-    for i, col in enumerate(CAT_COLS, 1):
+    for i, col in enumerate(group_cols, 1):
         ax = fig.add_subplot(2, 2, i)
-        tmp = df[[col, TARGET]].fillna("Missing")
-        stats = tmp.groupby(col)[TARGET].agg(["count", "mean"])
-        stats = stats[stats["count"] >= 20].sort_values("mean")
-        ax.barh(stats.index.astype(str), stats["mean"] * 100, color="#4C72B0")
-        ax.axvline(overall_rate, color="red", linestyle="--", label=f"TB ({overall_rate:.1f}%)")
-        ax.set_title(f"Tỷ lệ chuyển đổi theo {col}", fontweight="bold")
-        ax.set_xlabel("Tỷ lệ chuyển đổi (%)")
-        ax.tick_params(axis="y", labelsize=8)
+        stats = df.groupby(col)[TARGET].agg(["count", "mean"]).sort_index()
+        bars = ax.bar(stats.index.astype(str), stats["mean"] * 100, color="#4C72B0", width=0.55)
+        ax.axhline(overall_rate, color="red", linestyle="--", label=f"TB ({overall_rate:.1f}%)")
+        for bar, (_, row) in zip(bars, stats.iterrows()):
+            h = bar.get_height()
+            ax.text(bar.get_x() + bar.get_width() / 2, h + 1.5, f"{h:.1f}%", ha="center", fontsize=8.5)
+        ax.set_title(f"Tỷ lệ mua hàng theo {col}", fontweight="bold")
+        ax.set_ylabel("Tỷ lệ mua hàng (%)")
+        ax.set_ylim(0, 100)
         ax.legend(fontsize=8.5)
-        ax.grid(axis="x", alpha=0.25)
+        ax.grid(axis="y", alpha=0.25)
 
     fig.tight_layout()
     return fig
 
 
 def fig_correlation_heatmap(df):
-    corr_cols = NUM_COLS + [TARGET]
-    corr = df[corr_cols].corr()
+    corr = df.corr(numeric_only=True)
+    cols = corr.columns.tolist()
 
-    fig = Figure(figsize=(7, 5.8), dpi=100)
+    fig = Figure(figsize=(9, 7.2), dpi=100)
     ax = fig.add_subplot(111)
     im = ax.imshow(corr.values, cmap="coolwarm", vmin=-1, vmax=1)
-    ax.set_xticks(range(len(corr_cols)))
-    ax.set_yticks(range(len(corr_cols)))
-    ax.set_xticklabels(corr_cols, rotation=25, ha="right")
-    ax.set_yticklabels(corr_cols)
+    ax.set_xticks(range(len(cols)))
+    ax.set_yticks(range(len(cols)))
+    ax.set_xticklabels(cols, rotation=30, ha="right", fontsize=9)
+    ax.set_yticklabels(cols, fontsize=9)
 
-    for i in range(len(corr_cols)):
-        for j in range(len(corr_cols)):
+    for i in range(len(cols)):
+        for j in range(len(cols)):
             val = corr.values[i, j]
             ax.text(
                 j, i, f"{val:.2f}",
                 ha="center", va="center",
                 color="white" if abs(val) > 0.5 else "black",
+                fontsize=8.5,
                 fontweight="bold",
             )
 
@@ -190,13 +195,13 @@ def fig_correlation_heatmap(df):
 
 
 CHART_SPECS = [
-    ("target", "Phân bố nhãn Converted", "Kiểm tra số lượng và tỷ lệ khách hàng chuyển đổi (0 / 1)", "01_target_distribution.png", fig_target_distribution),
+    ("target", "Phân bố nhãn PurchaseStatus", "Kiểm tra số lượng và tỷ lệ khách hàng mua hàng (0 / 1)", "01_target_distribution.png", fig_target_distribution),
     ("hist", "Histogram các cột số", "Vẽ histogram kèm đường KDE để quan sát phân phối các cột số", "02_numeric_histograms.png", fig_numeric_histograms),
     ("box", "Boxplot & Ngoại lệ (IQR)", "Vẽ boxplot để xem khoảng phân vị và các điểm ngoại lệ", "03_numeric_boxplots.png", fig_numeric_boxplots),
-    ("cat", "Phân bố các cột chữ", "Xem số lượng mẫu theo từng giá trị của các cột phân loại", "04_categorical_distributions.png", fig_categorical_distributions),
-    ("scatter", "Scatter & Boxplot theo nhãn", "Quan sát các cột số phân tách 2 nhóm Converted ra sao", "05_scatter_and_boxplot_by_target.png", fig_scatter_and_boxplot),
-    ("conv", "Tỷ lệ chuyển đổi theo cột chữ", "So sánh tỷ lệ chuyển đổi (%) giữa các nhóm phân loại", "06_categorical_conversion_rate.png", fig_conversion_rate),
-    ("heatmap", "Heatmap tương quan", "Ma trận tương quan giữa các biến số và nhãn Converted", "07_correlation_heatmap.png", fig_correlation_heatmap),
+    ("cat", "Phân bố các cột phân loại", "Xem số lượng mẫu theo Gender, ProductCategory và LoyaltyProgram", "04_categorical_distributions.png", fig_categorical_distributions),
+    ("scatter", "Scatter & Boxplot theo nhãn", "Quan sát các cột số phân tách 2 nhóm PurchaseStatus ra sao", "05_scatter_and_boxplot_by_target.png", fig_scatter_and_boxplot),
+    ("rate", "Tỷ lệ mua hàng theo nhóm", "So sánh tỷ lệ mua hàng (%) theo các cột phân loại và DiscountsAvailed", "06_purchase_rate_by_group.png", fig_purchase_rate),
+    ("heatmap", "Heatmap tương quan", "Ma trận tương quan giữa toàn bộ các biến và nhãn PurchaseStatus", "07_correlation_heatmap.png", fig_correlation_heatmap),
 ]
 
 
@@ -205,7 +210,7 @@ class EDAApp(tk.Tk):
     def __init__(self, df: pd.DataFrame):
         super().__init__()
         self.df = df
-        self.title("EDA - Potential Customer Prediction (Leads.csv)")
+        self.title("EDA - Customer Purchase Prediction (customer_purchase_data.csv)")
         self.geometry("1260x760")
         self.minsize(1000, 620)
         self.configure(bg="#f1f5f9")
@@ -218,7 +223,7 @@ class EDAApp(tk.Tk):
         self.show_data_table()
 
     def _build_layout(self):
-        sidebar = tk.Frame(self, bg="#1e293b", width=250)
+        sidebar = tk.Frame(self, bg="#1e293b", width=260)
         sidebar.pack(side="left", fill="y")
         sidebar.pack_propagate(False)
 
@@ -233,10 +238,11 @@ class EDAApp(tk.Tk):
 
         tk.Label(
             sidebar,
-            text=f"Leads.csv | {len(self.df):,} dòng × {self.df.shape[1]} cột",
+            text=f"customer_purchase_data.csv\n{len(self.df):,} dòng × {self.df.shape[1]} cột",
             bg="#1e293b",
             fg="#94a3b8",
             font=("Segoe UI", 9),
+            justify="left",
         ).pack(anchor="w", padx=16, pady=(0, 14))
 
         self._add_section(sidebar, "1.1. TẢI VÀ XEM DỮ LIỆU")
@@ -322,16 +328,16 @@ class EDAApp(tk.Tk):
             w.destroy()
 
     def show_data_table(self):
-        self._set_active("table", "Xem bảng dữ liệu (Leads.csv)", "Xem trực tiếp các dòng dữ liệu và lọc nhanh theo nhãn Converted")
+        self._set_active("table", "Xem bảng dữ liệu (customer_purchase_data.csv)", "Xem trực tiếp các dòng dữ liệu và lọc nhanh theo nhãn PurchaseStatus")
 
         bar = tk.Frame(self.content, bg="#f8fafc")
         bar.pack(fill="x", pady=(0, 8))
 
         tk.Label(bar, text="Số dòng hiển thị:", bg="#f8fafc", font=("Segoe UI", 9)).pack(side="left")
         limit_var = tk.StringVar(value="100")
-        ttk.Combobox(bar, textvariable=limit_var, values=["20", "100", "500", "1000", "Tất cả"], width=8, state="readonly").pack(side="left", padx=(6, 16))
+        ttk.Combobox(bar, textvariable=limit_var, values=["20", "100", "500", "Tất cả"], width=8, state="readonly").pack(side="left", padx=(6, 16))
 
-        tk.Label(bar, text="Lọc Converted:", bg="#f8fafc", font=("Segoe UI", 9)).pack(side="left")
+        tk.Label(bar, text="Lọc PurchaseStatus:", bg="#f8fafc", font=("Segoe UI", 9)).pack(side="left")
         target_var = tk.StringVar(value="Tất cả")
         ttk.Combobox(bar, textvariable=target_var, values=["Tất cả", "0", "1"], width=8, state="readonly").pack(side="left", padx=(6, 16))
 
@@ -355,8 +361,7 @@ class EDAApp(tk.Tk):
 
         for col in cols:
             tree.heading(col, text=col)
-            width = 210 if col == "ProspectID" else (180 if col == "Specialization" else 120)
-            tree.column(col, width=width, anchor="w")
+            tree.column(col, width=130, anchor="center")
 
         def load_rows(*_):
             tree.delete(*tree.get_children())
@@ -366,7 +371,8 @@ class EDAApp(tk.Tk):
             lim = limit_var.get()
             view_df = sub if lim == "Tất cả" else sub.head(int(lim))
             for row in view_df.itertuples(index=False):
-                tree.insert("", "end", values=["" if pd.isna(v) else v for v in row])
+                vals = [f"{v:.2f}" if isinstance(v, float) else v for v in row]
+                tree.insert("", "end", values=vals)
             count_lbl.configure(text=f"Đang hiển thị {len(view_df):,} / {len(sub):,} dòng")
 
         limit_var.trace_add("write", load_rows)
@@ -390,14 +396,13 @@ class EDAApp(tk.Tk):
         info_rows = []
         for col in self.df.columns:
             null_cnt = int(self.df[col].isna().sum())
-            select_cnt = int((self.df[col] == "Select").sum()) if self.df[col].dtype == "object" or str(self.df[col].dtype) == "str" else 0
             info_rows.append({
                 "Cột": col,
                 "Kiểu": str(self.df[col].dtype),
                 "Duy nhất": int(self.df[col].nunique(dropna=True)),
                 "Thiếu (NaN)": null_cnt,
-                "Tỷ lệ NaN (%)": round(null_cnt / len(self.df) * 100, 2),
-                "'Select'": select_cnt,
+                "Min": round(float(self.df[col].min()), 2),
+                "Max": round(float(self.df[col].max()), 2),
             })
 
         iqr_rows = []
@@ -413,22 +418,20 @@ class EDAApp(tk.Tk):
                 "Q3": round(Q3, 2),
                 "Ngưỡng dưới": round(lower, 2),
                 "Ngưỡng trên": round(upper, 2),
-                "Max": round(self.df[col].max(), 2),
                 "Ngoại lệ": n_out,
             })
 
-        dup_no_id = int(self.df.duplicated(subset=[c for c in self.df.columns if c != "ProspectID"]).sum())
-        corr = self.df[NUM_COLS + [TARGET]].corr().round(4)
+        corr = self.df.corr(numeric_only=True).round(3)
 
         lines = [
             f"Kích thước dữ liệu: {self.df.shape[0]:,} dòng x {self.df.shape[1]} cột",
-            f"Số dòng trùng (bỏ ProspectID): {dup_no_id:,}",
+            f"Số dòng trùng hoàn toàn: {int(self.df.duplicated().sum()):,}",
             "",
             "--- THÔNG TIN CÁC CỘT & GIÁ TRỊ THIẾU ---",
             pd.DataFrame(info_rows).to_string(index=False),
             "",
             "--- THỐNG KÊ MÔ TẢ (describe) ---",
-            self.df.describe(include="all").round(2).to_string(),
+            self.df.describe().round(2).to_string(),
             "",
             "--- NGOẠI LỆ THEO IQR ---",
             pd.DataFrame(iqr_rows).to_string(index=False),
