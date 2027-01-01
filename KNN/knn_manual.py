@@ -5,7 +5,6 @@ import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
 from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score, precision_score, recall_score
-from sklearn.neighbors import KNeighborsClassifier
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "dataset"
@@ -38,7 +37,7 @@ def load_dataset(dataset_key: str):
     X_val, y_val = va[feature_cols].to_numpy(dtype=float), va[TARGET].to_numpy(dtype=int)
     X_test, y_test = te[feature_cols].to_numpy(dtype=float), te[TARGET].to_numpy(dtype=int)
 
-    # chiếu 2D từ Train để minh họa hoạt ảnh trên Train & Validation
+    # chiếu 2D từ Train để vẽ hoạt ảnh
     pca2 = PCA(n_components=2, random_state=42)
     X_train_2d = pca2.fit_transform(X_train)
     X_val_2d = pca2.transform(X_val)
@@ -93,8 +92,8 @@ def predict_from_topk(topk_idx, y_ref, k):
     return preds, probs
 
 
-# Giai đoạn 1 & 2: chỉ dùng Train và Validation (không đụng tập Test)
-def fit_and_validate(mode: str, dataset_key: str, n_demo: int = 4):
+# Train và Validation
+def fit_and_validate_manual(dataset_key: str, n_demo: int = 4):
     data = load_dataset(dataset_key)
     X_tr, y_tr = data["X_train"], data["y_train"]
     X_va, y_va = data["X_val"], data["y_val"]
@@ -104,52 +103,29 @@ def fit_and_validate(mode: str, dataset_key: str, n_demo: int = 4):
     tuning_rows = []
     best_metric, best_k, best_val_acc = "euclidean", K_LIST[0], -1.0
 
-    if mode == "manual":
-        tk_euc, d_euc = get_topk_neighbors(X_va, X_tr, metric="euclidean", max_k=max_k)
-        tk_man, d_man = get_topk_neighbors(X_va, X_tr, metric="manhattan", max_k=max_k)
+    # Bước 1: lưu tập Train, Bước 2: tính khoảng cách và chọn (metric, K) trên Val
+    tk_euc, d_euc = get_topk_neighbors(X_va, X_tr, metric="euclidean", max_k=max_k)
+    tk_man, d_man = get_topk_neighbors(X_va, X_tr, metric="manhattan", max_k=max_k)
 
-        for k in K_LIST:
-            p_euc, _ = predict_from_topk(tk_euc, y_tr, k)
-            p_man, _ = predict_from_topk(tk_man, y_tr, k)
-            acc_euc = accuracy_score(y_va, p_euc)
-            acc_man = accuracy_score(y_va, p_man)
-            tuning_rows.append({
-                "K": k,
-                "Euclidean Val Acc (%)": round(acc_euc * 100, 2),
-                "Manhattan Val Acc (%)": round(acc_man * 100, 2),
-            })
-            for m, acc in [("euclidean", acc_euc), ("manhattan", acc_man)]:
-                if acc > best_val_acc:
-                    best_val_acc, best_metric, best_k = acc, m, k
+    for k in K_LIST:
+        p_euc, _ = predict_from_topk(tk_euc, y_tr, k)
+        p_man, _ = predict_from_topk(tk_man, y_tr, k)
+        acc_euc = accuracy_score(y_va, p_euc)
+        acc_man = accuracy_score(y_va, p_man)
+        tuning_rows.append({
+            "K": k,
+            "Euclidean Val Acc (%)": round(acc_euc * 100, 2),
+            "Manhattan Val Acc (%)": round(acc_man * 100, 2),
+        })
+        for m, acc in [("euclidean", acc_euc), ("manhattan", acc_man)]:
+            if acc > best_val_acc:
+                best_val_acc, best_metric, best_k = acc, m, k
 
-        best_tk = tk_euc if best_metric == "euclidean" else tk_man
-        best_dist = d_euc if best_metric == "euclidean" else d_man
-        pred_va, prob_va = predict_from_topk(best_tk, y_tr, best_k)
-        demo_idx = best_tk[:n_demo, :best_k]
-        demo_dist = best_dist[:n_demo, :best_k]
-        model = None
-        mode_name = "KNN Tự Cài (From Scratch)"
-    else:
-        for k in K_LIST:
-            m_euc = KNeighborsClassifier(n_neighbors=k, metric="euclidean").fit(X_tr, y_tr)
-            m_man = KNeighborsClassifier(n_neighbors=k, metric="manhattan").fit(X_tr, y_tr)
-            acc_euc = accuracy_score(y_va, m_euc.predict(X_va))
-            acc_man = accuracy_score(y_va, m_man.predict(X_va))
-            tuning_rows.append({
-                "K": k,
-                "Euclidean Val Acc (%)": round(acc_euc * 100, 2),
-                "Manhattan Val Acc (%)": round(acc_man * 100, 2),
-            })
-            for m, acc in [("euclidean", acc_euc), ("manhattan", acc_man)]:
-                if acc > best_val_acc:
-                    best_val_acc, best_metric, best_k = acc, m, k
-
-        model = KNeighborsClassifier(n_neighbors=best_k, metric=best_metric).fit(X_tr, y_tr)
-        pred_va = model.predict(X_va)
-        prob_va = model.predict_proba(X_va)[:, 1]
-        demo_dist, demo_idx = model.kneighbors(X_va[:n_demo])
-        mode_name = "KNN Thư Viện (Scikit-learn)"
-
+    best_tk = tk_euc if best_metric == "euclidean" else tk_man
+    best_dist = d_euc if best_metric == "euclidean" else d_man
+    pred_va, prob_va = predict_from_topk(best_tk, y_tr, best_k)
+    demo_idx = best_tk[:n_demo, :best_k]
+    demo_dist = best_dist[:n_demo, :best_k]
     val_ms = (time.perf_counter() - t0) * 1000
 
     # lấy hoạt ảnh trên 4 mẫu đầu của tập Validation
@@ -171,8 +147,8 @@ def fit_and_validate(mode: str, dataset_key: str, n_demo: int = 4):
         })
 
     return {
-        "mode": mode,
-        "mode_name": mode_name,
+        "mode": "manual",
+        "mode_name": "KNN tự cài",
         "dataset_key": dataset_key,
         "data": data,
         "best_metric": best_metric,
@@ -181,11 +157,11 @@ def fit_and_validate(mode: str, dataset_key: str, n_demo: int = 4):
         "val_acc": best_val_acc * 100,
         "val_ms": val_ms,
         "demo_traces": demo_traces,
-        "model": model,
+        "model": None,
     }
 
 
-# Giai đoạn 3: Chạy Test đúng 1 lần duy nhất cho mỗi (mode, dataset) rồi lưu cache
+# Giai đoạn 3: test
 def evaluate_test_once(val_bundle: dict):
     cache_key = (val_bundle["mode"], val_bundle["dataset_key"])
     if cache_key in _TEST_CACHE:
@@ -228,24 +204,3 @@ def get_match_rate(dataset_key: str):
     if man_key in _TEST_CACHE and sk_key in _TEST_CACHE:
         return float(np.mean(_TEST_CACHE[man_key]["pred_test"] == _TEST_CACHE[sk_key]["pred_test"]) * 100)
     return None
-
-
-def compare_all_datasets():
-    rows = []
-    for key, (label, _) in DATASETS.items():
-        v_man = fit_and_validate("manual", key, n_demo=1)
-        t_man = evaluate_test_once(v_man)
-        v_sk = fit_and_validate("sklearn", key, n_demo=1)
-        t_sk = evaluate_test_once(v_sk)
-        match = float(np.mean(t_man["pred_test"] == t_sk["pred_test"]) * 100)
-        rows.append({
-            "Bộ dữ liệu": label,
-            "Số chiều": v_man["data"]["X_train"].shape[1],
-            "Cấu hình tối ưu": f"{v_man['best_metric']}, K={v_man['best_k']}",
-            "Val Acc (%)": round(v_man["val_acc"], 2),
-            "Tự cài Test Acc (%)": round(t_man["test_acc"], 2),
-            "Sklearn Test Acc (%)": round(t_sk["test_acc"], 2),
-            "F1-Score (%)": round(t_man["f1"], 2),
-            "Khớp (%)": round(match, 2),
-        })
-    return pd.DataFrame(rows)

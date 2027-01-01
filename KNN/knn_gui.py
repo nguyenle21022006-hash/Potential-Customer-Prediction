@@ -10,7 +10,8 @@ from matplotlib.figure import Figure
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import knn_core as core
+import knn_manual as km
+import knn_sklearn as ks
 
 matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
@@ -34,8 +35,8 @@ class KNNApp(tk.Tk):
         self.minsize(980, 620)
         self.configure(bg="#f8fafc")
 
-        self.dataset_map = {label: key for key, (label, _) in core.DATASETS.items()}
-        self.dataset_var = tk.StringVar(value=core.DATASETS["fe_scaled"][0])
+        self.dataset_map = {label: key for key, (label, _) in km.DATASETS.items()}
+        self.dataset_var = tk.StringVar(value=km.DATASETS["fe_scaled"][0])
 
         self.val_cache = {}
         self.val_bundle = None
@@ -168,7 +169,10 @@ class KNNApp(tk.Tk):
         ds_key = self.dataset_map[self.dataset_var.get()]
         cache_key = (mode_key, ds_key)
         if cache_key not in self.val_cache:
-            self.val_cache[cache_key] = core.fit_and_validate(mode_key, ds_key, n_demo=4)
+            if mode_key == "manual":
+                self.val_cache[cache_key] = km.fit_and_validate_manual(ds_key, n_demo=4)
+            else:
+                self.val_cache[cache_key] = ks.fit_and_validate_sklearn(ds_key, n_demo=4)
         self.val_bundle = self.val_cache[cache_key]
 
         for b in self.step_btns:
@@ -357,7 +361,7 @@ class KNNApp(tk.Tk):
 
         ok = tr["pred"] == tr["actual"]
         ax.set_title(
-            f"Mẫu Val #{tr['val_idx'] + 1}: Dự đoán {core.CLASS_NAMES[tr['pred']]} | Thực tế {core.CLASS_NAMES[tr['actual']]} ({'Đúng' if ok else 'Sai'})",
+            f"Mẫu Val #{tr['val_idx'] + 1}: Dự đoán {km.CLASS_NAMES[tr['pred']]} | Thực tế {km.CLASS_NAMES[tr['actual']]} ({'Đúng' if ok else 'Sai'})",
             fontsize=10,
             fontweight="bold",
             color="#15803d" if ok else "#b91c1c",
@@ -385,8 +389,8 @@ class KNNApp(tk.Tk):
             f"Mẫu Validation #{tr['val_idx'] + 1} ({vb['best_metric']}, K = {vb['best_k']})\n\n"
             f"{vb['best_k']} láng giềng gần nhất trong Train:\n{nb_text}\n\n"
             f"{vote_info}\n\n"
-            f"Dự đoán: {core.CLASS_NAMES[tr['pred']]}\n"
-            f"Thực tế: {core.CLASS_NAMES[tr['actual']]}\n"
+            f"Dự đoán: {km.CLASS_NAMES[tr['pred']]}\n"
+            f"Thực tế: {km.CLASS_NAMES[tr['actual']]}\n"
             f"Kết quả: {'Đúng' if ok else 'Sai'}"
         )
         self._make_step_layout(fig, f"Bước {demo_idx + 3}: Xem thử mẫu Val #{tr['val_idx'] + 1}", info)
@@ -394,8 +398,8 @@ class KNNApp(tk.Tk):
     def _render_final_test_step(self):
         vb = self.val_bundle
         data = vb["data"]
-        te = core.evaluate_test_once(vb)
-        match_rate = core.get_match_rate(vb["dataset_key"])
+        te = km.evaluate_test_once(vb)
+        match_rate = km.get_match_rate(vb["dataset_key"])
         self._clear_body()
 
         cards = tk.Frame(self.body, bg="#f8fafc")
@@ -446,8 +450,8 @@ class KNNApp(tk.Tk):
         im = ax2.imshow(cm, cmap="Blues")
         ax2.set_xticks([0, 1])
         ax2.set_yticks([0, 1])
-        ax2.set_xticklabels(core.CLASS_NAMES)
-        ax2.set_yticklabels(core.CLASS_NAMES)
+        ax2.set_xticklabels(km.CLASS_NAMES)
+        ax2.set_yticklabels(km.CLASS_NAMES)
         ax2.set_xlabel("Dự đoán")
         ax2.set_ylabel("Thực tế")
         ax2.set_title(f"Confusion Matrix - Test ({vb['best_metric']}, K={vb['best_k']})", fontsize=11, fontweight="bold")
@@ -491,7 +495,7 @@ class KNNApp(tk.Tk):
             act = int(data["y_test"][i])
             prd = int(te["pred_test"][i])
             prb = float(te["prob_test"][i])
-            t10.insert("", "end", values=[i + 1, core.CLASS_NAMES[act], core.CLASS_NAMES[prd], f"{prb * 100:.1f}%", "Đúng" if act == prd else "Sai"])
+            t10.insert("", "end", values=[i + 1, km.CLASS_NAMES[act], km.CLASS_NAMES[prd], f"{prb * 100:.1f}%", "Đúng" if act == prd else "Sai"])
         t10.pack(fill="both", expand=True)
 
         self._build_compare_tab(tab3)
@@ -555,7 +559,7 @@ class KNNApp(tk.Tk):
         canvas_c.get_tk_widget().pack(fill="both", expand=True, padx=12, pady=(0, 8))
 
     def _load_compare_and_render(self, parent):
-        self.compare_df = core.compare_all_datasets()
+        self.compare_df = ks.compare_all_datasets()
         self._build_compare_tab(parent)
 
 

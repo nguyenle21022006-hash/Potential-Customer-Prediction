@@ -1,538 +1,750 @@
-import argparse
-import queue
-import threading
+import sys
 from pathlib import Path
+import tkinter as tk
+from tkinter import messagebox, ttk
 
+import matplotlib
+matplotlib.use("TkAgg")
+from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
+from matplotlib.figure import Figure
 import numpy as np
-from sklearn.metrics import (
-    confusion_matrix, f1_score,
-    precision_score, recall_score,
-)
+import pandas as pd
 
-# IMPORT THUẬT TOÁN
-from logistic_regression_manual import train_manual, load_data
-from logistic_regression_sklearn import train_library
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import logistic_regression_manual as lrm
+import logistic_regression_sklearn as lrs
+
+matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
+matplotlib.rcParams["axes.unicode_minus"] = False
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "dataset"
-DATASETS = {
-    "Feature Engineering + Scale": "fe_scaled",
-    "Scaled (không FE)": "scaled",
-    "PCA": "pca",
-}
-NAMES = {"manual": "Thủ công (NumPy)", "sklearn": "Thư viện (sklearn)"}
-STEP_NAMES = [
-    "1. Khởi tạo", "2. Sigmoid", "3. Tính Loss", "4. Đạo hàm",
-    "5. Cập nhật w, b", "6. Validation Loss", "7. Kết quả Test",
+
+STEP_LABELS = [
+    "1. Train & Loss",
+    "2. Trọng số w, b",
+    "3. Sigmoid (Val)",
+    "4. Val #1",
+    "5. Val #2",
+    "6. Val #3",
+    "7. Kết quả Test",
 ]
 
 
-def add_display_metrics(result):
-    # TÍNH CÁC CHỈ SỐ ĐÁNH GIÁ
-    for split in ("val", "test"):
-        row = result[split]
-        if split == "test":
-            predictions = row["Kết quả dự đoán"]
-            y = predictions["Nhãn thực tế"].to_numpy()
-            pred = predictions["Nhãn dự đoán"].to_numpy()
-        else:
-            y, pred = row["actual"], row["predicted"]
-        row.update(
-            precision=float(precision_score(y, pred, zero_division=0)),
-            recall=float(recall_score(y, pred, zero_division=0)),
-            f1=float(f1_score(y, pred, zero_division=0)),
-            cm=confusion_matrix(y, pred, labels=[0, 1]),
+class LogisticApp(tk.Tk):
+    def __init__(self):
+        super().__init__()
+        self.title("Logistic Regression - Dự đoán khách hàng mua hàng")
+        self.geometry("1220x740")
+        self.minsize(1000, 620)
+        self.configure(bg="#f8fafc")
+
+        self.dataset_map = {label: key for key, (label, _) in lrm.DATASETS.items()}
+        self.dataset_var = tk.StringVar(value=lrm.DATASETS["fe_scaled"][0])
+        self.lr_var = tk.StringVar(value="0.1")
+        self.epoch_var = tk.StringVar(value="1000")
+
+        self.val_cache = {}
+        self.val_bundle = None
+        self.compare_df = None
+        self.current_mode = None
+        self.current_step = 0
+        self.is_playing = False
+        self.after_id = None
+
+        self.mode_btns = {}
+        self.step_btns = []
+
+        self._build_ui()
+        self._show_welcome()
+
+    def _build_ui(self):
+        top = tk.Frame(self, bg="white", padx=16, pady=10)
+        top.pack(fill="x")
+        tk.Frame(self, bg="#e2e8f0", height=1).pack(fill="x")
+
+        tk.Label(top, text="Logistic Regression", bg="white", fg="#0f172a", font=("Segoe UI", 14, "bold")).pack(side="left", padx=(0, 12))
+
+        tk.Label(top, text="Dữ liệu:", bg="white", fg="#475569", font=("Segoe UI", 9)).pack(side="left")
+        ttk.Combobox(
+            top,
+            textvariable=self.dataset_var,
+            values=list(self.dataset_map.keys()),
+            state="readonly",
+            width=33,
+            font=("Segoe UI", 9),
+        ).pack(side="left", padx=(5, 10))
+
+        tk.Label(top, text="LR:", bg="white", fg="#475569", font=("Segoe UI", 9)).pack(side="left")
+        ttk.Entry(top, textvariable=self.lr_var, width=6, font=("Segoe UI", 9)).pack(side="left", padx=(4, 10))
+
+        tk.Label(top, text="Epoch:", bg="white", fg="#475569", font=("Segoe UI", 9)).pack(side="left")
+        ttk.Entry(top, textvariable=self.epoch_var, width=6, font=("Segoe UI", 9)).pack(side="left", padx=(4, 14))
+
+        for mode_key, text in [
+            ("manual", "Logistic tự cài"),
+            ("sklearn", "Logistic thư viện (sklearn)"),
+        ]:
+            btn = tk.Button(
+                top,
+                text=text,
+                command=lambda m=mode_key: self.start_mode(m),
+                bg="#e2e8f0",
+                fg="#0f172a",
+                activebackground="#2563eb",
+                activeforeground="white",
+                relief="flat",
+                padx=14,
+                pady=6,
+                font=("Segoe UI", 9, "bold"),
+                cursor="hand2",
+            )
+            btn.pack(side="left", padx=4)
+            self.mode_btns[mode_key] = btn
+
+        nav = tk.Frame(self, bg="#f1f5f9", padx=16, pady=8)
+        nav.pack(fill="x")
+        tk.Frame(self, bg="#e2e8f0", height=1).pack(fill="x")
+
+        self.btn_prev = tk.Button(
+            nav, text="◀ Trước", command=self.prev_step,
+            bg="white", fg="#0f172a", disabledforeground="#94a3b8", relief="solid", bd=1,
+            padx=10, pady=4, font=("Segoe UI", 9), cursor="hand2", state="disabled",
         )
-    return result
+        self.btn_prev.pack(side="left", padx=(0, 4))
 
+        self.btn_play = tk.Button(
+            nav, text="▶ Tự chạy", command=self.toggle_play,
+            bg="#e2e8f0", fg="#475569", disabledforeground="#94a3b8", relief="flat",
+            padx=12, pady=5, font=("Segoe UI", 9, "bold"), cursor="hand2", state="disabled",
+        )
+        self.btn_play.pack(side="left", padx=4)
 
-def draw_charts(figure, result):
-    figure.clear()
-    ax_loss, ax_cm = figure.subplots(1, 2, gridspec_kw={"width_ratios": [1.65, 1]})
-    figure.set_facecolor("#ffffff")
-    if result["mode"] == "manual":
-        h = result["history"]
-        ax_loss.plot(h[:, 0], h[:, 1], color="#2455ae", lw=1.8, label="Loss Train (trước cập nhật)")
-        ax_loss.plot(h[:, 0], h[:, 2], color="#d58a25", lw=1.8, label="Loss Validation (sau cập nhật)")
-        e = result["selected_epoch"]
-        ax_loss.scatter([e], [h[e - 1, 2]], color="#08866e", s=55, zorder=4)
-        ax_loss.axvline(e, color="#08866e", ls="--", lw=1)
-        ax_loss.set_title(f"Loss theo epoch — sử dụng epoch {e}")
-        ax_loss.set_xlabel("Epoch")
-        ax_loss.legend(loc="upper right", fontsize=8)
-    else:
-        labels = ["Train", "Validation", "Test"]
-        vals = [result["train"]["loss"], result["val"]["loss"], result["test"]["Loss Test"]]
-        bars = ax_loss.bar(labels, vals, color=["#2455ae", "#d58a25", "#08866e"], width=.58)
-        ax_loss.bar_label(bars, fmt="%.4f", padding=3)
-        ax_loss.set_ylim(0, max(vals) * 1.23)
-        ax_loss.set_title(f"Loss sau fit — {result['iterations']} vòng L-BFGS")
-        ax_loss.set_xlabel("Tập dữ liệu")
-    ax_loss.set_ylabel("Binary Cross-Entropy")
-    ax_loss.grid(axis="y", alpha=.2)
+        self.btn_next = tk.Button(
+            nav, text="Tiếp ▶", command=self.next_step,
+            bg="white", fg="#0f172a", disabledforeground="#94a3b8", relief="solid", bd=1,
+            padx=10, pady=4, font=("Segoe UI", 9), cursor="hand2", state="disabled",
+        )
+        self.btn_next.pack(side="left", padx=(4, 14))
 
-    cm = result["test"]["cm"]
-    ax_cm.imshow(cm, cmap="Blues", vmin=0, vmax=max(1, cm.max()))
-    for i in range(2):
-        for j in range(2):
-            ax_cm.text(j, i, str(cm[i, j]), ha="center", va="center",
-                       fontsize=17, fontweight="bold",
-                       color="white" if cm[i, j] > cm.max() * .5 else "#16345c")
-    ax_cm.set_xticks([0, 1], ["0 - Không mua", "1 - Mua"])
-    ax_cm.set_yticks([0, 1], ["0 - Không mua", "1 - Mua"])
-    ax_cm.set_xlabel("Nhãn dự đoán")
-    ax_cm.set_ylabel("Nhãn thực tế")
-    ax_cm.set_title("Confusion Matrix - Test")
-    ax_cm.tick_params(axis="both", labelsize=8)
-    figure.tight_layout(pad=2)
+        steps_wrap = tk.Frame(nav, bg="#f1f5f9")
+        steps_wrap.pack(side="left", fill="x", expand=True)
+        for i, label in enumerate(STEP_LABELS):
+            b = tk.Button(
+                steps_wrap,
+                text=label,
+                command=lambda idx=i: self.go_to_step(idx, pause=True),
+                bg="white",
+                fg="#334155",
+                disabledforeground="#94a3b8",
+                relief="flat",
+                padx=10,
+                pady=5,
+                font=("Segoe UI", 9),
+                cursor="hand2",
+                state="disabled",
+            )
+            b.pack(side="left", padx=2)
+            self.step_btns.append(b)
 
+        self.body = tk.Frame(self, bg="#f8fafc", padx=16, pady=12)
+        self.body.pack(fill="both", expand=True)
 
-def detail_for(result, epoch, step):
-    if result["mode"] == "sklearn":
-        return [
-            ("Khởi tạo mô hình", "LogisticRegression(C=∞, solver='lbfgs', max_iter=..., tol=1e-9)\nKhông dùng regularization."),
-            ("Huấn luyện", f"model.fit(X_train, y_train)\nThư viện hoàn thành {result['iterations']} vòng tối ưu. Sklearn không trả lịch sử w, b theo epoch."),
-            ("Tính xác suất", "model.predict_proba(X)[:, 1]\nXác suất của lớp mua hàng (1)."),
-            ("Tính Loss", f"Loss Train: {result['train']['loss']:.6f}\nLoss Validation: {result['val']['loss']:.6f}\nlog_loss(y, p)"),
-            ("Lấy tham số", "w = model.coef_[0]\nb = model.intercept_[0]\n" +
-             "\n".join(f"{f}: {v:.6f}" for f,v in zip(result["features"], result["w"])) +
-             f"\nBias: {result['b']:.6f}"),
-            ("Kiểm định", f"Đánh giá Validation sau fit; không chọn epoch.\nAccuracy: {result['val']['accuracy']:.2%}"),
-            ("Đánh giá Test", f"model.predict(X_test)\nĐúng {result['test']['Số mẫu dự đoán đúng']}/{result['test']['Tổng số mẫu kiểm tra']} mẫu\nAccuracy: {result['test']['Độ chính xác']:.2%}\nF1-score: {result['test']['f1']:.2%}"),
-        ][step]
-    epoch = max(1, min(epoch, result["epochs"]))
-    tr = result["traces"][epoch - 1]
-    def vector(label, vec):
-        return label + "\n" + "\n".join(f"  {c:<24} {v: .6f}" for c,v in zip(result["features"],vec))
-    if step == 0:
-        return "Khởi tạo w và b (một lần)", f"w = np.zeros({len(result['features'])})\nb = 0.0\n\nLearning rate = {result['learning_rate']}\nEpoch tối đa = {result['epochs']}"
-    if step == 1:
-        return f"Epoch {epoch} — Tính xác suất", f"z = X_train @ w + b\ny_hat = 1 / (1 + exp(-z))\n\nMẫu đầu tiên của Train: y = {result['train_y0']}\nz = {tr['z0']:.6f}\ny_hat = {tr['p0']:.6f}\nBias trước cập nhật: {tr['old_b']:.6f}\n\n" + vector("w trước cập nhật:",tr["old_w"])
-    if step == 2:
-        return f"Epoch {epoch} — Loss Train", f"L = -mean(y*log(p) + (1-y)*log(1-p))\n\nLoss Train (trước cập nhật): {tr['loss']:.6f}"
-    if step == 3:
-        return f"Epoch {epoch} — Tính đạo hàm", "error = y_hat - y_train\ndw = X_train.T @ error / m\ndb = mean(error)\n\n" + vector("Gradient dw:",tr["dw"]) + f"\nGradient db: {tr['db']:.6f}"
-    if step == 4:
-        return f"Epoch {epoch} — Cập nhật w và b", f"w = w - learning_rate * dw\nb = b - learning_rate * db\n\nBias cũ: {tr['old_b']:.6f}\nBias mới: {tr['new_b']:.6f}\n\n" + vector("w sau cập nhật:",tr["new_w"])
-    if step == 5:
-        return f"Epoch {epoch} — Loss Validation", f"z_val = X_val @ w + b\ny_hat_val = sigmoid(z_val)\nval_loss = BCE(y_val, y_hat_val)\n\nDùng w, b từ bước 5.\nMẫu đầu tiên của Validation: y = {result['val_y0']}\nz_val = {tr['zv0']:.6f}\ny_hat_val = {tr['pv0']:.6f}\n\nLoss Validation: {tr['val_loss']:.6f}\nKhông cập nhật w, b từ Validation."
-    return "Kết quả sau huấn luyện", f"Đã hoàn thành: {result['epochs']} epoch\nEpoch tốt nhất: {result['best_epoch']}\nLoss Validation thấp nhất: {result['best_val_loss']:.6f}\nEpoch dùng Test: {result['selected_epoch']}\n\nValidation Accuracy: {result['val']['accuracy']:.2%}\nLoss Test: {result['test']['Loss Test']:.6f}\nTest Accuracy: {result['test']['Độ chính xác']:.2%}\nDự đoán đúng: {result['test']['Số mẫu dự đoán đúng']}/{result['test']['Tổng số mẫu kiểm tra']}\n\n" + vector("Trọng số dùng để Test:",result["w"]) + f"\nBias: {result['b']:.6f}"
+    def _stop_timer(self):
+        if self.after_id is not None:
+            self.after_cancel(self.after_id)
+            self.after_id = None
 
+    def _clear_body(self):
+        for w in self.body.winfo_children():
+            w.destroy()
 
-def start_gui(data_dir):
-    import tkinter as tk
-    from tkinter import messagebox, ttk
-    from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
-    from matplotlib.figure import Figure
+    def _show_welcome(self):
+        self._clear_body()
+        box = tk.Frame(self.body, bg="white", padx=28, pady=24, highlightbackground="#e2e8f0", highlightthickness=1)
+        box.place(relx=0.5, rely=0.45, anchor="center")
 
-    BG, WHITE, INK, MUTED = "#f1f5f9", "#ffffff", "#17263b", "#64748b"
-    BLUE, GREEN, BORDER = "#2455ae", "#08866e", "#dbe4ef"
-    root = tk.Tk()
-    root.title("Logistic Regression | Dự đoán khách hàng mua hàng")
-    root.geometry("1380x880")
-    root.minsize(970, 680)
-    root.configure(bg=BG)
-    style = ttk.Style(root)
-    style.theme_use("clam")
-    style.configure(".", font=("Segoe UI", 10), background=BG, foreground=INK)
-    style.configure("TFrame", background=BG)
-    style.configure("TLabel", background=BG, foreground=INK)
-    style.configure("TButton", padding=(12, 8))
-    style.configure("Primary.TButton", background=BLUE, foreground=WHITE, borderwidth=0)
-    style.map("Primary.TButton", background=[("disabled", "#94a3b8"), ("active", "#19468f")])
-    style.configure("Compare.TButton", background=GREEN, foreground=WHITE, borderwidth=0)
-    style.map("Compare.TButton", background=[("disabled", "#94a3b8"), ("active", "#06705b")])
-    style.configure("TNotebook", background=BG, borderwidth=0)
-    style.configure("TNotebook.Tab", padding=(16, 10), font=("Segoe UI", 10, "bold"))
-    style.map("TNotebook.Tab", background=[("selected", WHITE)], foreground=[("selected", BLUE)])
-    style.configure("Treeview", rowheight=27, background=WHITE, fieldbackground=WHITE, foreground=INK)
-    style.configure("Treeview.Heading", background="#eaf0f8", foreground=INK, font=("Segoe UI", 10, "bold"))
+        tk.Label(box, text="Logistic Regression - Dự đoán khả năng mua hàng", bg="white", fg="#0f172a", font=("Segoe UI", 13, "bold")).pack(anchor="w")
+        msg = (
+            "Chọn bộ dữ liệu, Learning rate, Epoch rồi bấm Logistic tự cài hoặc Logistic thư viện để chạy.\n"
+            "Bước 1 đến 6 chạy trên Train và Validation (Loss, trọng số w/b, Sigmoid và 3 mẫu Val), bước 7 dự đoán trên tập Test.\n"
+            "Có thể bấm Trước / Tiếp hoặc chọn thẳng từng bước ở thanh trên để xem lại."
+        )
+        tk.Label(box, text=msg, bg="white", fg="#334155", font=("Segoe UI", 10), justify="left").pack(anchor="w", pady=(8, 0))
 
-    results, events = {}, queue.Queue()
-    state = {"mode": "manual", "step": 0, "busy": False, "auto": False, "token": 0}
-    available = [label for label, suffix in DATASETS.items()
-                 if all((data_dir / f"{split}_{suffix}.csv").exists() for split in ("train","val","test"))]
-    dataset_var = tk.StringVar(value=available[0] if available else "Feature Engineering + Scale")
-    lr_var = tk.StringVar(value="0.1")
-    epoch_var = tk.StringVar(value="1000")
-    select_var = tk.StringVar(value="Loss Validation thấp nhất")
-    view_var = tk.StringVar(value=NAMES["manual"])
-    trace_epoch = tk.StringVar(value="1")
-    filter_var = tk.StringVar(value="Tất cả")
-    status = tk.StringVar(value="Chọn thuật toán để bắt đầu.")
+    def _parse_params(self):
+        lr = float(self.lr_var.get())
+        epochs = int(self.epoch_var.get())
+        if not np.isfinite(lr) or lr <= 0:
+            raise ValueError("Learning rate phải lớn hơn 0.")
+        if not 1 <= epochs <= 20000:
+            raise ValueError("Epoch phải từ 1 đến 20000.")
+        return lr, epochs
 
-    header = tk.Frame(root, bg="#172c50", padx=22, pady=13)
-    header.pack(fill="x")
-    tk.Label(header, text="Logistic Regression", font=("Segoe UI", 22, "bold"), fg=WHITE, bg="#172c50").pack(side="left")
-    tk.Label(header, text="Dự đoán khách hàng mua hàng", font=("Segoe UI", 11), fg="#d9e6ff", bg="#172c50").pack(side="left", padx=18)
-
-    toolbar = ttk.Frame(root, padding=(18,12))
-    toolbar.pack(fill="x")
-    def field(parent, text, widget, col):
-        ttk.Label(parent, text=text).grid(row=0,column=col,sticky="w",padx=(0,12))
-        widget.grid(row=1,column=col,sticky="ew",padx=(0,12),pady=(3,0))
-    dataset = ttk.Combobox(toolbar, state="readonly", values=available or list(DATASETS), textvariable=dataset_var, width=28)
-    field(toolbar, "Bộ dữ liệu", dataset, 0)
-    lr = ttk.Entry(toolbar, width=9, textvariable=lr_var)
-    field(toolbar, "Learning rate", lr, 1)
-    ep = ttk.Entry(toolbar, width=9, textvariable=epoch_var)
-    field(toolbar, "Epoch / max_iter", ep, 2)
-    selection = ttk.Combobox(toolbar, state="readonly", values=["Loss Validation thấp nhất","Epoch cuối"], textvariable=select_var, width=25)
-    field(toolbar, "Chọn w, b (chỉ thủ công)", selection, 3)
-
-    buttons = ttk.Frame(toolbar)
-    buttons.grid(row=0,column=4,rowspan=2,sticky="e",padx=(2,0))
-    toolbar.columnconfigure(4,weight=1)
-    action_buttons = [
-        ttk.Button(buttons, text="Chạy thủ công", style="Primary.TButton", command=lambda: launch(["manual"])),
-        ttk.Button(buttons, text="Chạy thư viện", style="Primary.TButton", command=lambda: launch(["sklearn"])),
-        ttk.Button(buttons, text="So sánh cả hai", style="Compare.TButton", command=lambda: launch(["manual","sklearn"])),
-    ]
-    for btn in action_buttons: btn.pack(side="left",padx=(4,0))
-    controls = [dataset,lr,ep,selection] + action_buttons
-
-    statusbar = ttk.Frame(root,padding=(18,0,18,8))
-    statusbar.pack(fill="x")
-    ttk.Label(statusbar, textvariable=status).pack(side="left",fill="x",expand=True)
-    progressbar = ttk.Progressbar(statusbar,length=190,maximum=100,mode="determinate")
-    progressbar.pack(side="right")
-
-    cards = ttk.Frame(root,padding=(18,2,18,10))
-    cards.pack(fill="x")
-    card_labels = []
-    for i,(label,color) in enumerate([("Validation Accuracy",BLUE),("Test Accuracy",GREEN),("F1-score lớp 1","#7652b5")]):
-        cards.columnconfigure(i,weight=1,uniform="cards")
-        frame=tk.Frame(cards,bg=WHITE,highlightbackground=BORDER,highlightthickness=1,padx=14,pady=10)
-        frame.grid(row=0,column=i,sticky="nsew",padx=(0 if i==0 else 5,0 if i==2 else 5))
-        tk.Label(frame,text=label,font=("Segoe UI",10),bg=WHITE,fg=MUTED).pack(anchor="w")
-        v=tk.Label(frame,text="—",font=("Segoe UI",22,"bold"),bg=WHITE,fg=color)
-        v.pack(anchor="w",pady=(2,2))
-        d=tk.Label(frame,text="Chưa huấn luyện",font=("Segoe UI",9),bg=WHITE,fg=MUTED)
-        d.pack(anchor="w")
-        card_labels.append((v,d))
-
-    context=ttk.Frame(root,padding=(18,0,18,8))
-    context.pack(fill="x")
-    ttk.Label(context,text="Thuật toán:").pack(side="left")
-    view=ttk.Combobox(context,textvariable=view_var,state="readonly",values=list(NAMES.values()),width=25)
-    view.pack(side="left",padx=8)
-    view.bind("<<ComboboxSelected>>",lambda _: change_view())
-    context_note=tk.StringVar(value="Chưa huấn luyện.")
-    ttk.Label(context,textvariable=context_note).pack(side="left",padx=8)
-
-    nb=ttk.Notebook(root)
-    nb.pack(fill="both",expand=True,padx=18,pady=(0,12))
-    steps_tab=ttk.Frame(nb,padding=12)
-    plots_tab=ttk.Frame(nb,padding=8)
-    compare_tab=ttk.Frame(nb,padding=12)
-    predict_tab=ttk.Frame(nb,padding=12)
-    weights_tab=ttk.Frame(nb,padding=12)
-    for tab,title in [(steps_tab,"Quy trình thuật toán"),(plots_tab,"Biểu đồ & Confusion Matrix"),(compare_tab,"So sánh thủ công / thư viện"),(predict_tab,"Kết quả dự đoán"),(weights_tab,"Trọng số và Bias")]:
-        nb.add(tab,text=title)
-
-    stepcontrols=ttk.Frame(steps_tab)
-    stepcontrols.pack(fill="x",pady=(0,8))
-    ttk.Button(stepcontrols,text="‹ Trước",command=lambda: go_step(-1)).pack(side="left")
-    auto_btn=ttk.Button(stepcontrols,text="▶ Tự chạy",command=lambda: toggle_auto())
-    auto_btn.pack(side="left",padx=6)
-    ttk.Button(stepcontrols,text="Tiếp ›",command=lambda: go_step(1)).pack(side="left")
-    ttk.Label(stepcontrols,text="Epoch minh họa:").pack(side="left",padx=(18,5))
-    trace_spin=ttk.Spinbox(stepcontrols,from_=1,to=1000,width=7,textvariable=trace_epoch,command=lambda: render_step())
-    trace_spin.pack(side="left")
-    trace_spin.bind("<Return>",lambda _: render_step())
-    ttk.Button(stepcontrols,text="Xem epoch",command=lambda: render_step()).pack(side="left",padx=4)
-    ttk.Button(stepcontrols,text="Epoch được chọn",command=lambda: choose_epoch()).pack(side="left",padx=4)
-
-    strip=ttk.Frame(steps_tab)
-    strip.pack(fill="x",pady=(0,10))
-    step_buttons=[]
-    for i,label in enumerate(STEP_NAMES):
-        strip.columnconfigure(i,weight=1,uniform="steps")
-        btn=ttk.Button(strip,text=label,command=lambda s=i: set_step(s))
-        btn.grid(row=0,column=i,sticky="ew",padx=2)
-        step_buttons.append(btn)
-    step_title=tk.StringVar(value="Các bước thuật toán")
-    ttk.Label(steps_tab,textvariable=step_title,font=("Segoe UI",16,"bold")).pack(anchor="w",pady=(3,5))
-    detailframe=ttk.Frame(steps_tab)
-    detailframe.pack(fill="both",expand=True)
-    detail=tk.Text(detailframe,wrap="word",bg=WHITE,fg=INK,relief="flat",font=("Consolas",11),padx=14,pady=12)
-    scroll=ttk.Scrollbar(detailframe,orient="vertical",command=detail.yview)
-    detail.configure(yscrollcommand=scroll.set,state="disabled")
-    detail.pack(side="left",fill="both",expand=True)
-    scroll.pack(side="right",fill="y")
-
-    figure=Figure(figsize=(10,5),dpi=96,facecolor=WHITE)
-    canvas=FigureCanvasTkAgg(figure, master=plots_tab)
-    canvas.get_tk_widget().pack(fill="both",expand=True)
-
-    def table(parent, specs):
-        holder=ttk.Frame(parent)
-        holder.pack(fill="both",expand=True)
-        ids=[x[0] for x in specs]
-        t=ttk.Treeview(holder,columns=ids,show="headings",selectmode="browse")
-        for id_,title,width in specs:
-            t.heading(id_,text=title)
-            t.column(id_,width=width,minwidth=60,anchor="center" if id_!="metric" and id_!="feature" else "w",stretch=True)
-        sy=ttk.Scrollbar(holder,orient="vertical",command=t.yview)
-        sx=ttk.Scrollbar(holder,orient="horizontal",command=t.xview)
-        t.configure(yscrollcommand=sy.set,xscrollcommand=sx.set)
-        holder.columnconfigure(0,weight=1);holder.rowconfigure(0,weight=1)
-        t.grid(row=0,column=0,sticky="nsew");sy.grid(row=0,column=1,sticky="ns");sx.grid(row=1,column=0,sticky="ew")
-        t.tag_configure("even",background="#f4f7fb")
-        t.tag_configure("wrong",background="#fff0f0",foreground="#a12832")
-        return t
-    ttk.Label(compare_tab,text="So sánh kết quả",font=("Segoe UI",14,"bold")).pack(anchor="w",pady=(0,6))
-    cmp_note=tk.StringVar(value="Chọn “So sánh cả hai”.")
-    ttk.Label(compare_tab,textvariable=cmp_note,foreground=MUTED,wraplength=1100).pack(anchor="w",pady=(0,10))
-    compare_table=table(compare_tab,[("metric","Chỉ số",260),("manual","Thủ công (NumPy)",220),("library","Thư viện (sklearn)",220)])
-
-    predbar=ttk.Frame(predict_tab)
-    predbar.pack(fill="x",pady=(0,9))
-    pred_summary=tk.StringVar(value="Chưa có dự đoán.")
-    ttk.Label(predbar,textvariable=pred_summary,font=("Segoe UI",11,"bold")).pack(side="left")
-    ttk.Label(predbar,text="Lọc:").pack(side="right",padx=5)
-    pred_filter=ttk.Combobox(predbar,values=["Tất cả","Chỉ dự đoán đúng","Chỉ dự đoán sai"],state="readonly",textvariable=filter_var,width=20)
-    pred_filter.pack(side="right")
-    pred_filter.bind("<<ComboboxSelected>>",lambda _: render_predictions())
-    prediction_table=table(predict_tab,[("id","Mẫu Test",90),("actual","Nhãn thực tế",140),("prob","Xác suất mua hàng",200),("pred","Nhãn dự đoán",150),("correct","Dự đoán đúng",150)])
-
-    ttk.Label(weights_tab,text="Trọng số và Bias dùng cho Test",font=("Segoe UI",14,"bold")).pack(anchor="w",pady=(0,9))
-    weights_table=table(weights_tab,[("feature","Đặc trưng",300),("manual","w / b — thủ công",220),("library","w / b — thư viện",220)])
-
-    def clear(t):
-        t.delete(*t.get_children())
-
-    def launch(modes):
-        if state["busy"]: return
+    def start_mode(self, mode_key: str):
+        self._stop_timer()
         try:
-            rate=float(lr_var.get())
-            epochs=int(epoch_var.get())
-            if not np.isfinite(rate) or rate<=0: raise ValueError("Learning rate phải lớn hơn 0.")
-            if not 1<=epochs<=20000: raise ValueError("Số epoch / max_iter phải từ 1 đến 20.000.")
-            suffix=DATASETS[dataset_var.get()]
-            data, features=load_data(data_dir,suffix)
+            lr, epochs = self._parse_params()
         except Exception as exc:
-            messagebox.showerror("Không thể huấn luyện",str(exc),parent=root)
+            messagebox.showerror("Tham số chưa hợp lệ", str(exc), parent=self)
             return
-        config=(suffix,rate,epochs,select_var.get())
-        # XÓA KẾT QUẢ CŨ KHI THAY ĐỔI CẤU HÌNH
-        if state.get("config")!=config: results.clear()
-        state.update(config=config,busy=True,auto=False)
-        refresh()
-        auto_btn.configure(text="▶ Tự chạy")
-        for control in controls: control.configure(state="disabled")
-        progressbar["value"]=0
-        status.set("Đang huấn luyện…")
-        use_best=select_var.get()=="Loss Validation thấp nhất"
-        def worker():
-            try:
-                for i,mode in enumerate(modes):
-                    def report(msg,fraction):
-                        events.put(("progress",msg,100*(i+fraction)/len(modes)))
-                    if mode=="manual":
-                        def report_epoch(epoch, total, loss, val_loss):
-                            if epoch == 1 or epoch % max(1, total // 40) == 0 or epoch == total:
-                                report(f"Thủ công: epoch {epoch:,}/{total:,} | Loss Validation {val_loss:.6f}", epoch / total)
-                        res=train_manual(data,features,rate,epochs,use_best,report_epoch)
-                    else:
-                        report("Đang tối ưu bằng scikit-learn (L-BFGS)…",0)
-                        res=train_library(data,features,epochs)
-                    events.put(("result",mode,add_display_metrics(res)))
-                events.put(("done",modes))
-            except Exception as exc:
-                events.put(("error",str(exc)))
-        threading.Thread(target=worker,daemon=True).start()
 
-    def finish():
-        state["busy"]=False
-        for control in controls:
-            control.configure(state="readonly" if control in (dataset,selection) else "normal")
+        self.current_mode = mode_key
+        for k, b in self.mode_btns.items():
+            b.configure(bg="#2563eb" if k == mode_key else "#e2e8f0", fg="white" if k == mode_key else "#0f172a")
 
-    def poll():
-        try:
-            while True:
-                event=events.get_nowait()
-                if event[0]=="progress":
-                    status.set(event[1]);progressbar["value"]=event[2]
-                elif event[0]=="result":
-                    results[event[1]]=event[2]
-                elif event[0]=="done":
-                    finish()
-                    mode=event[1][0]
-                    state.update(mode=mode,step=0)
-                    view_var.set(NAMES[mode])
-                    trace_epoch.set("1")
-                    progressbar["value"]=100
-                    status.set("Hoàn thành huấn luyện.")
-                    refresh()
-                    if len(event[1])==2: nb.select(compare_tab)
-                elif event[0]=="error":
-                    finish();status.set("Huấn luyện thất bại.")
-                    messagebox.showerror("Lỗi",event[1],parent=root)
-        except queue.Empty:
-            pass
-        root.after(100,poll)
+        ds_key = self.dataset_map[self.dataset_var.get()]
+        cache_key = (mode_key, ds_key, round(lr, 6), epochs)
+        if cache_key not in self.val_cache:
+            data, feats = lrm.load_data(DATA_DIR, lrm.DATASETS[ds_key][1])
+            if mode_key == "manual":
+                self.val_cache[cache_key] = lrm.fit_and_validate_manual(data, feats, ds_key, learning_rate=lr, epochs=epochs, n_demo=3)
+            else:
+                self.val_cache[cache_key] = lrs.fit_and_validate_sklearn(data, feats, ds_key, learning_rate=lr, epochs=epochs, n_demo=3)
+        self.val_bundle = self.val_cache[cache_key]
 
-    def current():
-        return results.get(state["mode"])
+        for b in self.step_btns:
+            b.configure(state="normal")
+        self.btn_prev.configure(state="normal")
+        self.btn_next.configure(state="normal")
+        self.btn_play.configure(state="normal")
 
-    def change_view():
-        state.update(mode=next(k for k,v in NAMES.items() if v==view_var.get()),step=0,auto=False)
-        auto_btn.configure(text="▶ Tự chạy")
-        trace_epoch.set("1")
-        refresh()
+        self.is_playing = True
+        self._update_play_btn()
+        self.go_to_step(0, pause=False)
 
-    def set_step(step):
-        state["step"]=max(0,min(step,6))
-        render_step()
-
-    def go_step(delta):
-        set_step(state["step"]+delta)
-
-    def choose_epoch():
-        result=current()
-        if result and result["mode"]=="manual":
-            trace_epoch.set(str(result["selected_epoch"]))
-            if state["step"] in (0,6): state["step"]=1
-            render_step()
-
-    def toggle_auto():
-        if not current(): return
-        state["auto"]=not state["auto"]
-        auto_btn.configure(text="■ Dừng" if state["auto"] else "▶ Tự chạy")
-        if state["auto"]:
-            if state["step"]==6: set_step(0)
-            auto_tick()
-
-    def auto_tick():
-        if not state["auto"]: return
-        if state["step"]>=6:
-            state["auto"]=False
-            auto_btn.configure(text="▶ Tự chạy")
-            return
-        go_step(1);root.after(1300,auto_tick)
-
-    def render_step():
-        result=current()
-        for i,btn in enumerate(step_buttons):
-            btn.configure(style="Primary.TButton" if i==state["step"] else "TButton")
-        if not result:
-            step_title.set("Chưa huấn luyện")
-            content="Chọn dữ liệu và chạy thuật toán."
+    def _update_play_btn(self):
+        if self.is_playing:
+            self.btn_play.configure(text="⏸ Tạm dừng", bg="#d97706", fg="white")
         else:
-            manual=result["mode"]=="manual"
-            step_names=STEP_NAMES if manual else ["1. Khởi tạo","2. Fit","3. Xác suất","4. Loss","5. Tham số","6. Kiểm định","7. Kết quả Test"]
-            for btn,name in zip(step_buttons,step_names):btn.configure(text=name)
-            trace_spin.configure(state="normal" if manual else "disabled",to=result.get("epochs",1))
-            try: epoch=int(trace_epoch.get())
-            except ValueError: epoch=1
-            if manual:
-                epoch=max(1,min(epoch,result["epochs"]));trace_epoch.set(str(epoch))
-            step_title_text,content=detail_for(result,epoch,state["step"])
-            step_title.set(step_title_text)
-        detail.configure(state="normal")
-        detail.delete("1.0","end");detail.insert("1.0",content)
-        detail.configure(state="disabled")
+            self.btn_play.configure(text="▶ Tự chạy", bg="#16a34a", fg="white")
 
-    def render_predictions():
-        clear(prediction_table)
-        result=current()
-        if not result:
-            pred_summary.set("Chưa có kết quả Test.");return
-        t=result["test"]
-        predictions = t["Kết quả dự đoán"]
-        pred_summary.set(
-            f"Tổng số mẫu: {t['Tổng số mẫu kiểm tra']} | "
-            f"Đúng: {t['Số mẫu dự đoán đúng']} | "
-            f"Sai: {t['Số mẫu dự đoán sai']} | "
-            f"Độ chính xác: {t['Độ chính xác']:.2%}"
+    def toggle_play(self):
+        if self.val_bundle is None:
+            return
+        if self.is_playing:
+            self.is_playing = False
+            self._stop_timer()
+            self._update_play_btn()
+        else:
+            self.is_playing = True
+            self._update_play_btn()
+            if self.current_step >= len(STEP_LABELS) - 1:
+                self.go_to_step(0, pause=False)
+            else:
+                self._schedule_next()
+
+    def prev_step(self):
+        if self.val_bundle is not None and self.current_step > 0:
+            self.go_to_step(self.current_step - 1, pause=True)
+
+    def next_step(self):
+        if self.val_bundle is not None and self.current_step < len(STEP_LABELS) - 1:
+            self.go_to_step(self.current_step + 1, pause=True)
+
+    def _schedule_next(self):
+        self._stop_timer()
+        if not self.is_playing:
+            return
+        if self.current_step < len(STEP_LABELS) - 1:
+            self.after_id = self.after(1400, lambda: self.go_to_step(self.current_step + 1, pause=False))
+        else:
+            self.is_playing = False
+            self._update_play_btn()
+
+    def go_to_step(self, step_idx: int, pause: bool = True):
+        if self.val_bundle is None:
+            return
+        if pause:
+            self.is_playing = False
+            self._stop_timer()
+            self._update_play_btn()
+
+        self.current_step = step_idx
+        for i, b in enumerate(self.step_btns):
+            if i == step_idx:
+                b.configure(bg="#2563eb", fg="white", font=("Segoe UI", 9, "bold"))
+            else:
+                b.configure(bg="white", fg="#334155", font=("Segoe UI", 9))
+
+        self.btn_prev.configure(state="normal" if step_idx > 0 else "disabled")
+        self.btn_next.configure(state="normal" if step_idx < len(STEP_LABELS) - 1 else "disabled")
+
+        if step_idx == 0:
+            self._render_train_loss_step()
+        elif step_idx == 1:
+            self._render_weights_step()
+        elif step_idx == 2:
+            self._render_sigmoid_val_step()
+        elif 3 <= step_idx <= 5:
+            self._render_val_sample_step(step_idx - 3)
+        else:
+            self._render_final_test_step()
+
+        if self.is_playing:
+            self._schedule_next()
+
+    def _make_step_layout(self, fig: Figure, step_title: str, info_text: str):
+        self._clear_body()
+
+        left = tk.Frame(self.body, bg="white", highlightbackground="#e2e8f0", highlightthickness=1)
+        left.pack(side="left", fill="both", expand=True, padx=(0, 12))
+
+        canvas = FigureCanvasTkAgg(fig, master=left)
+        canvas.draw()
+        canvas.get_tk_widget().pack(fill="both", expand=True, padx=8, pady=8)
+
+        right = tk.Frame(self.body, bg="white", width=380, highlightbackground="#e2e8f0", highlightthickness=1)
+        right.pack(side="right", fill="y")
+        right.pack_propagate(False)
+
+        tk.Label(
+            right, text=step_title, bg="#f8fafc", fg="#0f172a",
+            font=("Segoe UI", 11, "bold"), anchor="w", padx=14, pady=10,
+        ).pack(fill="x")
+        tk.Frame(right, bg="#e2e8f0", height=1).pack(fill="x")
+
+        scroll = ttk.Scrollbar(right)
+        scroll.pack(side="right", fill="y")
+        txt = tk.Text(
+            right, font=("Consolas", 9), bg="white", fg="#1e293b",
+            relief="flat", wrap="word", padx=12, pady=10, spacing2=2,
+            yscrollcommand=scroll.set,
         )
-        for i, (y, p, pr, c) in enumerate(predictions.itertuples(index=False, name=None), 1):
-            if filter_var.get()=="Chỉ dự đoán đúng" and not c: continue
-            if filter_var.get()=="Chỉ dự đoán sai" and c: continue
-            prediction_table.insert("","end",values=(i,int(y),f"{p:.6f}",int(pr),str(bool(c))),tags=("wrong",) if not c else (("even",) if i%2==0 else ()))
+        txt.insert("1.0", info_text)
+        txt.configure(state="disabled")
+        txt.pack(side="left", fill="both", expand=True)
+        scroll.configure(command=txt.yview)
 
-    def render_compare():
-        clear(compare_table);clear(weights_table)
-        ma,sk=results.get("manual"),results.get("sklearn")
-        if ma and sk:
-            pred_manual = ma["test"]["Kết quả dự đoán"]["Nhãn dự đoán"].to_numpy()
-            pred_library = sk["test"]["Kết quả dự đoán"]["Nhãn dự đoán"].to_numpy()
-            agree = int(np.sum(pred_manual == pred_library))
-            cmp_note.set(f"Tập Test: {ma['test']['Tổng số mẫu kiểm tra']} mẫu · Khớp nhãn {agree}/{ma['test']['Tổng số mẫu kiểm tra']} mẫu. L-BFGS tối ưu Train.")
+    # Bước 1: Quá trình huấn luyện & đường Loss
+    def _render_train_loss_step(self):
+        vb = self.val_bundle
+        X_tr, y_tr = vb["data"]["train"]
+        _, y_va = vb["data"]["val"]
+
+        fig = Figure(figsize=(7.6, 5.4), dpi=100)
+        ax = fig.add_subplot(111)
+
+        if vb["mode"] == "manual":
+            h = vb["history"]
+            ax.plot(h[:, 0], h[:, 1], color="#2563eb", linewidth=2, label="Train Loss")
+            ax.plot(h[:, 0], h[:, 2], color="#ea580c", linewidth=2, label="Validation Loss")
+            be = vb["best_epoch"]
+            ax.scatter([be], [vb["val_loss"]], s=200, marker="*", color="#dc2626", zorder=5, label=f"Best Epoch = {be}")
+            ax.axvline(be, color="#dc2626", linestyle="--", alpha=0.6)
+            ax.set_title("Train Loss và Validation Loss qua các Epoch", fontsize=11, fontweight="bold")
+            ax.set_xlabel("Epoch")
+            ax.set_ylabel("Binary Cross-Entropy Loss")
+            ax.legend(fontsize=9)
+            ax.grid(alpha=0.25)
+
+            e1 = vb["epoch1_trace"]
+            info = (
+                f"Dữ liệu : {vb['dataset_label']}\n"
+                f"Tập Train: {len(y_tr)} mẫu, {X_tr.shape[1]} đặc trưng\n"
+                f"Tập Val  : {len(y_va)} mẫu\n"
+                f"LR = {vb['learning_rate']} | Epochs = {vb['epochs']}\n\n"
+                f"5 bước trong mỗi Epoch:\n"
+                f"  1. Khởi tạo w = 0, b = 0\n"
+                f"  2. z = X @ w + b, y_hat = sigmoid(z)\n"
+                f"  3. Loss = BCE(y, y_hat)\n"
+                f"  4. dw = X.T @ (y_hat - y) / m, db = mean(y_hat - y)\n"
+                f"  5. w = w - lr * dw, b = b - lr * db\n\n"
+                f"Minh họa Epoch 1:\n"
+                f"  Train Loss = {e1['loss']:.6f}\n"
+                f"  db = {e1['db']:.6f} -> b mới = {e1['new_b']:.6f}\n"
+                f"  Val Loss = {e1['val_loss']:.6f}\n\n"
+                f"Chọn mô hình có Val Loss thấp nhất:\n"
+                f"  Best Epoch = {be}\n"
+                f"  Train Loss = {vb['train_loss']:.4f}\n"
+                f"  Val Loss   = {vb['val_loss']:.4f}\n"
+                f"  Val Acc    = {vb['val_acc']:.2f}%"
+            )
         else:
-            cmp_note.set("Chạy cả hai thuật toán để so sánh.")
-        def get(r,split,key,fmt):
-            if not r:return "—"
-            return fmt.format(r[split][key])
-        specs=[("Loss Validation","val","loss","{:.6f}"),("Validation Accuracy","val","accuracy","{:.2%}"),
-               ("Loss Test","test","Loss Test","{:.6f}"),("Test Accuracy","test","Độ chính xác","{:.2%}"),
-               ("Precision lớp 1","test","precision","{:.2%}"),("Recall lớp 1","test","recall","{:.2%}"),
-               ("F1-score lớp 1","test","f1","{:.2%}")]
-        compare_table.insert("","end",values=("Số vòng lặp",ma["epochs"] if ma else "—",sk["iterations"] if sk else "—"))
-        compare_table.insert("","end",values=("Epoch dùng Test",ma["selected_epoch"] if ma else "—","Mô hình sau fit" if sk else "—"),tags=("even",))
-        for i,(label,split,key,fmt) in enumerate(specs):
-            compare_table.insert("","end",values=(label,get(ma,split,key,fmt),get(sk,split,key,fmt)),tags=("even",) if i%2==1 else ())
-        r=ma or sk
-        if r:
-            for i,f in enumerate(r["features"]+["bias"]):
-                def fmtval(m):
-                    if not m:return "—"
-                    return f"{m['b'] if f=='bias' else m['w'][i]:.6f}"
-                weights_table.insert("","end",values=(f,fmtval(ma),fmtval(sk)),tags=("even",) if i%2 else ())
+            bars = ax.bar(["Train Loss", "Validation Loss"], [vb["train_loss"], vb["val_loss"]], color=["#2563eb", "#ea580c"], width=0.45)
+            for bar in bars:
+                h_val = bar.get_height()
+                ax.text(bar.get_x() + bar.get_width() / 2, h_val + 0.012, f"{h_val:.4f}", ha="center", fontsize=10, fontweight="bold")
+            ax.set_ylim(0, max(vb["train_loss"], vb["val_loss"]) * 1.25)
+            ax.set_ylabel("Binary Cross-Entropy Loss")
+            ax.set_title(f"Loss sau khi tối ưu bằng L-BFGS ({vb['iterations']} vòng)", fontsize=11, fontweight="bold")
+            ax.grid(axis="y", alpha=0.25)
 
-    def refresh():
-        result=current()
-        if result:
-            t,v=result["test"],result["val"]
-            card_values=[(f"{v['accuracy']:.2%}",f"Loss: {v['loss']:.6f}"),(f"{t['Độ chính xác']:.2%}",f"Đúng {t['Số mẫu dự đoán đúng']}/{t['Tổng số mẫu kiểm tra']} mẫu"),
-                         (f"{t['f1']:.2%}",f"Precision {t['precision']:.1%} | Recall {t['recall']:.1%}")]
-            for (w2,d),(value,desc) in zip(card_labels,card_values):w2.configure(text=value);d.configure(text=desc)
-            context_note.set(f"Epoch dùng Test: {result['selected_epoch']} / {result['epochs']}" if result["mode"]=="manual" else f"L-BFGS: {result['iterations']} vòng tối ưu, không có lịch sử epoch")
-            draw_charts(figure,result)
-            canvas.draw_idle()
-        else:
-            for v,d in card_labels:v.configure(text="—");d.configure(text="Chưa huấn luyện")
-            context_note.set("Chưa huấn luyện.")
-            figure.clear()
-            ax=figure.add_subplot(111);ax.axis("off");ax.text(.5,.5,"Chưa có kết quả.",ha="center",va="center",transform=ax.transAxes)
-            canvas.draw_idle()
-        render_step();render_predictions();render_compare()
+            info = (
+                f"Dữ liệu : {vb['dataset_label']}\n"
+                f"Tập Train: {len(y_tr)} mẫu, {X_tr.shape[1]} đặc trưng\n"
+                f"Tập Val  : {len(y_va)} mẫu\n\n"
+                f"Dùng LogisticRegression(solver='lbfgs') của scikit-learn "
+                f"để tối ưu trực tiếp trọng số w và bias b trên tập Train.\n\n"
+                f"Số vòng lặp hội tụ: {vb['iterations']}\n"
+                f"Train Loss : {vb['train_loss']:.4f}\n"
+                f"Val Loss   : {vb['val_loss']:.4f}\n"
+                f"Val Acc    : {vb['val_acc']:.2f}%\n"
+                f"Thời gian  : {vb['train_ms']:.1f} ms"
+            )
 
-    refresh()
-    root.after(100,poll)
-    root.mainloop()
+        fig.tight_layout()
+        self._make_step_layout(fig, "Bước 1: Huấn luyện & Theo dõi Loss", info)
 
+    # Bước 2: Trọng số w và bias b
+    def _render_weights_step(self):
+        vb = self.val_bundle
+        feats = vb["features"]
+        w = vb["w"]
+        order = np.argsort(w)
+        sorted_feats = [feats[i] for i in order]
+        sorted_w = w[order]
 
-def self_test(data_dir, suffix):
-    data, features=load_data(data_dir,suffix)
-    a=add_display_metrics(train_manual(data,features,.1,1000,True))
-    b=add_display_metrics(train_library(data,features,1000))
-    for r in (a,b):
-        t=r["test"]
-        predictions = t["Kết quả dự đoán"]
-        assert list(predictions.columns) == [
-            "Nhãn thực tế", "Xác suất mua hàng", "Nhãn dự đoán", "Dự đoán đúng"
+        fig = Figure(figsize=(7.6, 5.4), dpi=100)
+        ax = fig.add_subplot(111)
+        colors = ["#16a34a" if val >= 0 else "#dc2626" for val in sorted_w]
+        bars = ax.barh(sorted_feats, sorted_w, color=colors)
+        ax.axvline(0, color="#334155", linewidth=1)
+        for bar, val in zip(bars, sorted_w):
+            offset = 0.03 if val >= 0 else -0.03
+            ax.text(val + offset, bar.get_y() + bar.get_height() / 2, f"{val:.3f}", va="center", ha="left" if val >= 0 else "right", fontsize=8.5)
+        ax.set_title(f"Trọng số w của các đặc trưng (bias b = {vb['b']:.4f})", fontsize=11, fontweight="bold")
+        ax.set_xlabel("Giá trị trọng số w")
+        ax.grid(axis="x", alpha=0.25)
+        fig.tight_layout()
+
+        lines = [
+            f"Mô hình: {vb['mode_name']}",
+            f"Bias b = {vb['b']:.6f}\n",
+            "Danh sách trọng số w (sắp theo độ lớn):",
         ]
-        assert t["cm"].sum() == t["Tổng số mẫu kiểm tra"] == len(predictions)
-        assert predictions["Dự đoán đúng"].sum() == t["Số mẫu dự đoán đúng"]
-        assert t["Số mẫu dự đoán đúng"] + t["Số mẫu dự đoán sai"] == len(predictions)
-        for step in range(7):
-            title,body=detail_for(r,1,step)
-            assert title and body
-        from matplotlib.figure import Figure
-        from matplotlib.backends.backend_agg import FigureCanvasAgg
-        fig=Figure(figsize=(10,5))
-        draw_charts(fig,r);FigureCanvasAgg(fig).draw()
-        print(f"{NAMES[r['mode']]}: Loss Validation {r['val']['loss']:.6f}; Test Accuracy {t['Độ chính xác']:.2%}; đúng {t['Số mẫu dự đoán đúng']}/{t['Tổng số mẫu kiểm tra']}")
-    print(f"Epoch thủ công được chọn: {a['selected_epoch']}; sklearn: {b['iterations']} vòng.")
-    print("Kiểm thử dữ liệu, hai thuật toán, nội dung các bước và biểu đồ: thành công.")
+        for idx in np.argsort(np.abs(w))[::-1]:
+            lines.append(f"  {feats[idx]:<20s}: {w[idx]: .6f}")
+        lines.append("\nÝ nghĩa dấu trọng số:")
+        lines.append("w > 0: tăng xác suất khách mua hàng (1)")
+        lines.append("w < 0: giảm xác suất khách mua hàng (0)")
+        self._make_step_layout(fig, "Bước 2: Trọng số w và Bias b", "\n".join(lines))
+
+    # Bước 3: Đường cong Sigmoid trên tập Validation
+    def _render_sigmoid_val_step(self):
+        vb = self.val_bundle
+        _, y_va = vb["data"]["val"]
+        z_va = vb["val_z"]
+        p_va = vb["val_prob"]
+        pred_va = vb["val_pred"]
+
+        fig = Figure(figsize=(7.6, 5.4), dpi=100)
+        ax = fig.add_subplot(111)
+        z_grid = np.linspace(min(z_va.min(), -5) - 0.5, max(z_va.max(), 5) + 0.5, 250)
+        ax.plot(z_grid, lrm.sigmoid(z_grid), color="#334155", linewidth=2, label="Hàm Sigmoid")
+        ax.axhline(0.5, color="#dc2626", linestyle="--", linewidth=1.2, label="Ngưỡng 0.5")
+        ax.axvline(0.0, color="#94a3b8", linestyle=":", linewidth=1.2)
+        ax.scatter(z_va[y_va == 0], p_va[y_va == 0], c="#2563eb", alpha=0.55, s=26, label="Val thực tế: 0")
+        ax.scatter(z_va[y_va == 1], p_va[y_va == 1], c="#16a34a", alpha=0.55, s=26, label="Val thực tế: 1")
+        ax.set_title("Đường cong Sigmoid và phân bố tập Validation", fontsize=11, fontweight="bold")
+        ax.set_xlabel("z = X @ w + b")
+        ax.set_ylabel("Xác suất P(Có mua = 1)")
+        ax.legend(fontsize=8.5)
+        ax.grid(alpha=0.25)
+        fig.tight_layout()
+
+        n_ok = int((pred_va == y_va).sum())
+        info = (
+            f"Đánh giá tập Validation ({len(y_va)} mẫu):\n\n"
+            f"Quy tắc phân loại:\n"
+            f"  P(1) = 1 / (1 + exp(-z))\n"
+            f"  Nếu P(1) >= 0.5 (tức z >= 0) -> Dự đoán 1 (Có mua)\n"
+            f"  Nếu P(1) <  0.5 (tức z <  0) -> Dự đoán 0 (Không mua)\n\n"
+            f"Kết quả trên tập Validation:\n"
+            f"  Val Loss     : {vb['val_loss']:.4f}\n"
+            f"  Val Accuracy : {vb['val_acc']:.2f}%\n"
+            f"  Dự đoán đúng : {n_ok}/{len(y_va)} mẫu\n"
+            f"  Khoảng z_val : [{z_va.min():.2f}, {z_va.max():.2f}]"
+        )
+        self._make_step_layout(fig, "Bước 3: Hàm Sigmoid trên Validation", info)
+
+    # Bước 4..6: Chi tiết tính z và Sigmoid cho 3 mẫu Validation
+    def _render_val_sample_step(self, demo_idx: int):
+        vb = self.val_bundle
+        tr = vb["demo_traces"][demo_idx]
+        feats = vb["features"]
+        contribs = tr["contribs"]
+        ok = tr["pred"] == tr["actual"]
+
+        fig = Figure(figsize=(7.6, 5.4), dpi=100)
+        ax1 = fig.add_subplot(211)
+        ax2 = fig.add_subplot(212)
+
+        # Biểu đồ trên: đóng góp w_j * x_j của từng đặc trưng + bias b
+        labels = list(feats) + ["bias (b)"]
+        vals = list(contribs) + [vb["b"]]
+        cols = ["#16a34a" if v >= 0 else "#dc2626" for v in vals]
+        ax1.barh(labels, vals, color=cols)
+        ax1.axvline(0, color="#334155", linewidth=1)
+        ax1.set_title(
+            f"Mẫu Val #{tr['val_idx'] + 1}: Tổng z = {tr['z']:.3f} -> P(1) = {tr['prob_1']*100:.1f}% ({'Đúng' if ok else 'Sai'})",
+            fontsize=10,
+            fontweight="bold",
+            color="#15803d" if ok else "#b91c1c",
+        )
+        ax1.set_xlabel("Đóng góp vào z (w_j * x_j)")
+        ax1.tick_params(axis="y", labelsize=8)
+        ax1.grid(axis="x", alpha=0.25)
+
+        # Biểu đồ dưới: đặt điểm mẫu lên đường cong Sigmoid
+        z_lim = max(5.0, abs(tr["z"]) + 1.5)
+        z_grid = np.linspace(-z_lim, z_lim, 200)
+        ax2.plot(z_grid, lrm.sigmoid(z_grid), color="#334155", linewidth=2)
+        ax2.axhline(0.5, color="#dc2626", linestyle="--", linewidth=1.1)
+        ax2.scatter([tr["z"]], [tr["prob_1"]], s=180, marker="*", color="#dc2626", zorder=5, label=f"Val #{tr['val_idx'] + 1} (z={tr['z']:.2f})")
+        ax2.set_xlabel("z")
+        ax2.set_ylabel("P(1)")
+        ax2.legend(fontsize=8.5)
+        ax2.grid(alpha=0.25)
+        fig.tight_layout()
+
+        lines = [
+            f"Mẫu Validation #{tr['val_idx'] + 1}\n",
+            "Chi tiết z = sum(w_j * x_j) + b:",
+        ]
+        for fname, xv, wv, cv in zip(feats, tr["x"], vb["w"], contribs):
+            lines.append(f"  {fname:<18s}: {xv: .2f} * {wv: .2f} = {cv: .3f}")
+        lines.extend([
+            f"  {'bias (b)':<18s}: {vb['b']: .3f}",
+            f"\nTổng z   = {tr['z']:.4f}",
+            f"P(1)     = sigmoid({tr['z']:.4f}) = {tr['prob_1']:.4f} ({tr['prob_1']*100:.1f}%)",
+            f"Dự đoán  : {lrm.CLASS_NAMES[tr['pred']]}",
+            f"Thực tế  : {lrm.CLASS_NAMES[tr['actual']]}",
+            f"Kết quả  : {'Đúng' if ok else 'Sai'}",
+        ])
+        self._make_step_layout(fig, f"Bước {demo_idx + 4}: Xem thử mẫu Val #{tr['val_idx'] + 1}", "\n".join(lines))
+
+    # Bước 7: Đánh giá trên tập Test đúng 1 lần duy nhất
+    def _render_final_test_step(self):
+        vb = self.val_bundle
+        _, y_test = vb["data"]["test"]
+        te = lrm.evaluate_test_once(vb)
+        match_rate = lrm.get_match_rate(vb["dataset_key"], vb["learning_rate"], vb["epochs"])
+        self._clear_body()
+
+        cards = tk.Frame(self.body, bg="#f8fafc")
+        cards.pack(fill="x", pady=(0, 10))
+        for i in range(4):
+            cards.columnconfigure(i, weight=1)
+
+        match_val = f"{match_rate:.2f}%" if match_rate is not None else "Chưa chạy bản kia"
+        other = "sklearn" if vb["mode"] == "manual" else "tự cài"
+        sub_val = f"Best Epoch = {vb['best_epoch']}, Loss = {vb['val_loss']:.4f}" if vb["mode"] == "manual" else f"L-BFGS {vb['iterations']} vòng, Loss = {vb['val_loss']:.4f}"
+        kpis = [
+            ("Val Accuracy", f"{vb['val_acc']:.2f}%", sub_val, "#2563eb"),
+            ("Test Accuracy", f"{te['test_acc']:.2f}%", f"Đúng {int((te['pred_test'] == y_test).sum())}/{len(y_test)} mẫu | Loss {te['test_loss']:.4f}", "#16a34a"),
+            ("F1-Score (lớp 1)", f"{te['f1']:.2f}%", f"Precision {te['precision']:.1f}% | Recall {te['recall']:.1f}%", "#7c3aed"),
+            (f"Khớp với {other}", match_val, f"Test: {te['test_ms']:.1f} ms | Train: {vb['train_ms']:.1f} ms", "#0f766e"),
+        ]
+        for i, (t, v, s, c) in enumerate(kpis):
+            card = tk.Frame(cards, bg="white", padx=14, pady=10, highlightbackground="#e2e8f0", highlightthickness=1)
+            card.grid(row=0, column=i, sticky="nsew", padx=(0 if i == 0 else 8, 0))
+            tk.Label(card, text=t, bg="white", fg="#64748b", font=("Segoe UI", 9)).pack(anchor="w")
+            tk.Label(card, text=v, bg="white", fg=c, font=("Segoe UI", 16, "bold")).pack(anchor="w", pady=2)
+            tk.Label(card, text=s, bg="white", fg="#475569", font=("Segoe UI", 8)).pack(anchor="w")
+
+        nb = ttk.Notebook(self.body)
+        nb.pack(fill="both", expand=True)
+
+        tab1 = tk.Frame(nb, bg="white")
+        tab2 = tk.Frame(nb, bg="white")
+        tab3 = tk.Frame(nb, bg="white")
+        tab4 = tk.Frame(nb, bg="white")
+        nb.add(tab1, text="  Biểu đồ & Confusion Matrix  ")
+        nb.add(tab2, text="  Báo cáo & 10 mẫu Test  ")
+        nb.add(tab3, text="  Trọng số w, b  ")
+        nb.add(tab4, text="  So sánh 3 bộ dữ liệu  ")
+
+        # Tab 1: Loss & Confusion Matrix
+        fig = Figure(figsize=(11, 4.3), dpi=100)
+        ax1 = fig.add_subplot(121)
+        if vb["mode"] == "manual":
+            h = vb["history"]
+            ax1.plot(h[:, 0], h[:, 1], color="#2563eb", label="Train Loss")
+            ax1.plot(h[:, 0], h[:, 2], color="#ea580c", label="Val Loss")
+            ax1.scatter([vb["best_epoch"]], [vb["val_loss"]], s=180, marker="*", color="#dc2626", zorder=5, label=f"Best Epoch={vb['best_epoch']}")
+            ax1.set_title("Loss theo Epoch", fontsize=11, fontweight="bold")
+            ax1.set_xlabel("Epoch")
+            ax1.legend(fontsize=8.5)
+        else:
+            bars = ax1.bar(["Train", "Validation", "Test"], [vb["train_loss"], vb["val_loss"], te["test_loss"]], color=["#2563eb", "#ea580c", "#16a34a"], width=0.5)
+            for bar in bars:
+                hv = bar.get_height()
+                ax1.text(bar.get_x() + bar.get_width() / 2, hv + 0.01, f"{hv:.4f}", ha="center", fontsize=9)
+            ax1.set_ylim(0, max(vb["train_loss"], vb["val_loss"], te["test_loss"]) * 1.22)
+            ax1.set_title("Binary Cross-Entropy Loss", fontsize=11, fontweight="bold")
+        ax1.set_ylabel("Loss")
+        ax1.grid(alpha=0.25)
+
+        ax2 = fig.add_subplot(122)
+        cm = te["cm"]
+        im = ax2.imshow(cm, cmap="Blues")
+        ax2.set_xticks([0, 1])
+        ax2.set_yticks([0, 1])
+        ax2.set_xticklabels(lrm.CLASS_NAMES)
+        ax2.set_yticklabels(lrm.CLASS_NAMES)
+        ax2.set_xlabel("Dự đoán")
+        ax2.set_ylabel("Thực tế")
+        ax2.set_title("Confusion Matrix - Test", fontsize=11, fontweight="bold")
+        for r in range(2):
+            for c_i in range(2):
+                ax2.text(
+                    c_i, r, str(cm[r, c_i]),
+                    ha="center", va="center", fontsize=13, fontweight="bold",
+                    color="white" if cm[r, c_i] > cm.max() / 2 else "black",
+                )
+        fig.colorbar(im, ax=ax2, fraction=0.046, pad=0.04)
+        fig.tight_layout()
+
+        canvas = FigureCanvasTkAgg(fig, master=tab1)
+        canvas.draw()
+        canvas.get_tk_widget().pack(fill="both", expand=True, padx=10, pady=8)
+
+        # Tab 2: Classification Report + 10 mẫu Test
+        left2 = tk.Frame(tab2, bg="white", padx=12, pady=10)
+        left2.pack(side="left", fill="both", expand=True)
+        right2 = tk.Frame(tab2, bg="white", padx=12, pady=10)
+        right2.pack(side="right", fill="both", expand=True)
+
+        tk.Label(left2, text="Classification Report (Tập Test)", bg="white", fg="#0f172a", font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 6))
+        tn, fp, fn, tp = cm.ravel()
+        rep_txt = tk.Text(left2, font=("Consolas", 9), bg="#f8fafc", fg="#0f172a", relief="flat", padx=10, pady=10)
+        rep_txt.insert(
+            "1.0",
+            f"Mô hình : {vb['mode_name']}\n"
+            f"Dữ liệu : {vb['dataset_label']} ({len(vb['features'])} đặc trưng)\n"
+            f"TN = {tn}, FP = {fp}, FN = {fn}, TP = {tp}\n\n"
+            f"{te['report']}",
+        )
+        rep_txt.configure(state="disabled")
+        rep_txt.pack(fill="both", expand=True)
+
+        tk.Label(right2, text="10 mẫu Test đầu tiên", bg="white", fg="#0f172a", font=("Segoe UI", 10, "bold")).pack(anchor="w", pady=(0, 6))
+        cols10 = ["STT", "Thực tế", "Dự đoán", "P(Có mua)", "Khớp"]
+        t10 = ttk.Treeview(right2, columns=cols10, show="headings", height=11)
+        for c_name in cols10:
+            t10.heading(c_name, text=c_name)
+            t10.column(c_name, width=92, anchor="center")
+        for i in range(min(10, len(y_test))):
+            act = int(y_test[i])
+            prd = int(te["pred_test"][i])
+            prb = float(te["prob_test"][i])
+            t10.insert("", "end", values=[i + 1, lrm.CLASS_NAMES[act], lrm.CLASS_NAMES[prd], f"{prb * 100:.1f}%", "Đúng" if act == prd else "Sai"])
+        t10.pack(fill="both", expand=True)
+
+        # Tab 3: Bảng trọng số w, b
+        self._build_weights_tab(tab3)
+
+        # Tab 4: So sánh 3 bộ dữ liệu
+        self._build_compare_tab(tab4)
+
+    def _build_weights_tab(self, parent):
+        vb = self.val_bundle
+        other_mode = "sklearn" if vb["mode"] == "manual" else "manual"
+        other_key = (other_mode, vb["dataset_key"], round(float(vb["learning_rate"]), 6), int(vb["epochs"]))
+        other_vb = self.val_cache.get(other_key)
+
+        cols = ["Đặc trưng", "w / b (Tự cài)", "w / b (Sklearn)"]
+        tv = ttk.Treeview(parent, columns=cols, show="headings")
+        for c_name in cols:
+            tv.heading(c_name, text=c_name)
+            tv.column(c_name, width=220 if c_name == "Đặc trưng" else 160, anchor="w" if c_name == "Đặc trưng" else "center")
+
+        man_vb = vb if vb["mode"] == "manual" else other_vb
+        sk_vb = vb if vb["mode"] == "sklearn" else other_vb
+
+        for i, fname in enumerate(vb["features"]):
+            v_man = f"{man_vb['w'][i]:.6f}" if man_vb is not None else "—"
+            v_sk = f"{sk_vb['w'][i]:.6f}" if sk_vb is not None else "—"
+            tv.insert("", "end", values=[fname, v_man, v_sk])
+        tv.insert("", "end", values=[
+            "bias (b)",
+            f"{man_vb['b']:.6f}" if man_vb is not None else "—",
+            f"{sk_vb['b']:.6f}" if sk_vb is not None else "—",
+        ])
+        tv.pack(fill="both", expand=True, padx=12, pady=10)
+
+    def _build_compare_tab(self, parent):
+        for w in parent.winfo_children():
+            w.destroy()
+
+        if self.compare_df is None:
+            wrap = tk.Frame(parent, bg="white")
+            wrap.place(relx=0.5, rely=0.45, anchor="center")
+            tk.Label(
+                wrap,
+                text="Bấm nút bên dưới để so sánh Logistic Regression trên 3 bộ dữ liệu (FE, Gốc, PCA).",
+                bg="white", fg="#475569", font=("Segoe UI", 10),
+            ).pack(pady=(0, 10))
+            tk.Button(
+                wrap,
+                text="So sánh 3 bộ dữ liệu",
+                command=lambda: self._load_compare_and_render(parent),
+                bg="#2563eb", fg="white", relief="flat",
+                padx=14, pady=8, font=("Segoe UI", 9, "bold"), cursor="hand2",
+            ).pack()
+            return
+
+        df_c = self.compare_df
+        top4 = tk.Frame(parent, bg="white", padx=12, pady=8)
+        top4.pack(fill="x")
+        cols_c = list(df_c.columns)
+        tc = ttk.Treeview(top4, columns=cols_c, show="headings", height=4)
+        for c_name in cols_c:
+            tc.heading(c_name, text=c_name)
+            tc.column(c_name, width=190 if c_name == "Bộ dữ liệu" else 110, anchor="center")
+        for row in df_c.itertuples(index=False):
+            tc.insert("", "end", values=list(row))
+        tc.pack(fill="x")
+
+        fig_c = Figure(figsize=(10, 3.0), dpi=100)
+        ax_c = fig_c.add_subplot(111)
+        x = np.arange(len(df_c))
+        w = 0.25
+        for offset, col_name, color in [
+            (-w, "Val Acc (%)", "#60a5fa"),
+            (0, "Tự cài Test Acc (%)", "#2563eb"),
+            (w, "F1-Score (%)", "#16a34a"),
+        ]:
+            bars = ax_c.bar(x + offset, df_c[col_name], width=w, label=col_name, color=color)
+            for bar in bars:
+                hv = bar.get_height()
+                ax_c.text(bar.get_x() + bar.get_width() / 2, hv + 1, f"{hv:.1f}%", ha="center", fontsize=8)
+        ax_c.set_xticks(x)
+        ax_c.set_xticklabels(df_c["Bộ dữ liệu"])
+        ax_c.set_ylim(0, 108)
+        ax_c.set_ylabel("Tỷ lệ (%)")
+        ax_c.legend(fontsize=8.5)
+        ax_c.grid(axis="y", alpha=0.25)
+        fig_c.tight_layout()
+
+        canvas_c = FigureCanvasTkAgg(fig_c, master=parent)
+        canvas_c.draw()
+        canvas_c.get_tk_widget().pack(fill="both", expand=True, padx=12, pady=(0, 8))
+
+    def _load_compare_and_render(self, parent):
+        lr, epochs = self._parse_params()
+        rows = []
+        for key, (label, suffix) in lrm.DATASETS.items():
+            data, feats = lrm.load_data(DATA_DIR, suffix)
+            vm = lrm.fit_and_validate_manual(data, feats, key, learning_rate=lr, epochs=epochs, n_demo=1)
+            tm = lrm.evaluate_test_once(vm)
+            vs = lrs.fit_and_validate_sklearn(data, feats, key, learning_rate=lr, epochs=epochs, n_demo=1)
+            ts = lrm.evaluate_test_once(vs)
+            match = float(np.mean(tm["pred_test"] == ts["pred_test"]) * 100)
+            rows.append({
+                "Bộ dữ liệu": label,
+                "Số chiều": len(feats),
+                "Best Epoch": vm["best_epoch"],
+                "Val Acc (%)": round(vm["val_acc"], 2),
+                "Tự cài Test Acc (%)": round(tm["test_acc"], 2),
+                "Sklearn Test Acc (%)": round(ts["test_acc"], 2),
+                "F1-Score (%)": round(tm["f1"], 2),
+                "Khớp (%)": round(match, 2),
+            })
+        self.compare_df = pd.DataFrame(rows)
+        self._build_compare_tab(parent)
 
 
 if __name__ == "__main__":
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--self-test",action="store_true")
-    parser.add_argument("--dataset-dir",type=Path,default=DATA_DIR)
-    parser.add_argument("--suffix",default="fe_scaled")
-    args=parser.parse_args()
-    if args.self_test: self_test(args.dataset_dir,args.suffix)
-    else: start_gui(args.dataset_dir)
+    app = LogisticApp()
+    app.mainloop()

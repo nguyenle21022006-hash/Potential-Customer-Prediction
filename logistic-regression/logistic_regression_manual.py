@@ -1,212 +1,219 @@
+import time
 import numpy as np
 import pandas as pd
+from sklearn.metrics import accuracy_score, classification_report, confusion_matrix, f1_score, precision_score, recall_score
 
 TARGET = "PurchaseStatus"
+CLASS_NAMES = ["Không mua (0)", "Có mua (1)"]
+
+DATASETS = {
+    "fe_scaled": ("Feature Engineering (StandardScaler)", "fe_scaled"),
+    "scaled": ("Gốc (StandardScaler)", "scaled"),
+    "pca": ("PCA (10 chiều)", "pca"),
+}
+
+_DATA_CACHE = {}
+_TEST_CACHE = {}
+
+
+def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))
+
+
+def bce_loss(y_true, y_prob):
+    p = np.clip(y_prob, 1e-15, 1.0 - 1e-15)
+    return float(-np.mean(y_true * np.log(p) + (1 - y_true) * np.log(1 - p)))
 
 
 def load_data(data_dir, suffix):
-    # ĐỌC DỮ LIỆU
+    cache_key = (str(data_dir), suffix)
+    if cache_key in _DATA_CACHE:
+        return _DATA_CACHE[cache_key]
+
     train = pd.read_csv(data_dir / f"train_{suffix}.csv")
     val = pd.read_csv(data_dir / f"val_{suffix}.csv")
     test = pd.read_csv(data_dir / f"test_{suffix}.csv")
 
     features = train.columns.drop(TARGET).tolist()
-    if set(val.columns.drop(TARGET)) != set(features):
-        raise ValueError("Đặc trưng tập Validation không khớp tập Train.")
-    if set(test.columns.drop(TARGET)) != set(features):
-        raise ValueError("Đặc trưng tập Test không khớp tập Train.")
-
     X_train = train[features].to_numpy(dtype=float)
-    y_train = train[TARGET].to_numpy(dtype=float)
-
+    y_train = train[TARGET].to_numpy(dtype=int)
     X_val = val[features].to_numpy(dtype=float)
-    y_val = val[TARGET].to_numpy(dtype=float)
-
+    y_val = val[TARGET].to_numpy(dtype=int)
     X_test = test[features].to_numpy(dtype=float)
-    y_test = test[TARGET].to_numpy(dtype=float)
-
-    # KIỂM TRA DỮ LIỆU
-    for name, X_check, y_check in (
-        ("Train", X_train, y_train),
-        ("Validation", X_val, y_val),
-        ("Test", X_test, y_test),
-    ):
-        if len(X_check) == 0 or not np.isfinite(X_check).all() or not np.isin(y_check, [0, 1]).all():
-            raise ValueError(f"Tập {name} có dữ liệu không hợp lệ.")
-        if len(np.unique(y_check)) != 2:
-            raise ValueError(f"Tập {name} phải có đủ hai lớp 0 và 1.")
+    y_test = test[TARGET].to_numpy(dtype=int)
 
     data = {
-        "train": (X_train, y_train.astype(int)),
-        "val": (X_val, y_val.astype(int)),
-        "test": (X_test, y_test.astype(int)),
+        "train": (X_train, y_train),
+        "val": (X_val, y_val),
+        "test": (X_test, y_test),
     }
+    _DATA_CACHE[cache_key] = (data, features)
     return data, features
 
 
-def train_manual(data, features, learning_rate=0.1, epochs=1000, use_best=True, progress=None):
+# Train và Validation
+def fit_and_validate_manual(data, features, dataset_key, learning_rate=0.1, epochs=1000, n_demo=3):
     X_train, y_train = data["train"]
     X_val, y_val = data["val"]
 
-    # KHAI BÁO THAM SỐ
     m, n = X_train.shape
-    if epochs < 1 or not np.isfinite(learning_rate) or learning_rate <= 0:
-        raise ValueError("Epoch phải >= 1 và Learning rate phải hữu hạn, lớn hơn 0.")
+    t0 = time.perf_counter()
 
-    # BƯỚC 1: KHỞI TẠO w, b
+    # Bước 1: khởi tạo w, b
     w = np.zeros(n)
     b = 0.0
 
     best_val_loss = float("inf")
-    best_epoch = 0
+    best_epoch = 1
     best_w = w.copy()
     best_b = b
+    best_z_val = None
     best_y_hat_val = None
     history = []
-    traces = []
+    epoch1_trace = None
 
     for epoch in range(1, epochs + 1):
-        # LƯU w, b TRƯỚC CẬP NHẬT
-        old_w = w.copy()
-        old_b = b
+        old_w, old_b = w.copy(), b
 
-        # BƯỚC 2: TÍNH XÁC SUẤT DỰ ĐOÁN
+        # Bước 2: tính z và xác suất sigmoid
         z = X_train @ w + b
-        y_hat = 1 / (1 + np.exp(-np.clip(z, -500, 500)))
+        y_hat = sigmoid(z)
 
-        # BƯỚC 3: TÍNH LOSS
-        p = np.clip(y_hat, 1e-15, 1 - 1e-15)
-        loss = -np.mean(
-            y_train * np.log(p) +
-            (1 - y_train) * np.log(1 - p)
-        )
+        # Bước 3: tính loss
+        loss = bce_loss(y_train, y_hat)
 
-        # BƯỚC 4: TÍNH ĐẠO HÀM LOSS THEO w VÀ b
+        # Bước 4: tính đạo hàm dw, db
         error = y_hat - y_train
+        dw = (X_train.T @ error) / m
+        db = float(np.mean(error))
 
-        dw = X_train.T @ error / m
-        db = np.mean(error)
-
-        # BƯỚC 5: CẬP NHẬT w, b
+        # Bước 5: cập nhật w, b
         w = w - learning_rate * dw
         b = b - learning_rate * db
 
-        # BƯỚC 6: TÍNH VALIDATION LOSS VỚI w, b TỪ BƯỚC 5
+        # Giai đoạn 2: kiểm tra loss trên Validation
         z_val = X_val @ w + b
+        y_hat_val = sigmoid(z_val)
+        val_loss = bce_loss(y_val, y_hat_val)
 
-        y_hat_val = 1 / (
-            1 + np.exp(-np.clip(z_val, -500, 500))
-        )
+        if epoch == 1:
+            epoch1_trace = {
+                "old_w": old_w, "old_b": float(old_b),
+                "z0": float(z[0]), "p0": float(y_hat[0]),
+                "loss": loss, "dw": dw.copy(), "db": db,
+                "new_w": w.copy(), "new_b": float(b),
+                "val_loss": val_loss,
+            }
 
-        p_val = np.clip(y_hat_val, 1e-15, 1 - 1e-15)
-
-        val_loss = -np.mean(
-            y_val * np.log(p_val) +
-            (1 - y_val) * np.log(1 - p_val)
-        )
-
-        if not np.isfinite(loss) or not np.isfinite(val_loss):
-            raise ValueError("Loss không hữu hạn. Hãy kiểm tra dữ liệu và Learning rate.")
-
-        # LƯU w, b TỐT NHẤT
         if val_loss < best_val_loss:
             best_val_loss = val_loss
             best_epoch = epoch
             best_w = w.copy()
-            best_b = b
+            best_b = float(b)
+            best_z_val = z_val.copy()
             best_y_hat_val = y_hat_val.copy()
 
-        # LƯU KẾT QUẢ TỪNG EPOCH
-        history.append((epoch, float(loss), float(val_loss)))
-        traces.append({
-            "old_w": old_w, "old_b": float(old_b),
-            "z0": float(z[0]), "p0": float(y_hat[0]),
-            "loss": float(loss), "dw": dw.copy(), "db": float(db),
-            "new_w": w.copy(), "new_b": float(b),
-            "zv0": float(z_val[0]), "pv0": float(y_hat_val[0]),
-            "val_loss": float(val_loss),
+        history.append((epoch, loss, val_loss))
+
+    train_ms = (time.perf_counter() - t0) * 1000
+    y_pred_val = (best_y_hat_val >= 0.5).astype(int)
+    val_acc = accuracy_score(y_val, y_pred_val) * 100
+
+    demo_traces = []
+    for i in range(min(n_demo, len(X_val))):
+        contribs = X_val[i] * best_w
+        demo_traces.append({
+            "val_idx": i,
+            "x": X_val[i].copy(),
+            "contribs": contribs,
+            "z": float(best_z_val[i]),
+            "prob_1": float(best_y_hat_val[i]),
+            "pred": int(y_pred_val[i]),
+            "actual": int(y_val[i]),
         })
 
-        if progress is not None:
-            progress(epoch, epochs, float(loss), float(val_loss))
-
-    # CHỌN w, b SAU KHI CHẠY ĐỦ EPOCH
-    if use_best:
-        w = best_w
-        b = best_b
-
-        val_loss = best_val_loss
-        y_hat_val = best_y_hat_val
-
-    selected_epoch = best_epoch if use_best else epochs
-
-    # KẾT QUẢ HUẤN LUYỆN
-    result = {
+    return {
         "mode": "manual",
+        "mode_name": "Logistic tự cài (NumPy)",
+        "dataset_key": dataset_key,
+        "dataset_label": DATASETS[dataset_key][0],
+        "data": data,
         "features": features,
-        "w": w,
-        "b": float(b),
-        "history": np.asarray(history),
-        "traces": traces,
+        "w": best_w,
+        "b": best_b,
+        "learning_rate": learning_rate,
         "epochs": epochs,
         "best_epoch": best_epoch,
-        "best_val_loss": float(best_val_loss),
-        "selected_epoch": selected_epoch,
-        "learning_rate": learning_rate,
-        "use_best": use_best,
-        "train_x0": X_train[0].copy(),
-        "train_y0": int(y_train[0]),
-        "val_x0": X_val[0].copy(),
-        "val_y0": int(y_val[0]),
+        "train_loss": float(history[best_epoch - 1][1]),
+        "val_loss": float(best_val_loss),
+        "val_acc": float(val_acc),
+        "val_z": best_z_val,
+        "val_prob": best_y_hat_val,
+        "val_pred": y_pred_val,
+        "history": np.asarray(history),
+        "epoch1_trace": epoch1_trace,
+        "demo_traces": demo_traces,
+        "train_ms": train_ms,
+        "model": None,
     }
 
-    # TÍNH VALIDATION ACCURACY TỪ XÁC SUẤT ĐÃ LƯU
-    y_pred_val = (y_hat_val >= 0.5).astype(int)
-    val_accuracy = np.mean(y_pred_val == y_val)
 
-    result["val"] = {
-        "loss": float(val_loss),
-        "accuracy": float(val_accuracy),
-        "correct": int(np.sum(y_pred_val == y_val)),
-        "n": len(y_val),
-        "actual": y_val,
-        "probability": y_hat_val,
-        "predicted": y_pred_val,
-    }
-
-    # BƯỚC 7: ĐÁNH GIÁ TẬP TEST
-    X_test, y_test = data["test"]
-
-    z_test = X_test @ w + b
-    y_hat_test = 1 / (1 + np.exp(-np.clip(z_test, -500, 500)))
-
-    y_pred_test = (y_hat_test >= 0.5).astype(int)
-
-    p_test = np.clip(y_hat_test, 1e-15, 1 - 1e-15)
-    test_loss = -np.mean(
-        y_test * np.log(p_test) +
-        (1 - y_test) * np.log(1 - p_test)
+def _test_cache_key(val_bundle):
+    return (
+        val_bundle["mode"],
+        val_bundle["dataset_key"],
+        round(float(val_bundle["learning_rate"]), 6),
+        int(val_bundle["epochs"]),
     )
 
-    test_accuracy = np.mean(y_pred_test == y_test)
-    test_correct = np.sum(y_pred_test == y_test)
 
-    # KẾT QUẢ DỰ ĐOÁN
-    predictions = pd.DataFrame({
-        "Nhãn thực tế": y_test,
-        "Xác suất mua hàng": np.round(y_hat_test, 6),
-        "Nhãn dự đoán": y_pred_test,
-        "Dự đoán đúng": y_pred_test == y_test,
-    })
+# Giai đoạn 3: test
+def evaluate_test_once(val_bundle):
+    ck = _test_cache_key(val_bundle)
+    if ck in _TEST_CACHE:
+        return _TEST_CACHE[ck]
 
-    # ĐÁNH GIÁ MÔ HÌNH
-    result["test"] = {
-        "Kết quả dự đoán": predictions,
-        "Tổng số mẫu kiểm tra": len(y_test),
-        "Số mẫu dự đoán đúng": int(test_correct),
-        "Số mẫu dự đoán sai": int(np.sum(y_pred_test != y_test)),
-        "Độ chính xác": float(test_accuracy),
-        "Loss Test": float(test_loss),
+    X_test, y_test = val_bundle["data"]["test"]
+    t0 = time.perf_counter()
+
+    if val_bundle["mode"] == "manual":
+        z_test = X_test @ val_bundle["w"] + val_bundle["b"]
+        prob_test = sigmoid(z_test)
+        pred_test = (prob_test >= 0.5).astype(int)
+    else:
+        clf = val_bundle["model"]
+        prob_test = clf.predict_proba(X_test)[:, 1]
+        pred_test = clf.predict(X_test)
+        z_test = X_test @ val_bundle["w"] + val_bundle["b"]
+
+    test_ms = (time.perf_counter() - t0) * 1000
+    res = {
+        "z_test": z_test,
+        "prob_test": prob_test,
+        "pred_test": pred_test,
+        "test_loss": bce_loss(y_test, prob_test),
+        "test_acc": accuracy_score(y_test, pred_test) * 100,
+        "precision": precision_score(y_test, pred_test, zero_division=0) * 100,
+        "recall": recall_score(y_test, pred_test, zero_division=0) * 100,
+        "f1": f1_score(y_test, pred_test, zero_division=0) * 100,
+        "cm": confusion_matrix(y_test, pred_test, labels=[0, 1]),
+        "report": classification_report(y_test, pred_test, target_names=CLASS_NAMES, digits=4, zero_division=0),
+        "test_ms": test_ms,
+        "run_count": 1,
     }
+    _TEST_CACHE[ck] = res
+    return res
 
-    return result
+
+def get_match_rate(dataset_key, learning_rate, epochs):
+    k_man = ("manual", dataset_key, round(float(learning_rate), 6), int(epochs))
+    k_sk = ("sklearn", dataset_key, round(float(learning_rate), 6), int(epochs))
+    if k_man in _TEST_CACHE and k_sk in _TEST_CACHE:
+        return float(np.mean(_TEST_CACHE[k_man]["pred_test"] == _TEST_CACHE[k_sk]["pred_test"]) * 100)
+    return None
+
+
+def train_manual(data, features, learning_rate=0.1, epochs=1000, use_best=True, progress=None):
+    vb = fit_and_validate_manual(data, features, "fe_scaled", learning_rate=learning_rate, epochs=epochs)
+    te = evaluate_test_once(vb)
+    return {"val_bundle": vb, "test_result": te}

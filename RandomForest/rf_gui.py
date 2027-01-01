@@ -11,7 +11,8 @@ from matplotlib.patches import FancyBboxPatch
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import rf_core as core
+import rf_manual as rfm
+import rf_sklearn as rfs
 
 matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
@@ -181,10 +182,10 @@ class RandomForestApp(tk.Tk):
         self.minsize(1020, 640)
         self.configure(bg="#f8fafc")
 
-        self.dataset_map = {label: key for key, (label, _) in core.DATASETS.items()}
-        self.dataset_var = tk.StringVar(value=core.DATASETS["fe"][0])
+        self.dataset_map = {label: key for key, (label, _) in rfm.DATASETS.items()}
+        self.dataset_var = tk.StringVar(value=rfm.DATASETS["fe"][0])
         self.m_var = tk.StringVar(value="3")
-        self.depth_var = tk.StringVar(value=str(core.DEFAULT_MAX_DEPTH))
+        self.depth_var = tk.StringVar(value=str(rfm.DEFAULT_MAX_DEPTH))
 
         self.val_cache = {}
         self.val_bundle = None
@@ -236,7 +237,7 @@ class RandomForestApp(tk.Tk):
         self.depth_cb = ttk.Combobox(
             top,
             textvariable=self.depth_var,
-            values=["2", "3", "4", "5", "6"],
+            values=["2", "3", "4", "5", "6", "8"],
             state="readonly",
             width=4,
             font=("Segoe UI", 9),
@@ -314,7 +315,7 @@ class RandomForestApp(tk.Tk):
 
     def _sync_m_choices(self):
         ds_key = self.dataset_map[self.dataset_var.get()]
-        data = core.load_dataset(ds_key)
+        data = rfm.load_dataset(ds_key)
         valid_m = [str(i) for i in range(1, data["n_features"])]
         self.m_cb.configure(values=valid_m)
         self.m_var.set(str(data["default_m"]))
@@ -353,9 +354,14 @@ class RandomForestApp(tk.Tk):
         depth_val = int(self.depth_var.get())
         cache_key = (mode_key, ds_key, m_val, depth_val)
         if cache_key not in self.val_cache:
-            self.val_cache[cache_key] = core.fit_and_validate(
-                mode_key, ds_key, max_features=m_val, max_depth=depth_val, n_demo=3
-            )
+            if mode_key == "manual":
+                self.val_cache[cache_key] = rfm.fit_and_validate_manual(
+                    ds_key, max_features=m_val, max_depth=depth_val, n_demo=3
+                )
+            else:
+                self.val_cache[cache_key] = rfs.fit_and_validate_sklearn(
+                    ds_key, max_features=m_val, max_depth=depth_val, n_demo=3
+                )
         self.val_bundle = self.val_cache[cache_key]
         self.selected_tree_idx = 0
         self.val_view_choice = "Biểu quyết tổng hợp"
@@ -524,7 +530,7 @@ class RandomForestApp(tk.Tk):
             ax2.set_xticklabels([_short_name(c, 10) for c in data["feature_cols"]], rotation=28, ha="right", fontsize=7.5)
             ax2.set_yticks(np.arange(n_trees))
             ax2.set_yticklabels(tree_lbls, fontsize=8)
-            ax2.set_title(f"Bước 1B: Mỗi cây chọn ngẫu nhiên m={vb['m_features']} / n={data['n_features']} thuộc tính gốc", fontsize=10, fontweight="bold")
+            ax2.set_title(f"Bước 1B: Thuộc tính được dùng trong từng cây (chọn ngẫu nhiên m={vb['m_features']} tại mỗi nút)", fontsize=10, fontweight="bold")
             for i in range(n_trees):
                 for j in range(data["n_features"]):
                     if mat[i, j] == 1:
@@ -561,9 +567,9 @@ class RandomForestApp(tk.Tk):
             f"Mô hình : {vb['mode_name']}",
             f"Dữ liệu : {data['label']}",
             f"Train   : {len(y_tr)} mẫu | Val: {len(data['y_val'])} | Test: {len(data['y_test'])}",
-            f"Cột gốc : n = {data['n_features']} | Chọn mỗi cây: m = {vb['m_features']}",
+            f"Cột gốc : n = {data['n_features']} | Mỗi nút chọn ngẫu nhiên m = {vb['m_features']}",
             f"Độ sâu  : max_depth = {vb['max_depth']} | Seed = {vb['random_state']}",
-            f"K thử   : {core.K_LIST} (số lẻ từ 3 đến 9)",
+            f"K thử   : {rfm.K_LIST} (số lẻ từ 3 đến 9)",
             f"T.gian  : train = {vb['train_ms']:.1f} ms",
             "",
             "--- Chi tiết từng cây ---",
@@ -577,7 +583,7 @@ class RandomForestApp(tk.Tk):
                 bc = t["boot_counts"]
                 lines.append(f"  Bootstrap: {b['n_unique']} duy nhất, {b['n_duplicates']} lặp, {b['n_oob']} OOB")
                 lines.append(f"  Nhãn [0,1]: {bc}")
-            lines.append(f"  m cột: {', '.join(t['feature_names'])}")
+            lines.append(f"  Cột đã dùng: {', '.join(t['feature_names'])}")
             lines.append(f"  Nút: {t['n_nodes']} | Lá: {t['n_leaves']} | Sâu thực: {t['actual_depth']}")
 
         self._make_step_layout(fig, "Bước 1: Bootstrap & chọn m thuộc tính", "\n".join(lines))
@@ -625,7 +631,7 @@ class RandomForestApp(tk.Tk):
             f"CÂY QUYẾT ĐỊNH #{idx + 1} ({in_best})",
             f"Gini gốc : {root['gini']:.4f}",
             f"Số mẫu   : {root['n_samples']} (Lớp 0: {root['counts'][0]}, Lớp 1: {root['counts'][1]})",
-            f"m cột    : {', '.join(t['feature_names'])}",
+            f"Cột dùng : {', '.join(t['feature_names'])}",
             "",
         ]
         if not root["is_leaf"]:
@@ -681,7 +687,7 @@ class RandomForestApp(tk.Tk):
         ax.set_title(f"Chọn số cây K lẻ (3..9) trên Validation ({vb['mode_name']})", fontsize=10.5, fontweight="bold")
         ax.set_xlabel("Số cây K (lẻ)")
         ax.set_ylabel("Tỷ lệ (%)")
-        ax.set_xticks(core.K_LIST)
+        ax.set_xticks(rfm.K_LIST)
         ymin = max(0, min(df_t["Val F1 (%)"].min(), df_t["Val Acc (%)"].min()) - 6)
         ymax = min(102, max(df_t["Train Acc (%)"].max(), df_t["Val Acc (%)"].max()) + 6)
         ax.set_ylim(ymin, ymax)
@@ -783,8 +789,8 @@ class RandomForestApp(tk.Tk):
 
         lines = [
             f"MẪU VALIDATION #{tr['val_idx'] + 1} (K = {best_k} cây)",
-            f"Thực tế  : {core.CLASS_NAMES[tr['actual']]}",
-            f"Dự đoán  : {core.CLASS_NAMES[tr['pred']]} ({'ĐÚNG' if ok else 'SAI'})",
+            f"Thực tế  : {rfm.CLASS_NAMES[tr['actual']]}",
+            f"Dự đoán  : {rfm.CLASS_NAMES[tr['pred']]} ({'ĐÚNG' if ok else 'SAI'})",
             f"Phiếu    : Lớp 0 = {tr['votes_0']} | Lớp 1 = {tr['votes_1']}",
             f"Tỷ lệ 1  : {tr['prob_1'] * 100:.1f}%",
             "",
@@ -813,8 +819,8 @@ class RandomForestApp(tk.Tk):
     def _render_final_test_step(self):
         vb = self.val_bundle
         data = vb["data"]
-        te = core.evaluate_test_once(vb)
-        match_rate = core.get_match_rate(
+        te = rfm.evaluate_test_once(vb)
+        match_rate = rfm.get_match_rate(
             vb["dataset_key"], vb["m_features"], vb["max_depth"], vb["random_state"]
         )
         self._clear_body()
@@ -861,7 +867,7 @@ class RandomForestApp(tk.Tk):
         ax1.set_title("Accuracy theo số cây K lẻ (3..9)", fontsize=11, fontweight="bold")
         ax1.set_xlabel("K")
         ax1.set_ylabel("Accuracy (%)")
-        ax1.set_xticks(core.K_LIST)
+        ax1.set_xticks(rfm.K_LIST)
         ax1.legend(fontsize=8.5)
         ax1.grid(alpha=0.25)
 
@@ -870,8 +876,8 @@ class RandomForestApp(tk.Tk):
         im = ax2.imshow(cm, cmap="Blues")
         ax2.set_xticks([0, 1])
         ax2.set_yticks([0, 1])
-        ax2.set_xticklabels(core.CLASS_NAMES)
-        ax2.set_yticklabels(core.CLASS_NAMES)
+        ax2.set_xticklabels(rfm.CLASS_NAMES)
+        ax2.set_yticklabels(rfm.CLASS_NAMES)
         ax2.set_xlabel("Dự đoán")
         ax2.set_ylabel("Thực tế")
         ax2.set_title(f"Confusion Matrix - Test (K={vb['best_k']})", fontsize=11, fontweight="bold")
@@ -921,18 +927,42 @@ class RandomForestApp(tk.Tk):
             act = int(data["y_test"][i])
             prd = int(te["pred_test"][i])
             prb = float(te["prob_test"][i])
-            t10.insert("", "end", values=[i + 1, core.CLASS_NAMES[act], core.CLASS_NAMES[prd], f"{prb * 100:.1f}%", "Đúng" if act == prd else "Sai"])
+            t10.insert("", "end", values=[i + 1, rfm.CLASS_NAMES[act], rfm.CLASS_NAMES[prd], f"{prb * 100:.1f}%", "Đúng" if act == prd else "Sai"])
         t10.pack(fill="both", expand=True)
 
         # Tab 4: So sánh 3 bộ dữ liệu
         self._build_compare_datasets_tab(tab4)
 
-    def _build_compare_lib_tab(self, parent):
+    def _build_compare_lib_tab(self, parent, force_run: bool = False):
         for w in parent.winfo_children():
             w.destroy()
 
         vb = self.val_bundle
-        cmp_res = core.compare_manual_vs_sklearn(
+        both_ready = (
+            rfm.get_match_rate(
+                vb["dataset_key"], vb["m_features"], vb["max_depth"], vb["random_state"]
+            )
+            is not None
+        )
+
+        if not both_ready and not force_run:
+            wrap = tk.Frame(parent, bg="white")
+            wrap.place(relx=0.5, rely=0.45, anchor="center")
+            tk.Label(
+                wrap,
+                text="Bấm nút bên dưới để chạy đối chiếu bản Tự cài và Sklearn (mỗi bản chỉ Test đúng 1 lần).",
+                bg="white", fg="#475569", font=("Segoe UI", 10),
+            ).pack(pady=(0, 10))
+            tk.Button(
+                wrap,
+                text="So sánh Thủ công vs Sklearn",
+                command=lambda: self._build_compare_lib_tab(parent, force_run=True),
+                bg="#2563eb", fg="white", relief="flat",
+                padx=14, pady=8, font=("Segoe UI", 9, "bold"), cursor="hand2",
+            ).pack()
+            return
+
+        cmp_res = rfs.compare_manual_vs_sklearn(
             vb["dataset_key"],
             max_features=vb["m_features"],
             max_depth=vb["max_depth"],
@@ -953,9 +983,8 @@ class RandomForestApp(tk.Tk):
         tv.pack(fill="x")
 
         note = (
-            f"Độ khớp dự đoán Test (Best K riêng): {cmp_res['match_rate']:.2f}%   |   "
-            f"Cùng K = {cmp_res['same_k']}: Sklearn Test Acc = {cmp_res['acc_sk_same_k']:.2f}%, Khớp = {cmp_res['match_same_k']:.2f}%\n"
-            f"Lưu ý: bản tự cài chọn m thuộc tính 1 lần cho mỗi cây; sklearn chọn ngẫu nhiên max_features=m tại mỗi nút tách."
+            f"Độ khớp dự đoán Test: {cmp_res['match_rate']:.2f}%  |  "
+            f"Cả 2 bản đều chọn ngẫu nhiên m = {vb['m_features']} thuộc tính tại mỗi nút tách (chênh lệch nhỏ do khác RNG và Hard/Soft Voting)."
         )
         tk.Label(top_box, text=note, bg="white", fg="#334155", font=("Segoe UI", 9), justify="left").pack(anchor="w", pady=(6, 0))
 
@@ -966,7 +995,7 @@ class RandomForestApp(tk.Tk):
         ax1.set_title("Validation Accuracy theo K (cùng m, depth)", fontsize=10, fontweight="bold")
         ax1.set_xlabel("K")
         ax1.set_ylabel("Accuracy (%)")
-        ax1.set_xticks(core.K_LIST)
+        ax1.set_xticks(rfm.K_LIST)
         ax1.legend(fontsize=8.5)
         ax1.grid(alpha=0.25)
 
@@ -1054,7 +1083,7 @@ class RandomForestApp(tk.Tk):
 
     def _load_compare_and_render(self, parent):
         depth_val = int(self.depth_var.get())
-        self.compare_ds_df = core.compare_all_datasets(max_depth=depth_val)
+        self.compare_ds_df = rfs.compare_all_datasets(max_depth=depth_val)
         self._build_compare_datasets_tab(parent)
 
 
