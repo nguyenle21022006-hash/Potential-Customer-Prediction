@@ -1,8 +1,12 @@
 import argparse
 from pathlib import Path
+import time
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import accuracy_score
+
+from logistic_regression_manual import DATASETS, bce_loss, sigmoid
 
 
 # KHAI BÁO THAM SỐ
@@ -276,6 +280,151 @@ def train_minibatch(
             "Độ chính xác": float(test_accuracy),
             "Loss Test": float(test_loss)
         }
+    }
+
+
+def fit_and_validate_minibatch(
+    data,
+    features,
+    dataset_key,
+    learning_rate=LEARNING_RATE,
+    epochs=EPOCHS,
+    batch_size=BATCH_SIZE,
+    patience=PATIENCE,
+    seed=SEED,
+    early_stopping=True,
+    n_demo=3,
+):
+    X_train, y_train = data["train"]
+    X_val, y_val = data["val"]
+    m, n = X_train.shape
+
+    if (
+        epochs < 1
+        or batch_size < 1
+        or patience < 1
+        or not np.isfinite(learning_rate)
+        or learning_rate <= 0
+    ):
+        raise ValueError("Epochs, Batch size, Patience và Learning rate phải lớn hơn 0.")
+
+    t0 = time.perf_counter()
+    rng = np.random.default_rng(seed)
+
+    w = np.zeros(n)
+    b = 0.0
+    best_w = w.copy()
+    best_b = b
+    best_val_loss = float("inf")
+    best_epoch = 1
+    best_z_val = None
+    best_y_hat_val = None
+
+    epochs_without_improvement = 0
+    updates = 0
+    early_stopped = False
+    history = []
+    epoch1_trace = None
+
+    for epoch in range(1, epochs + 1):
+        old_w, old_b = w.copy(), b
+        indices = rng.permutation(m)
+        total_loss = 0.0
+
+        for start in range(0, m, batch_size):
+            batch_idx = indices[start:start + batch_size]
+            X_b = X_train[batch_idx]
+            y_b = y_train[batch_idx]
+            m_b = len(y_b)
+
+            z = X_b @ w + b
+            y_hat = sigmoid(z)
+            total_loss += bce_loss(y_b, y_hat) * m_b
+
+            err = y_hat - y_b
+            dw = (X_b.T @ err) / m_b
+            db = float(np.mean(err))
+            w = w - learning_rate * dw
+            b = b - learning_rate * db
+            updates += 1
+
+        loss_train = total_loss / m
+        z_val = X_val @ w + b
+        y_hat_val = sigmoid(z_val)
+        val_loss = bce_loss(y_val, y_hat_val)
+
+        if epoch == 1:
+            epoch1_trace = {
+                "old_w": old_w,
+                "old_b": float(old_b),
+                "loss": float(loss_train),
+                "db": float(b - old_b),
+                "new_w": w.copy(),
+                "new_b": float(b),
+                "val_loss": float(val_loss),
+            }
+
+        history.append((epoch, float(loss_train), float(val_loss)))
+
+        if val_loss < best_val_loss:
+            best_val_loss = val_loss
+            best_epoch = epoch
+            best_w = w.copy()
+            best_b = float(b)
+            best_z_val = z_val.copy()
+            best_y_hat_val = y_hat_val.copy()
+            epochs_without_improvement = 0
+        else:
+            epochs_without_improvement += 1
+
+        if early_stopping and epochs_without_improvement >= patience:
+            early_stopped = True
+            break
+
+    train_ms = (time.perf_counter() - t0) * 1000
+    y_pred_val = (best_y_hat_val >= 0.5).astype(int)
+    val_acc = accuracy_score(y_val, y_pred_val) * 100
+
+    demo_traces = []
+    for i in range(min(n_demo, len(X_val))):
+        demo_traces.append({
+            "val_idx": i,
+            "x": X_val[i].copy(),
+            "contribs": X_val[i] * best_w,
+            "z": float(best_z_val[i]),
+            "prob_1": float(best_y_hat_val[i]),
+            "pred": int(y_pred_val[i]),
+            "actual": int(y_val[i]),
+        })
+
+    return {
+        "mode": "minibatch",
+        "mode_name": "Logistic Mini-batch + ES",
+        "dataset_key": dataset_key,
+        "dataset_label": DATASETS[dataset_key][0],
+        "data": data,
+        "features": features,
+        "w": best_w,
+        "b": best_b,
+        "learning_rate": learning_rate,
+        "epochs": epochs,
+        "batch_size": batch_size,
+        "patience": patience,
+        "epochs_run": epoch,
+        "updates": updates,
+        "early_stopped": early_stopped,
+        "best_epoch": best_epoch,
+        "train_loss": float(history[best_epoch - 1][1]),
+        "val_loss": float(best_val_loss),
+        "val_acc": float(val_acc),
+        "val_z": best_z_val,
+        "val_prob": best_y_hat_val,
+        "val_pred": y_pred_val,
+        "history": np.asarray(history),
+        "epoch1_trace": epoch1_trace,
+        "demo_traces": demo_traces,
+        "train_ms": train_ms,
+        "model": None,
     }
 
 

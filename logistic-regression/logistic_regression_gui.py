@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import logistic_regression_experiment as lre
 import logistic_regression_manual as lrm
 import logistic_regression_sklearn as lrs
 
@@ -46,6 +47,7 @@ class LogisticApp(tk.Tk):
         self.val_cache = {}
         self.val_bundle = None
         self.compare_df = None
+        self.method_cmp_cache = {}
         self.current_mode = None
         self.current_step = 0
         self.is_playing = False
@@ -70,19 +72,20 @@ class LogisticApp(tk.Tk):
             textvariable=self.dataset_var,
             values=list(self.dataset_map.keys()),
             state="readonly",
-            width=33,
+            width=30,
             font=("Segoe UI", 9),
-        ).pack(side="left", padx=(5, 10))
+        ).pack(side="left", padx=(5, 8))
 
         tk.Label(top, text="LR:", bg="white", fg="#475569", font=("Segoe UI", 9)).pack(side="left")
-        ttk.Entry(top, textvariable=self.lr_var, width=6, font=("Segoe UI", 9)).pack(side="left", padx=(4, 10))
+        ttk.Entry(top, textvariable=self.lr_var, width=5, font=("Segoe UI", 9)).pack(side="left", padx=(4, 8))
 
         tk.Label(top, text="Epoch:", bg="white", fg="#475569", font=("Segoe UI", 9)).pack(side="left")
-        ttk.Entry(top, textvariable=self.epoch_var, width=6, font=("Segoe UI", 9)).pack(side="left", padx=(4, 14))
+        ttk.Entry(top, textvariable=self.epoch_var, width=5, font=("Segoe UI", 9)).pack(side="left", padx=(4, 10))
 
         for mode_key, text in [
-            ("manual", "Logistic tự cài"),
-            ("sklearn", "Logistic thư viện (sklearn)"),
+            ("manual", "Full-batch"),
+            ("minibatch", "Mini-batch + ES"),
+            ("sklearn", "Thư viện (sklearn)"),
         ]:
             btn = tk.Button(
                 top,
@@ -93,12 +96,12 @@ class LogisticApp(tk.Tk):
                 activebackground="#2563eb",
                 activeforeground="white",
                 relief="flat",
-                padx=14,
+                padx=12,
                 pady=6,
                 font=("Segoe UI", 9, "bold"),
                 cursor="hand2",
             )
-            btn.pack(side="left", padx=4)
+            btn.pack(side="left", padx=3)
             self.mode_btns[mode_key] = btn
 
         nav = tk.Frame(self, bg="#f1f5f9", padx=16, pady=8)
@@ -165,9 +168,9 @@ class LogisticApp(tk.Tk):
 
         tk.Label(box, text="Logistic Regression - Dự đoán khả năng mua hàng", bg="white", fg="#0f172a", font=("Segoe UI", 13, "bold")).pack(anchor="w")
         msg = (
-            "Chọn bộ dữ liệu, Learning rate, Epoch rồi bấm Logistic tự cài hoặc Logistic thư viện để chạy.\n"
-            "Bước 1 đến 6 chạy trên Train và Validation (Loss, trọng số w/b, Sigmoid và 3 mẫu Val), bước 7 dự đoán trên tập Test.\n"
-            "Có thể bấm Trước / Tiếp hoặc chọn thẳng từng bước ở thanh trên để xem lại."
+            "Chọn bộ dữ liệu, Learning rate, Epoch rồi bấm Full-batch, Mini-batch + ES hoặc Thư viện (sklearn) để chạy.\n"
+            "Bước 1 đến 6 chạy trên Train và Validation (Loss, trọng số w/b, Sigmoid và 3 mẫu Val), bước 7 dự đoán tập Test 1 lần.\n"
+            "Ở bước 7 có tab riêng để so sánh trực tiếp Full-batch, Mini-batch + Early Stopping và Sklearn."
         )
         tk.Label(box, text=msg, bg="white", fg="#334155", font=("Segoe UI", 10), justify="left").pack(anchor="w", pady=(8, 0))
 
@@ -198,6 +201,11 @@ class LogisticApp(tk.Tk):
             data, feats = lrm.load_data(DATA_DIR, lrm.DATASETS[ds_key][1])
             if mode_key == "manual":
                 self.val_cache[cache_key] = lrm.fit_and_validate_manual(data, feats, ds_key, learning_rate=lr, epochs=epochs, n_demo=3)
+            elif mode_key == "minibatch":
+                self.val_cache[cache_key] = lre.fit_and_validate_minibatch(
+                    data, feats, ds_key, learning_rate=lr, epochs=epochs,
+                    batch_size=lre.BATCH_SIZE, patience=lre.PATIENCE, seed=lre.SEED, n_demo=3,
+                )
             else:
                 self.val_cache[cache_key] = lrs.fit_and_validate_sklearn(data, feats, ds_key, learning_rate=lr, epochs=epochs, n_demo=3)
         self.val_bundle = self.val_cache[cache_key]
@@ -324,31 +332,36 @@ class LogisticApp(tk.Tk):
         fig = Figure(figsize=(7.6, 5.4), dpi=100)
         ax = fig.add_subplot(111)
 
-        if vb["mode"] == "manual":
+        if vb["mode"] in ("manual", "minibatch"):
             h = vb["history"]
             ax.plot(h[:, 0], h[:, 1], color="#2563eb", linewidth=2, label="Train Loss")
             ax.plot(h[:, 0], h[:, 2], color="#ea580c", linewidth=2, label="Validation Loss")
             be = vb["best_epoch"]
             ax.scatter([be], [vb["val_loss"]], s=200, marker="*", color="#dc2626", zorder=5, label=f"Best Epoch = {be}")
             ax.axvline(be, color="#dc2626", linestyle="--", alpha=0.6)
-            ax.set_title("Train Loss và Validation Loss qua các Epoch", fontsize=11, fontweight="bold")
+            if vb["mode"] == "minibatch" and vb.get("early_stopped"):
+                ax.axvline(vb["epochs_run"], color="#7c3aed", linestyle=":", linewidth=1.8, label=f"Early Stop = {vb['epochs_run']}")
+            title_mode = "Mini-batch + Early Stopping" if vb["mode"] == "minibatch" else "Full-batch Gradient Descent"
+            ax.set_title(f"Train Loss và Validation Loss ({title_mode})", fontsize=11, fontweight="bold")
             ax.set_xlabel("Epoch")
             ax.set_ylabel("Binary Cross-Entropy Loss")
-            ax.legend(fontsize=9)
+            ax.legend(fontsize=8.5)
             ax.grid(alpha=0.25)
 
             e1 = vb["epoch1_trace"]
+            extra_mb = (
+                f"Batch size = {vb['batch_size']} | Patience = {vb['patience']}\n"
+                f"Epoch đã chạy = {vb['epochs_run']}/{vb['epochs']} ({'Early Stopping' if vb['early_stopped'] else 'Đủ epoch'})\n"
+                f"Tổng số lần cập nhật w, b = {vb['updates']}\n\n"
+                if vb["mode"] == "minibatch"
+                else "\n"
+            )
             info = (
                 f"Dữ liệu : {vb['dataset_label']}\n"
                 f"Tập Train: {len(y_tr)} mẫu, {X_tr.shape[1]} đặc trưng\n"
                 f"Tập Val  : {len(y_va)} mẫu\n"
-                f"LR = {vb['learning_rate']} | Epochs = {vb['epochs']}\n\n"
-                f"5 bước trong mỗi Epoch:\n"
-                f"  1. Khởi tạo w = 0, b = 0\n"
-                f"  2. z = X @ w + b, y_hat = sigmoid(z)\n"
-                f"  3. Loss = BCE(y, y_hat)\n"
-                f"  4. dw = X.T @ (y_hat - y) / m, db = mean(y_hat - y)\n"
-                f"  5. w = w - lr * dw, b = b - lr * db\n\n"
+                f"LR = {vb['learning_rate']} | Max Epochs = {vb['epochs']}\n"
+                f"{extra_mb}"
                 f"Minh họa Epoch 1:\n"
                 f"  Train Loss = {e1['loss']:.6f}\n"
                 f"  db = {e1['db']:.6f} -> b mới = {e1['new_b']:.6f}\n"
@@ -357,7 +370,8 @@ class LogisticApp(tk.Tk):
                 f"  Best Epoch = {be}\n"
                 f"  Train Loss = {vb['train_loss']:.4f}\n"
                 f"  Val Loss   = {vb['val_loss']:.4f}\n"
-                f"  Val Acc    = {vb['val_acc']:.2f}%"
+                f"  Val Acc    = {vb['val_acc']:.2f}%\n"
+                f"  Thời gian  = {vb['train_ms']:.1f} ms"
             )
         else:
             bars = ax.bar(["Train Loss", "Validation Loss"], [vb["train_loss"], vb["val_loss"]], color=["#2563eb", "#ea580c"], width=0.45)
@@ -518,7 +532,13 @@ class LogisticApp(tk.Tk):
         vb = self.val_bundle
         _, y_test = vb["data"]["test"]
         te = lrm.evaluate_test_once(vb)
-        match_rate = lrm.get_match_rate(vb["dataset_key"], vb["learning_rate"], vb["epochs"])
+        match_mode = vb["mode"] if vb["mode"] != "sklearn" else "minibatch"
+        match_bs = vb.get("batch_size", lre.BATCH_SIZE if match_mode == "minibatch" else 0)
+        match_pat = vb.get("patience", lre.PATIENCE if match_mode == "minibatch" else 0)
+        match_rate = lrm.get_match_rate(
+            vb["dataset_key"], vb["learning_rate"], vb["epochs"],
+            mode=match_mode, batch_size=match_bs, patience=match_pat,
+        )
         self._clear_body()
 
         cards = tk.Frame(self.body, bg="#f8fafc")
@@ -527,8 +547,13 @@ class LogisticApp(tk.Tk):
             cards.columnconfigure(i, weight=1)
 
         match_val = f"{match_rate:.2f}%" if match_rate is not None else "Chưa chạy bản kia"
-        other = "sklearn" if vb["mode"] == "manual" else "tự cài"
-        sub_val = f"Best Epoch = {vb['best_epoch']}, Loss = {vb['val_loss']:.4f}" if vb["mode"] == "manual" else f"L-BFGS {vb['iterations']} vòng, Loss = {vb['val_loss']:.4f}"
+        other = "sklearn" if vb["mode"] != "sklearn" else "Mini-batch"
+        if vb["mode"] == "minibatch":
+            sub_val = f"Best={vb['best_epoch']} / Stop={vb['epochs_run']} (BS={vb['batch_size']})"
+        elif vb["mode"] == "manual":
+            sub_val = f"Best Epoch = {vb['best_epoch']}, Loss = {vb['val_loss']:.4f}"
+        else:
+            sub_val = f"L-BFGS {vb['iterations']} vòng, Loss = {vb['val_loss']:.4f}"
         kpis = [
             ("Val Accuracy", f"{vb['val_acc']:.2f}%", sub_val, "#2563eb"),
             ("Test Accuracy", f"{te['test_acc']:.2f}%", f"Đúng {int((te['pred_test'] == y_test).sum())}/{len(y_test)} mẫu | Loss {te['test_loss']:.4f}", "#16a34a"),
@@ -549,20 +574,24 @@ class LogisticApp(tk.Tk):
         tab2 = tk.Frame(nb, bg="white")
         tab3 = tk.Frame(nb, bg="white")
         tab4 = tk.Frame(nb, bg="white")
+        tab5 = tk.Frame(nb, bg="white")
         nb.add(tab1, text="  Biểu đồ & Confusion Matrix  ")
         nb.add(tab2, text="  Báo cáo & 10 mẫu Test  ")
         nb.add(tab3, text="  Trọng số w, b  ")
-        nb.add(tab4, text="  So sánh 3 bộ dữ liệu  ")
+        nb.add(tab4, text="  So sánh 3 phương pháp  ")
+        nb.add(tab5, text="  So sánh 3 bộ dữ liệu  ")
 
         # Tab 1: Loss & Confusion Matrix
         fig = Figure(figsize=(11, 4.3), dpi=100)
         ax1 = fig.add_subplot(121)
-        if vb["mode"] == "manual":
+        if vb["mode"] in ("manual", "minibatch"):
             h = vb["history"]
             ax1.plot(h[:, 0], h[:, 1], color="#2563eb", label="Train Loss")
             ax1.plot(h[:, 0], h[:, 2], color="#ea580c", label="Val Loss")
             ax1.scatter([vb["best_epoch"]], [vb["val_loss"]], s=180, marker="*", color="#dc2626", zorder=5, label=f"Best Epoch={vb['best_epoch']}")
-            ax1.set_title("Loss theo Epoch", fontsize=11, fontweight="bold")
+            if vb["mode"] == "minibatch" and vb.get("early_stopped"):
+                ax1.axvline(vb["epochs_run"], color="#7c3aed", linestyle=":", linewidth=1.6, label=f"Early Stop={vb['epochs_run']}")
+            ax1.set_title(f"Loss theo Epoch ({vb['mode_name']})", fontsize=10.5, fontweight="bold")
             ax1.set_xlabel("Epoch")
             ax1.legend(fontsize=8.5)
         else:
@@ -634,34 +663,188 @@ class LogisticApp(tk.Tk):
         # Tab 3: Bảng trọng số w, b
         self._build_weights_tab(tab3)
 
-        # Tab 4: So sánh 3 bộ dữ liệu
-        self._build_compare_tab(tab4)
+        # Tab 4: So sánh Full-batch vs Mini-batch + ES vs Sklearn
+        self._build_method_compare_tab(tab4)
+
+        # Tab 5: So sánh 3 bộ dữ liệu
+        self._build_compare_tab(tab5)
 
     def _build_weights_tab(self, parent):
         vb = self.val_bundle
-        other_mode = "sklearn" if vb["mode"] == "manual" else "manual"
-        other_key = (other_mode, vb["dataset_key"], round(float(vb["learning_rate"]), 6), int(vb["epochs"]))
-        other_vb = self.val_cache.get(other_key)
+        lr_k = round(float(vb["learning_rate"]), 6)
+        ep_k = int(vb["epochs"])
+        ds_k = vb["dataset_key"]
 
-        cols = ["Đặc trưng", "w / b (Tự cài)", "w / b (Sklearn)"]
+        man_vb = self.val_cache.get(("manual", ds_k, lr_k, ep_k))
+        mb_vb = self.val_cache.get(("minibatch", ds_k, lr_k, ep_k))
+        sk_vb = self.val_cache.get(("sklearn", ds_k, lr_k, ep_k))
+
+        cols = ["Đặc trưng", "Full-batch", "Mini-batch + ES", "Sklearn"]
         tv = ttk.Treeview(parent, columns=cols, show="headings")
         for c_name in cols:
             tv.heading(c_name, text=c_name)
-            tv.column(c_name, width=220 if c_name == "Đặc trưng" else 160, anchor="w" if c_name == "Đặc trưng" else "center")
-
-        man_vb = vb if vb["mode"] == "manual" else other_vb
-        sk_vb = vb if vb["mode"] == "sklearn" else other_vb
+            tv.column(c_name, width=210 if c_name == "Đặc trưng" else 145, anchor="w" if c_name == "Đặc trưng" else "center")
 
         for i, fname in enumerate(vb["features"]):
-            v_man = f"{man_vb['w'][i]:.6f}" if man_vb is not None else "—"
-            v_sk = f"{sk_vb['w'][i]:.6f}" if sk_vb is not None else "—"
-            tv.insert("", "end", values=[fname, v_man, v_sk])
+            tv.insert("", "end", values=[
+                fname,
+                f"{man_vb['w'][i]:.6f}" if man_vb is not None else "—",
+                f"{mb_vb['w'][i]:.6f}" if mb_vb is not None else "—",
+                f"{sk_vb['w'][i]:.6f}" if sk_vb is not None else "—",
+            ])
         tv.insert("", "end", values=[
             "bias (b)",
             f"{man_vb['b']:.6f}" if man_vb is not None else "—",
+            f"{mb_vb['b']:.6f}" if mb_vb is not None else "—",
             f"{sk_vb['b']:.6f}" if sk_vb is not None else "—",
         ])
         tv.pack(fill="both", expand=True, padx=12, pady=10)
+
+    def _build_method_compare_tab(self, parent):
+        for w in parent.winfo_children():
+            w.destroy()
+
+        vb = self.val_bundle
+        key = (vb["dataset_key"], round(float(vb["learning_rate"]), 6), int(vb["epochs"]))
+        cmp_data = self.method_cmp_cache.get(key)
+
+        if cmp_data is None:
+            wrap = tk.Frame(parent, bg="white")
+            wrap.place(relx=0.5, rely=0.45, anchor="center")
+            tk.Label(
+                wrap,
+                text=(
+                    f"So sánh Full-batch GD, Mini-batch + Early Stopping (BS={lre.BATCH_SIZE}, Patience={lre.PATIENCE}) "
+                    f"và Sklearn trên bộ {vb['dataset_label']}."
+                ),
+                bg="white", fg="#475569", font=("Segoe UI", 10),
+            ).pack(pady=(0, 10))
+            tk.Button(
+                wrap,
+                text="Chạy so sánh 3 phương pháp",
+                command=lambda: self._load_method_compare(parent, key),
+                bg="#2563eb", fg="white", relief="flat",
+                padx=14, pady=8, font=("Segoe UI", 9, "bold"), cursor="hand2",
+            ).pack()
+            return
+
+        df_m = cmp_data["df"]
+        v_fb, v_mb = cmp_data["v_fb"], cmp_data["v_mb"]
+
+        top_m = tk.Frame(parent, bg="white", padx=12, pady=6)
+        top_m.pack(fill="x")
+        cols_m = list(df_m.columns)
+        tm = ttk.Treeview(top_m, columns=cols_m, show="headings", height=3)
+        for c_name in cols_m:
+            tm.heading(c_name, text=c_name)
+            tm.column(c_name, width=165 if c_name == "Phương pháp" else 92, anchor="center")
+        for row in df_m.itertuples(index=False):
+            tm.insert("", "end", values=list(row))
+        tm.pack(fill="x")
+
+        fig_m = Figure(figsize=(10.5, 3.1), dpi=100)
+        ax1 = fig_m.add_subplot(121)
+        h_fb, h_mb = v_fb["history"], v_mb["history"]
+        ax1.plot(h_fb[:, 0], h_fb[:, 2], color="#2563eb", linewidth=1.8, label=f"Full-batch (Best={v_fb['best_epoch']})")
+        ax1.plot(h_mb[:, 0], h_mb[:, 2], color="#16a34a", linewidth=2.0, label=f"Mini-batch+ES (Best={v_mb['best_epoch']}, Stop={v_mb['epochs_run']})")
+        ax1.scatter([v_fb["best_epoch"]], [v_fb["val_loss"]], color="#2563eb", s=60, zorder=5)
+        ax1.scatter([v_mb["best_epoch"]], [v_mb["val_loss"]], color="#16a34a", s=80, marker="*", zorder=6)
+        ax1.set_title("Tốc độ hội tụ Validation Loss", fontsize=10, fontweight="bold")
+        ax1.set_xlabel("Epoch")
+        ax1.set_ylabel("Validation Loss")
+        ax1.legend(fontsize=8)
+        ax1.grid(alpha=0.25)
+
+        ax2 = fig_m.add_subplot(122)
+        x = np.arange(len(df_m))
+        w = 0.25
+        for offset, col_name, color in [
+            (-w, "Val Acc (%)", "#60a5fa"),
+            (0, "Test Acc (%)", "#2563eb"),
+            (w, "F1 (%)", "#16a34a"),
+        ]:
+            bars = ax2.bar(x + offset, df_m[col_name], width=w, label=col_name, color=color)
+            for bar in bars:
+                hv = bar.get_height()
+                ax2.text(bar.get_x() + bar.get_width() / 2, hv + 0.8, f"{hv:.1f}", ha="center", fontsize=7.5)
+        ax2.set_xticks(x)
+        ax2.set_xticklabels(["Full-batch", "Mini-batch + ES", "Sklearn"], fontsize=8.5, fontweight="bold")
+        ax2.set_ylim(max(0, df_m["F1 (%)"].min() - 12), 104)
+        ax2.set_ylabel("Tỷ lệ (%)")
+        ax2.set_title("So sánh Val Acc, Test Acc và F1-Score", fontsize=10, fontweight="bold")
+        ax2.legend(fontsize=8, loc="upper right", ncol=3, frameon=False)
+        ax2.grid(axis="y", alpha=0.25)
+
+        fig_m.tight_layout()
+        canvas_m = FigureCanvasTkAgg(fig_m, master=parent)
+        canvas_m.draw()
+        canvas_m.get_tk_widget().pack(fill="both", expand=True, padx=12, pady=(0, 8))
+
+    def _load_method_compare(self, parent, key):
+        ds_k, lr_k, ep_k = key
+        data, feats = lrm.load_data(DATA_DIR, lrm.DATASETS[ds_k][1])
+
+        v_fb = self.val_cache.get(("manual", ds_k, lr_k, ep_k))
+        if v_fb is None:
+            v_fb = lrm.fit_and_validate_manual(data, feats, ds_k, learning_rate=lr_k, epochs=ep_k, n_demo=3)
+            self.val_cache[("manual", ds_k, lr_k, ep_k)] = v_fb
+        t_fb = lrm.evaluate_test_once(v_fb)
+
+        v_mb = self.val_cache.get(("minibatch", ds_k, lr_k, ep_k))
+        if v_mb is None:
+            v_mb = lre.fit_and_validate_minibatch(
+                data, feats, ds_k, learning_rate=lr_k, epochs=ep_k,
+                batch_size=lre.BATCH_SIZE, patience=lre.PATIENCE, seed=lre.SEED, n_demo=3,
+            )
+            self.val_cache[("minibatch", ds_k, lr_k, ep_k)] = v_mb
+        t_mb = lrm.evaluate_test_once(v_mb)
+
+        v_sk = self.val_cache.get(("sklearn", ds_k, lr_k, ep_k))
+        if v_sk is None:
+            v_sk = lrs.fit_and_validate_sklearn(data, feats, ds_k, learning_rate=lr_k, epochs=ep_k, n_demo=3)
+            self.val_cache[("sklearn", ds_k, lr_k, ep_k)] = v_sk
+        t_sk = lrm.evaluate_test_once(v_sk)
+
+        m_fb = float(np.mean(t_fb["pred_test"] == t_sk["pred_test"]) * 100)
+        m_mb = float(np.mean(t_mb["pred_test"] == t_sk["pred_test"]) * 100)
+
+        df_m = pd.DataFrame([
+            {
+                "Phương pháp": "Full-batch GD",
+                "Epoch chạy": ep_k,
+                "Best Epoch": v_fb["best_epoch"],
+                "Cập nhật": ep_k,
+                "Val Loss": round(v_fb["val_loss"], 4),
+                "Val Acc (%)": round(v_fb["val_acc"], 2),
+                "Test Acc (%)": round(t_fb["test_acc"], 2),
+                "F1 (%)": round(t_fb["f1"], 2),
+                "Khớp SK (%)": round(m_fb, 2),
+            },
+            {
+                "Phương pháp": "Mini-batch + ES",
+                "Epoch chạy": v_mb["epochs_run"],
+                "Best Epoch": v_mb["best_epoch"],
+                "Cập nhật": v_mb["updates"],
+                "Val Loss": round(v_mb["val_loss"], 4),
+                "Val Acc (%)": round(v_mb["val_acc"], 2),
+                "Test Acc (%)": round(t_mb["test_acc"], 2),
+                "F1 (%)": round(t_mb["f1"], 2),
+                "Khớp SK (%)": round(m_mb, 2),
+            },
+            {
+                "Phương pháp": "Sklearn (L-BFGS)",
+                "Epoch chạy": v_sk["iterations"],
+                "Best Epoch": v_sk["iterations"],
+                "Cập nhật": v_sk["iterations"],
+                "Val Loss": round(v_sk["val_loss"], 4),
+                "Val Acc (%)": round(v_sk["val_acc"], 2),
+                "Test Acc (%)": round(t_sk["test_acc"], 2),
+                "F1 (%)": round(t_sk["f1"], 2),
+                "Khớp SK (%)": 100.0,
+            },
+        ])
+        self.method_cmp_cache[key] = {"df": df_m, "v_fb": v_fb, "v_mb": v_mb, "v_sk": v_sk}
+        self._build_method_compare_tab(parent)
 
     def _build_compare_tab(self, parent):
         for w in parent.winfo_children():

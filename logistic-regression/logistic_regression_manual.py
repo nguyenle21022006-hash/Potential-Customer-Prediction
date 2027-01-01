@@ -164,6 +164,8 @@ def _test_cache_key(val_bundle):
         val_bundle["dataset_key"],
         round(float(val_bundle["learning_rate"]), 6),
         int(val_bundle["epochs"]),
+        int(val_bundle.get("batch_size", 0)),
+        int(val_bundle.get("patience", 0)),
     )
 
 
@@ -176,7 +178,7 @@ def evaluate_test_once(val_bundle):
     X_test, y_test = val_bundle["data"]["test"]
     t0 = time.perf_counter()
 
-    if val_bundle["mode"] == "manual":
+    if val_bundle["mode"] in ("manual", "minibatch"):
         z_test = X_test @ val_bundle["w"] + val_bundle["b"]
         prob_test = sigmoid(z_test)
         pred_test = (prob_test >= 0.5).astype(int)
@@ -205,11 +207,11 @@ def evaluate_test_once(val_bundle):
     return res
 
 
-def get_match_rate(dataset_key, learning_rate, epochs):
-    k_man = ("manual", dataset_key, round(float(learning_rate), 6), int(epochs))
-    k_sk = ("sklearn", dataset_key, round(float(learning_rate), 6), int(epochs))
-    if k_man in _TEST_CACHE and k_sk in _TEST_CACHE:
-        return float(np.mean(_TEST_CACHE[k_man]["pred_test"] == _TEST_CACHE[k_sk]["pred_test"]) * 100)
+def get_match_rate(dataset_key, learning_rate, epochs, mode="manual", batch_size=0, patience=0):
+    k_a = (mode, dataset_key, round(float(learning_rate), 6), int(epochs), int(batch_size), int(patience))
+    k_sk = ("sklearn", dataset_key, round(float(learning_rate), 6), int(epochs), 0, 0)
+    if k_a in _TEST_CACHE and k_sk in _TEST_CACHE:
+        return float(np.mean(_TEST_CACHE[k_a]["pred_test"] == _TEST_CACHE[k_sk]["pred_test"]) * 100)
     return None
 
 
