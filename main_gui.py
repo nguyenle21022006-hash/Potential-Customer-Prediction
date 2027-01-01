@@ -16,14 +16,13 @@ import ensemble_core as ec
 matplotlib.rcParams["font.sans-serif"] = ["DejaVu Sans"]
 matplotlib.rcParams["axes.unicode_minus"] = False
 
-MODEL_ORDER = ["knn", "lr", "rf", "voting", "wsoft"]
-MODEL_LABELS_2L = ["KNN", "Logistic\nRegression", "Random\nForest", "Hard\nVoting", "Weighted\nSoft"]
+MODEL_ORDER = ["knn", "lr", "rf", "voting"]
+MODEL_LABELS_2L = ["KNN", "Logistic\nRegression", "Random\nForest", "Voting\nEnsemble"]
 MODEL_COLORS = {
     "knn": "#2563eb",
     "lr": "#f59e0b",
     "rf": "#10b981",
     "voting": "#7c3aed",
-    "wsoft": "#ec4899",
 }
 
 
@@ -111,8 +110,8 @@ class MainEnsembleApp(tk.Tk):
             background="white",
             foreground="#0f172a",
             fieldbackground="white",
-            rowheight=28,
-            font=("Segoe UI", 9),
+            rowheight=32,
+            font=("Segoe UI", 10),
             borderwidth=0,
         )
         style.configure(
@@ -289,7 +288,7 @@ class MainEnsembleApp(tk.Tk):
             kpi_row.columnconfigure(col, weight=1, uniform="kpi")
 
         kpi_specs = [
-            ("test_acc", "Test Accuracy (Hard Voting)", "#2563eb"),
+            ("test_acc", "Test Accuracy (Voting)", "#2563eb"),
             ("f1", "F1-Score (Có mua)", "#10b981"),
             ("val_acc", "Validation Accuracy", "#6366f1"),
             ("consensus", "Đồng thuận 3/3 mô hình", "#f59e0b"),
@@ -425,7 +424,7 @@ class MainEnsembleApp(tk.Tk):
         hdr.pack(fill="x", pady=(0, 6))
         self.cmp_title_lbl = tk.Label(
             hdr,
-            text="So sánh 3 mô hình đơn lẻ, Hard Voting và Weighted Soft Voting",
+            text="So sánh 3 mô hình đơn lẻ và Voting Ensemble",
             bg="white",
             fg="#0f172a",
             font=("Segoe UI", 11, "bold"),
@@ -436,7 +435,7 @@ class MainEnsembleApp(tk.Tk):
         vbar.pack(side="right")
         for vkey, vlabel in [
             ("metrics", "Biểu đồ chỉ số"),
-            ("cm", "5 Ma trận nhầm lẫn"),
+            ("cm", "4 Ma trận nhầm lẫn"),
             ("man_vs_sk", "Tự cài vs Thư viện"),
         ]:
             b = tk.Button(
@@ -455,7 +454,7 @@ class MainEnsembleApp(tk.Tk):
             self.cmp_view_btns[vkey] = b
 
         cols = ("model", "config", "train", "val", "test", "prec", "rec", "f1", "ms", "match")
-        self.cmp_tree = ttk.Treeview(tbl_card, columns=cols, show="headings", height=5, style="Cmp.Treeview")
+        self.cmp_tree = ttk.Treeview(tbl_card, columns=cols, show="headings", height=4, style="Cmp.Treeview")
         col_specs = [
             ("model", "Mô hình", 155, "w"),
             ("config", "Cấu hình tối ưu (chọn trên Val)", 240, "w"),
@@ -474,7 +473,6 @@ class MainEnsembleApp(tk.Tk):
 
         self.cmp_tree.tag_configure("normal", background="#ffffff")
         self.cmp_tree.tag_configure("voting", background="#eff6ff", foreground="#1e3a8a")
-        self.cmp_tree.tag_configure("wsoft", background="#fdf2f8", foreground="#9d174d")
         self.cmp_tree.pack(fill="x")
 
         chart_card = tk.Frame(
@@ -793,16 +791,6 @@ class MainEnsembleApp(tk.Tk):
             exp_lbl.pack(fill="x", pady=(1, 0))
             self.exp_rows[key] = (vote_lbl, exp_lbl)
 
-        self.wsoft_ref_lbl = tk.Label(
-            exp_card,
-            text="",
-            bg="white",
-            fg="#64748b",
-            font=("Segoe UI", 8),
-            anchor="w",
-        )
-        self.wsoft_ref_lbl.pack(fill="x", pady=(4, 0))
-
         # Card 3: Chia 2 cột dưới — Trái: Xử lý ô thiếu | Phải: So sánh mốc (Thiếu vs Đủ / What-If)
         bottom_split = tk.Frame(right_wrap, bg="#f8fafc")
         bottom_split.pack(fill="both", expand=True)
@@ -888,8 +876,7 @@ class MainEnsembleApp(tk.Tk):
         ).pack(side="left", padx=(0, 8))
 
         for mkey, mlabel in [
-            ("voting", "Hard Voting"),
-            ("wsoft", "Weighted Soft"),
+            ("voting", "Voting Ensemble"),
             ("knn", "KNN"),
             ("lr", "Logistic Regression"),
             ("rf", "Random Forest"),
@@ -980,7 +967,7 @@ class MainEnsembleApp(tk.Tk):
         notes = [
             save_note,
             "• Mỗi mô hình chọn siêu tham số trên Validation và đánh giá Test đúng 1 lần (muốn chạy lại nhấn 'Huấn luyện lại').",
-            "• Tab 2 so sánh 3 mô hình đơn lẻ cùng Hard Voting và Weighted Soft Voting; đối chiếu Tự cài vs Sklearn.",
+            "• Tab 2 so sánh trực quan 3 mô hình đơn lẻ cùng Voting Ensemble và đối chiếu Tự cài vs Sklearn.",
             "• Tab 3 cho nhập thông tin khách hàng mới (cho phép bỏ trống để so sánh thiếu vs đủ dữ liệu) và dự đoán hàng loạt CSV.",
         ]
         for line in notes:
@@ -1179,7 +1166,7 @@ class MainEnsembleApp(tk.Tk):
         ax2.set_xticklabels(["Dự đoán: 0\n(Không mua)", "Dự đoán: 1\n(Có mua)"], fontsize=8.5)
         ax2.set_yticklabels(["Thực tế: 0\n(Không mua)", "Thực tế: 1\n(Có mua)"], fontsize=8.5)
         ax2.set_title(
-            f"Ma trận nhầm lẫn — Hard Voting (Test: {b['models']['voting']['test']['test_acc']:.2f}%)",
+            f"Ma trận nhầm lẫn — Voting Ensemble (Test: {b['models']['voting']['test']['test_acc']:.2f}%)",
             fontsize=9.5,
             fontweight="bold",
             color="#0f172a",
@@ -1289,8 +1276,8 @@ class MainEnsembleApp(tk.Tk):
             te = m["test"]
             m_rate = matches.get(mkey)
             match_txt = f"{m_rate:.2f}%" if m_rate is not None else "—"
-            name_txt = f"★ {m['name']}" if mkey in ("voting", "wsoft") else m["name"]
-            tag = mkey if mkey in ("voting", "wsoft") else "normal"
+            name_txt = f"★ {m['name']}" if mkey == "voting" else m["name"]
+            tag = "voting" if mkey == "voting" else "normal"
             self.cmp_tree.insert(
                 "",
                 "end",
@@ -1313,7 +1300,7 @@ class MainEnsembleApp(tk.Tk):
         b = self.bundle
         matches = ec.get_cached_match_rates(b["preset_key"])
         self.cmp_title_lbl.config(
-            text=f"So sánh 5 cấu hình — {b['mode_name']} ({b['preset']['short']})"
+            text=f"So sánh 4 mô hình — {b['mode_name']} ({b['preset']['short']})"
         )
         self._populate_compare_table(matches)
         self._set_compare_subview(self.compare_subview)
@@ -1425,28 +1412,28 @@ class MainEnsembleApp(tk.Tk):
         self._clear_compare_canvas()
         models = self.bundle["models"]
 
-        fig = Figure(figsize=(11.4, 3.9), dpi=100, facecolor="white")
-        cmaps = {"knn": "Blues", "lr": "Oranges", "rf": "Greens", "voting": "Purples", "wsoft": "RdPu"}
+        fig = Figure(figsize=(11.4, 4.1), dpi=100, facecolor="white")
+        cmaps = {"knn": "Blues", "lr": "Oranges", "rf": "Greens", "voting": "Purples"}
         tags = [["TN", "FP"], ["FN", "TP"]]
 
         for idx, mkey in enumerate(MODEL_ORDER):
-            ax = fig.add_subplot(1, 5, idx + 1)
+            ax = fig.add_subplot(1, 4, idx + 1)
             m = models[mkey]
             cm = m["test"]["cm"]
             total = cm.sum()
             ax.imshow(cm, cmap=cmaps[mkey], aspect="equal")
             ax.set_xticks([0, 1])
             ax.set_yticks([0, 1])
-            ax.set_xticklabels(["Đoán 0", "Đoán 1"], fontsize=8)
-            ax.set_yticklabels(["Thật 0", "Thật 1"] if idx == 0 else ["", ""], fontsize=8)
+            ax.set_xticklabels(["Dự đoán 0", "Dự đoán 1"], fontsize=8.5)
+            ax.set_yticklabels(["Thực tế 0", "Thực tế 1"] if idx == 0 else ["", ""], fontsize=8.5)
 
-            prefix = "★ " if mkey in ("voting", "wsoft") else ""
+            prefix = "★ " if mkey == "voting" else ""
             ax.set_title(
                 f"{prefix}{m['name']}\nAcc: {m['test']['test_acc']:.2f}% | F1: {m['test']['f1']:.2f}%",
-                fontsize=8.5,
+                fontsize=9.5,
                 fontweight="bold",
                 color="#0f172a",
-                pad=7,
+                pad=8,
             )
 
             thresh = cm.max() * 0.52
@@ -1461,12 +1448,12 @@ class MainEnsembleApp(tk.Tk):
                         f"{tags[r][c]}\n{val}\n({pct:.1f}%)",
                         ha="center",
                         va="center",
-                        fontsize=8.2,
+                        fontsize=9,
                         fontweight="bold",
                         color=color,
                     )
 
-        fig.subplots_adjust(left=0.06, right=0.98, top=0.79, bottom=0.14, wspace=0.16)
+        fig.subplots_adjust(left=0.07, right=0.98, top=0.80, bottom=0.14, wspace=0.18)
         canvas = FigureCanvasTkAgg(fig, master=self.compare_chart_box)
         canvas.draw()
         canvas.get_tk_widget().pack(fill="both", expand=True)
@@ -1651,7 +1638,7 @@ class MainEnsembleApp(tk.Tk):
 
         self.pred_sub_lbl.config(
             text=(
-                f"Phiếu Hard Voting (0:1) = {res['votes_0']} : {res['votes_1']}   |   "
+                f"Phiếu Voting (0:1) = {res['votes_0']} : {res['votes_1']}   |   "
                 f"Xác suất mua trung bình = {res['prob_avg'] * 100:.1f}%   |   "
                 f"Phân tầng: {res['segment']}"
             ),
@@ -1675,13 +1662,6 @@ class MainEnsembleApp(tk.Tk):
                 fg="#065f46" if res[p_key] == 1 else "#991b1b",
             )
             exp_lbl.config(text=res[e_key])
-
-        self.wsoft_ref_lbl.config(
-            text=(
-                f"Tham khảo Weighted Soft Voting ({res['wsoft_cfg']}): "
-                f"{lbl_map[res['pred_wsoft']]} (P = {res['prob_wsoft'] * 100:.1f}%)"
-            )
-        )
 
         # Cập nhật khung xử lý ô thiếu
         if res["n_missing"] == 0:
@@ -1890,7 +1870,6 @@ class MainEnsembleApp(tk.Tk):
             "lr": "Lưu vector trọng số w, hệ số chặn b và siêu tham số (learning_rate / best_epoch).",
             "rf": "Lưu toàn bộ K cây quyết định (cấu trúc nút, ngưỡng chia, nút lá) đã huấn luyện.",
             "voting": "Tổng hợp bỏ phiếu đa số (>= 2/3) từ 3 mô hình đã lưu ở trên.",
-            "wsoft": "Lưu trọng số (KNN:LR:RF) và ngưỡng phân loại tối ưu tìm trên tập Validation.",
         }
 
         lines = [
@@ -1916,16 +1895,9 @@ class MainEnsembleApp(tk.Tk):
             cons = b["consensus"]
             lines.extend([
                 "-" * 74,
-                "TÓM TẮT HARD VOTING (BỎ PHIẾU ĐA SỐ >= 2/3):",
+                "TÓM TẮT VOTING ENSEMBLE (BỎ PHIẾU ĐA SỐ >= 2/3):",
                 f"  - Đồng thuận 3/3 : {cons['n_unanimous']}/{cons['n_total']} mẫu ({cons['unanimous_rate']:.2f}%), chính xác {cons['unanimous_acc']:.2f}%.",
                 f"  - Bất đồng 2-1   : {cons['n_split']}/{cons['n_total']} mẫu, chính xác {cons['split_acc']:.2f}%.",
-            ])
-        elif mkey == "wsoft":
-            lines.extend([
-                "-" * 74,
-                "TÓM TẮT WEIGHTED SOFT VOTING:",
-                f"  - Trọng số (KNN:LR:RF) và ngưỡng tối ưu được tìm hoàn toàn trên tập Validation ({m['config']}).",
-                "  - Hữu ích khi độ chính xác 3 mô hình chênh nhau lớn (như trên bộ Gốc hoặc PCA).",
             ])
 
         self._set_text_box(self.report_text, "\n".join(lines))

@@ -23,7 +23,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "dataset"
 SPLIT_DIR = BASE_DIR / "split"
 MODELS_DIR = BASE_DIR / "saved_models"
-MODEL_SCHEMA_VERSION = 2
+MODEL_SCHEMA_VERSION = 3
 
 for sub in ("KNN", "logistic-regression", "RandomForest"):
     p = str(BASE_DIR / sub)
@@ -172,24 +172,6 @@ def _build_metrics(y_true: np.ndarray, y_pred: np.ndarray, y_prob: np.ndarray, t
     }
 
 
-def _tune_weighted_soft(y_va: np.ndarray, p_k: np.ndarray, p_l: np.ndarray, p_r: np.ndarray):
-    # tìm trọng số (KNN:LR:RF) và ngưỡng phân loại hoàn toàn trên Validation
-    best_cfg = (1, 1, 1, 0.5)
-    best_score = -1.0
-    for wk in (1, 2, 3, 4):
-        for wl in (1, 2, 3):
-            for wr in (1, 2, 3, 4, 5):
-                s = float(wk + wl + wr)
-                p = (wk * p_k + wl * p_l + wr * p_r) / s
-                for thr in np.linspace(0.40, 0.60, 21):
-                    pred = (p >= thr).astype(int)
-                    score = accuracy_score(y_va, pred) + 0.01 * f1_score(y_va, pred, zero_division=0)
-                    if score > best_score:
-                        best_score = score
-                        best_cfg = (wk, wl, wr, round(float(thr), 2))
-    return best_cfg
-
-
 def get_model_path(mode: str, preset_key: str) -> Path:
     return MODELS_DIR / f"ensemble_{mode}_{preset_key}.joblib"
 
@@ -283,7 +265,7 @@ def run_ensemble(mode: str, preset_key: str, force_retrain: bool = False) -> dic
     l_tr, l_tr_pr, l_va, l_va_pr = _lr_train_val_preds(lv)
     r_tr, r_tr_pr, r_va, r_va_pr = _rf_train_val_preds(rv)
 
-    # 1. Hard Voting (bỏ phiếu đa số >= 2/3)
+    # Bỏ phiếu đa số (Hard Voting >= 2/3)
     t0 = time.perf_counter()
     tr_votes = k_tr + l_tr + r_tr
     va_votes = k_va + l_va + r_va
@@ -295,19 +277,6 @@ def run_ensemble(mode: str, preset_key: str, force_retrain: bool = False) -> dic
     ens_prob_te = (kt["prob_test"] + lt["prob_test"] + rt["prob_test"]) / 3.0
     ens_ms = (time.perf_counter() - t0) * 1000 + kt["test_ms"] + lt["test_ms"] + rt["test_ms"]
     ens_test = _build_metrics(y_te, ens_pred_te, ens_prob_te, ens_ms)
-
-    # 2. Weighted Soft Voting (tìm trọng số & ngưỡng trên Validation)
-    wk, wl, wr, w_thr = _tune_weighted_soft(y_va, k_va_pr, l_va_pr, r_va_pr)
-    w_sum = float(wk + wl + wr)
-    t1 = time.perf_counter()
-    ws_tr_pr = (wk * k_tr_pr + wl * l_tr_pr + wr * r_tr_pr) / w_sum
-    ws_va_pr = (wk * k_va_pr + wl * l_va_pr + wr * r_va_pr) / w_sum
-    ws_te_pr = (wk * kt["prob_test"] + wl * lt["prob_test"] + wr * rt["prob_test"]) / w_sum
-    ws_pred_tr = (ws_tr_pr >= w_thr).astype(int)
-    ws_pred_va = (ws_va_pr >= w_thr).astype(int)
-    ws_pred_te = (ws_te_pr >= w_thr).astype(int)
-    ws_ms = (time.perf_counter() - t1) * 1000 + kt["test_ms"] + lt["test_ms"] + rt["test_ms"]
-    ws_test = _build_metrics(y_te, ws_pred_te, ws_te_pr, ws_ms)
 
     models = {
         "knn": {
@@ -339,21 +308,11 @@ def run_ensemble(mode: str, preset_key: str, force_retrain: bool = False) -> dic
             "val_bundle": rv,
         },
         "voting": {
-            "name": "Hard Voting",
+            "name": "Voting Ensemble",
             "config": "Bỏ phiếu đa số (>= 2/3)",
             "train_acc": accuracy_score(y_tr, ens_pred_tr) * 100,
             "val_acc": accuracy_score(y_va, ens_pred_va) * 100,
             "test": ens_test,
-            "val_bundle": None,
-        },
-        "wsoft": {
-            "name": "Weighted Soft",
-            "config": f"w={wk}:{wl}:{wr}, ngưỡng={w_thr:.2f} (Val)",
-            "weights": (wk, wl, wr),
-            "threshold": w_thr,
-            "train_acc": accuracy_score(y_tr, ws_pred_tr) * 100,
-            "val_acc": accuracy_score(y_va, ws_pred_va) * 100,
-            "test": ws_test,
             "val_bundle": None,
         },
     }
@@ -448,7 +407,7 @@ def run_ensemble(mode: str, preset_key: str, force_retrain: bool = False) -> dic
 def get_cached_match_rates(preset_key: str) -> Dict[str, Optional[float]]:
     man = _ENSEMBLE_CACHE.get(("manual", preset_key))
     sk = _ENSEMBLE_CACHE.get(("sklearn", preset_key))
-    out: Dict[str, Optional[float]] = {k: None for k in ("knn", "lr", "rf", "voting", "wsoft")}
+    out: Dict[str, Optional[float]] = {k: None for k in ("knn", "lr", "rf", "voting")}
     if man is None or sk is None:
         return out
     for k in out:
@@ -694,11 +653,6 @@ def predict_single_customer(bundle: dict, raw_input: Dict[str, Optional[float]])
     pred_hard = 1 if v1 >= 2 else 0
     prob_avg = (prk + prl + prr) / 3.0
 
-    wk, wl, wr = bundle["models"]["wsoft"]["weights"]
-    w_thr = bundle["models"]["wsoft"]["threshold"]
-    prob_wsoft = (wk * prk + wl * prl + wr * prr) / float(wk + wl + wr)
-    pred_wsoft = 1 if prob_wsoft >= w_thr else 0
-
     # giải thích từng mô hình
     kv = bundle["models"]["knn"]["val_bundle"]
     lv = bundle["models"]["lr"]["val_bundle"]
@@ -729,8 +683,6 @@ def predict_single_customer(bundle: dict, raw_input: Dict[str, Optional[float]])
         "pred_rf": pr, "prob_rf": prr, "exp_rf": exp_rf,
         "votes_0": v0, "votes_1": v1,
         "pred_hard": pred_hard, "prob_avg": prob_avg,
-        "pred_wsoft": pred_wsoft, "prob_wsoft": prob_wsoft,
-        "wsoft_cfg": f"w={wk}:{wl}:{wr}, t={w_thr:.2f}",
         "missing_entries": missing_entries,
         "n_missing": len(missing_entries),
         "n_filled": len(RAW_FEATURES) - len(missing_entries),
